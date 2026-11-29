@@ -105,6 +105,12 @@
 .itinerary-status.reserved {background:#e4edf0;color:#24566a}
 .itinerary-status.pending {background:#f7f1e2;color:#765322}
 
+#celebrityEventsTitle {margin:0 0 6px;font-size:16px}
+.celebrity-event-filter {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:13px}
+.celebrity-event-filter select {font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+.celebrity-event-body {margin:0 14px;padding:0 0 14px;border-top:1px solid var(--line)}
+.celebrity-event-body .wallet-note {margin:8px 0}
+
 .toyo-guide {margin:0 12px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
 .toyo-guide summary > span {margin-left:4px}
 .toyo-guide-content {padding:0 12px 12px;color:var(--ink-2);font-size:14px;line-height:1.65}
