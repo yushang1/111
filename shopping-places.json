@@ -1,0 +1,264 @@
+{
+  "places": [
+    {
+      "id": "nobunaga-shijo",
+      "name": "信長書店 四条河原町店",
+      "japaneseName": "信長書店 四条河原町店 -TENGA SHOP KYOTO-",
+      "city": "京都",
+      "region": "四条河原町",
+      "category": "购物",
+      "address": "京都府京都市下京区寺町通綾小路下る中之町571",
+      "officialUrl": "https://www.e-nobunaga.com/shop/shijo-kawaramachi/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BF%A1%E9%95%B7%E6%9B%B8%E5%BA%97%20%E5%9B%9B%E6%9D%A1%E6%B2%B3%E5%8E%9F%E7%94%BA%E5%BA%97%20-TENGA%20SHOP%20KYOTO-%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E5%AF%BA%E7%94%BA%E9%80%9A%E7%B6%BE%E5%B0%8F%E8%B7%AF%E4%B8%8B%E3%82%8B%E4%B8%AD%E4%B9%8B%E7%94%BA571",
+      "note": "写真集和成人向出版物，杂志种类待确认。",
+      "shoppingQuest": {
+        "hours": "10:00–22:30，全年营业。",
+        "dates": "12月11日",
+        "routeNote": "和寺町京极、四条河原町放在同一段逛。",
+        "adult": true
+      }
+    },
+    {
+      "id": "teramachi-kyogoku",
+      "name": "京都寺町商店街",
+      "japaneseName": "寺町京極商店街",
+      "city": "京都",
+      "region": "寺町／四条河原町",
+      "category": "购物",
+      "address": "京都府京都市中京区 寺町通（三条通至四条通）",
+      "officialUrl": "https://www.kyoto-teramachi.or.jp/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E5%AF%BA%E7%94%BA%E4%BA%AC%E6%A5%B5%E5%95%86%E5%BA%97%E8%A1%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%20%E5%AF%BA%E7%94%BA%E9%80%9A%EF%BC%88%E4%B8%89%E6%9D%A1%E9%80%9A%E8%87%B3%E5%9B%9B%E6%9D%A1%E9%80%9A%EF%BC%89",
+      "note": "中古书籍、古版画、古着、京式小杂货。",
+      "shoppingQuest": {
+        "hours": "各店营业时间和定休日不同，见商店街官网店铺页。",
+        "dates": "12月11日；12月12日上午备选",
+        "routeNote": "沿三条往四条逛，可顺路到寺町香水店。12日留足下午啤酒厂预约的转场时间。"
+      }
+    },
+    {
+      "id": "my-only-fragrance-teramachi",
+      "name": "MY ONLY FRAGRANCE 寺町店",
+      "japaneseName": "MY ONLY FRAGRANCE 寺町店",
+      "city": "京都",
+      "region": "寺町／四条河原町",
+      "category": "购物",
+      "address": "京都府京都市中京区寺町通六角下る式部町245番 MPビル1階",
+      "officialUrl": "https://myonlyfragrance.com/shops/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=MY%20ONLY%20FRAGRANCE%20%E5%AF%BA%E7%94%BA%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%AF%BA%E7%94%BA%E9%80%9A%E5%85%AD%E8%A7%92%E4%B8%8B%E3%82%8B%E5%BC%8F%E9%83%A8%E7%94%BA245%E7%95%AA%20MP%E3%83%93%E3%83%AB1%E9%9A%8E",
+      "note": "试闻并现场调配个人香氛。品牌说明成品可用于衣物、手帕等织物。",
+      "shoppingQuest": {
+        "hours": "11:00–20:00。",
+        "dates": "12月11日",
+        "routeNote": "位于寺町京极商店街。想体验调香可提前通过品牌官网查预约时段。"
+      }
+    },
+    {
+      "id": "jr-kyoto-isetan-food",
+      "name": "JR京都伊势丹地下食品层",
+      "japaneseName": "ジェイアール京都伊勢丹 地下1階・地下2階 食料品売場",
+      "city": "京都",
+      "region": "JR京都站",
+      "category": "购物",
+      "address": "京都府京都市下京区烏丸通塩小路下ル東塩小路町 京都駅ビル B1F・B2F",
+      "officialUrl": "https://www.mistore.jp/store/kyoto/access.html",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B8%E3%82%A7%E3%82%A4%E3%82%A2%E3%83%BC%E3%83%AB%E4%BA%AC%E9%83%BD%E4%BC%8A%E5%8B%A2%E4%B8%B9%20%E5%9C%B0%E4%B8%8B1%E9%9A%8E%E3%83%BB%E5%9C%B0%E4%B8%8B2%E9%9A%8E%20%E9%A3%9F%E6%96%99%E5%93%81%E5%A3%B2%E5%A0%B4%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E7%83%8F%E4%B8%B8%E9%80%9A%E5%A1%A9%E5%B0%8F%E8%B7%AF%E4%B8%8B%E3%83%AB%E6%9D%B1%E5%A1%A9%E5%B0%8F%E8%B7%AF%E7%94%BA%20%E4%BA%AC%E9%83%BD%E9%A7%85%E3%83%93%E3%83%AB%20B1F%E3%83%BBB2F",
+      "note": "百货限定甜品、和菓子、老铺便当及伴手礼。B1有和洋点心和老铺专区，B2有熟食和便当。",
+      "shoppingQuest": {
+        "hours": "食品卖场通常10:00–20:00，部分档口及堂食时间不同。",
+        "dates": "12月10日；12月11–12日经过京都站时备选",
+        "routeNote": "抵达京都站后，可在20:00前顺路补便当或伴手礼。"
+      }
+    },
+    {
+      "id": "nobunaga-nipponbashi",
+      "name": "信長書店 日本橋店",
+      "japaneseName": "信長書店 日本橋店",
+      "city": "大阪",
+      "region": "日本桥",
+      "category": "购物",
+      "address": "大阪府大阪市浪速区日本橋4-10-5 マトウビル",
+      "officialUrl": "https://www.e-nobunaga.com/shop/nipponbashi/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BF%A1%E9%95%B7%E6%9B%B8%E5%BA%97%20%E6%97%A5%E6%9C%AC%E6%A9%8B%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B4-10-5%20%E3%83%9E%E3%83%88%E3%82%A6%E3%83%93%E3%83%AB",
+      "note": "写真集、杂志、成人向漫画及相关收藏品。",
+      "shoppingQuest": {
+        "hours": "10:00–23:00，全年营业。",
+        "dates": "12月14日优先；12月13日晚备选",
+        "routeNote": "逛电电城时顺看。13日从奈良到难波后按余裕决定。",
+        "adult": true
+      }
+    },
+    {
+      "id": "nobunaga-namba",
+      "name": "信長書店 難波店",
+      "japaneseName": "信長書店 難波店",
+      "city": "大阪",
+      "region": "南海难波站",
+      "category": "购物",
+      "address": "大阪府大阪市浪速区難波中1-18-12 パークサイドビル2～3F",
+      "officialUrl": "https://www.e-nobunaga.com/shop/namba/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BF%A1%E9%95%B7%E6%9B%B8%E5%BA%97%20%E9%9B%A3%E6%B3%A2%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD1-18-12%20%E3%83%91%E3%83%BC%E3%82%AF%E3%82%B5%E3%82%A4%E3%83%89%E3%83%93%E3%83%AB2%EF%BD%9E3F",
+      "note": "成人向影像制品和用品，书刊品类待确认。",
+      "shoppingQuest": {
+        "hours": "10:00–次日01:00，全年营业。",
+        "dates": "12月13日晚；12月14日备选",
+        "routeNote": "南海难波站附近的备选。14日可在搭车去临空城前视时间顺看。",
+        "adult": true
+      }
+    },
+    {
+      "id": "mandarake-grandchaos",
+      "name": "まんだらけ グランドカオス",
+      "japaneseName": "まんだらけ グランドカオス",
+      "city": "大阪",
+      "region": "日本桥",
+      "category": "购物",
+      "address": "大阪府大阪市浪速区日本橋4丁目12-6",
+      "officialUrl": "https://www.mandarake.co.jp/dir/gcs/index.html",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%BE%E3%82%93%E3%81%A0%E3%82%89%E3%81%91%20%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%89%E3%82%AB%E3%82%AA%E3%82%B9%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B4%E4%B8%81%E7%9B%AE12-6",
+      "note": "二手艺术写真集、书籍、旧版与可能绝版的漫画、动漫玩具和周边。店内部分楼层含成人向同人及出版物。",
+      "shoppingQuest": {
+        "hours": "12:00–20:00，全年营业。",
+        "dates": "12月14日下午",
+        "routeNote": "与日本桥电电城、信長書店日本橋店一起看。",
+        "adult": true
+      }
+    },
+    {
+      "id": "surugaya-nipponbashi-mens",
+      "name": "駿河屋 日本橋メンズ館",
+      "japaneseName": "駿河屋 日本橋メンズ館＆とらのあな出張所",
+      "city": "大阪",
+      "region": "日本桥／オタロード",
+      "category": "购物",
+      "address": "大阪府大阪市浪速区難波中2-4-19",
+      "officialUrl": "https://www.suruga-ya.jp/feature/realstore/otaroad_mens/index.html",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E9%A7%BF%E6%B2%B3%E5%B1%8B%20%E6%97%A5%E6%9C%AC%E6%A9%8B%E3%83%A1%E3%83%B3%E3%82%BA%E9%A4%A8%EF%BC%86%E3%81%A8%E3%82%89%E3%81%AE%E3%81%82%E3%81%AA%E5%87%BA%E5%BC%B5%E6%89%80%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-4-19",
+      "note": "写真集、二手周边和收藏品，店方确认有グラビア写真集，具体偶像书目待确认。另有成人向漫画及音像制品。",
+      "shoppingQuest": {
+        "hours": "12:00–21:00，全年营业，临时休业以门店公告为准。",
+        "dates": "12月14日优先；12月13日晚备选",
+        "routeNote": "可和扭蛋专卖店、电电城安排在同一段。",
+        "adult": true
+      }
+    },
+    {
+      "id": "super-potato-otaroad",
+      "name": "スーパーポテト 日本桥（オタロード店）",
+      "japaneseName": "スーパーポテト オタロード店",
+      "city": "大阪",
+      "region": "日本桥／オタロード",
+      "category": "购物",
+      "address": "大阪府大阪市浪速区日本橋3-8-18 平田ビル1階",
+      "officialUrl": "https://www.superpotato.com/shop/otaroad/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%9D%E3%83%86%E3%83%88%20%E3%82%AA%E3%82%BF%E3%83%AD%E3%83%BC%E3%83%89%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B3-8-18%20%E5%B9%B3%E7%94%B0%E3%83%93%E3%83%AB1%E9%9A%8E",
+      "note": "复古游戏机、旧卡带、攻略本和怀旧游戏周边。",
+      "shoppingQuest": {
+        "hours": "平日11:00–20:00，周末及日本节假日10:00–20:00，全年营业。",
+        "dates": "12月14日优先；12月13日晚备选",
+        "routeNote": "沿オタロード顺看，13日若较晚到大阪，留意20:00关店。"
+      }
+    },
+    {
+      "id": "osaka-americamura",
+      "name": "大阪美国村",
+      "japaneseName": "アメリカ村",
+      "city": "大阪",
+      "region": "心斋桥／西心斋桥",
+      "category": "购物",
+      "address": "大阪府大阪市中央区西心斎橋（三角公園周辺）",
+      "officialUrl": "https://www.americamura.jp/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B%EF%BC%88%E4%B8%89%E8%A7%92%E5%85%AC%E5%9C%92%E5%91%A8%E8%BE%BA%EF%BC%89",
+      "note": "日系男装、古着、球鞋和街头服饰。",
+      "shoppingQuest": {
+        "hours": "街区各店时间不同，见商店会会员目录及各品牌官网。",
+        "dates": "12月14日白天；12月13日晚散步备选",
+        "routeNote": "从难波、道顿堀逛到心斋桥时可绕经三角公园，专程购物优先白天。"
+      }
+    },
+    {
+      "id": "gashapon-nipponbashi",
+      "name": "万代扭蛋专卖店 大阪日本桥店",
+      "japaneseName": "ガシャポンバンダイオフィシャルショップ大阪日本橋店",
+      "city": "大阪",
+      "region": "南海难波／日本桥",
+      "category": "购物",
+      "address": "大阪府大阪市浪速区難波中2-1-17 コスモビル1F",
+      "officialUrl": "https://bandainamco-am.co.jp/others/gashapon-bandai-officialshop/store/nipponbashi/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%AC%E3%82%B7%E3%83%A3%E3%83%9D%E3%83%B3%E3%83%90%E3%83%B3%E3%83%80%E3%82%A4%E3%82%AA%E3%83%95%E3%82%A3%E3%82%B7%E3%83%A3%E3%83%AB%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97%E5%A4%A7%E9%98%AA%E6%97%A5%E6%9C%AC%E6%A9%8B%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-1-17%20%E3%82%B3%E3%82%B9%E3%83%A2%E3%83%93%E3%83%AB1F",
+      "note": "日本限定款、迷你模型和趣味题材扭蛋。官网设有限定款和在库查询，现场供应可能不同。",
+      "shoppingQuest": {
+        "hours": "10:00–24:00，营业日随所在门店安排。",
+        "dates": "12月14日优先；12月13日晚备选",
+        "routeNote": "南海难波站沿なんさん通り往日本桥方向，适合和电电城一起看。"
+      }
+    },
+    {
+      "id": "design-pocket-namba",
+      "name": "Design Pocket 大阪本店",
+      "japaneseName": "食品サンプル専門店 デザインポケット大阪本店",
+      "city": "大阪",
+      "region": "千日前道具屋筋",
+      "category": "购物",
+      "address": "大阪府大阪市中央区難波千日前10-11 千日ビル1F",
+      "officialUrl": "https://www.designpocket.net/access",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E9%A3%9F%E5%93%81%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E5%B0%82%E9%96%80%E5%BA%97%20%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%83%9D%E3%82%B1%E3%83%83%E3%83%88%E5%A4%A7%E9%98%AA%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D10-11%20%E5%8D%83%E6%97%A5%E3%83%93%E3%83%AB1F",
+      "note": "食品模型、迷你挂件和手工食品模型制作体验。",
+      "shoppingQuest": {
+        "hours": "常规10:00–18:00；18:00–19:30夜间营业不定，查看门店公告。",
+        "dates": "12月14日白天",
+        "routeNote": "逛道具屋筋时顺路。想做模型可先查店方预约时段。"
+      }
+    },
+    {
+      "id": "sennichimae-doguyasuji",
+      "name": "道具屋筋商店街",
+      "japaneseName": "千日前道具屋筋商店街",
+      "city": "大阪",
+      "region": "难波／千日前",
+      "category": "购物",
+      "address": "大阪府大阪市中央区難波千日前（道具屋筋アーケード）",
+      "officialUrl": "https://www.doguyasuji.or.jp/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E6%97%A5%E5%89%8D%E9%81%93%E5%85%B7%E5%B1%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D%EF%BC%88%E9%81%93%E5%85%B7%E5%B1%8B%E7%AD%8B%E3%82%A2%E3%83%BC%E3%82%B1%E3%83%BC%E3%83%89%EF%BC%89",
+      "note": "日式厨具、刀具、餐具、厨房杂货和食品模型。",
+      "shoppingQuest": {
+        "hours": "各店营业时间不同，见商店街官网店铺页。",
+        "dates": "12月14日白天",
+        "routeNote": "难波逛街时可步行串起 Design Pocket 和日本桥电电城。"
+      }
+    },
+    {
+      "id": "nipponbashi-denden-town",
+      "name": "大阪日本桥电电城",
+      "japaneseName": "日本橋でんでんタウン（日本橋筋商店街・オタロード）",
+      "city": "大阪",
+      "region": "日本桥／堺筋",
+      "category": "购物",
+      "address": "大阪府大阪市浪速区日本橋（堺筋・オタロード周辺）",
+      "officialUrl": "https://www.nippombashi.jp/shoplist.php",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E6%9C%AC%E6%A9%8B%E3%81%A7%E3%82%93%E3%81%A7%E3%82%93%E3%82%BF%E3%82%A6%E3%83%B3%EF%BC%88%E6%97%A5%E6%9C%AC%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97%E3%83%BB%E3%82%AA%E3%82%BF%E3%83%AD%E3%83%BC%E3%83%89%EF%BC%89%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B%EF%BC%88%E5%A0%BA%E7%AD%8B%E3%83%BB%E3%82%AA%E3%82%BF%E3%83%AD%E3%83%BC%E3%83%89%E5%91%A8%E8%BE%BA%EF%BC%89",
+      "note": "动漫、游戏、电子产品、模型和 Cosplay 周边。",
+      "shoppingQuest": {
+        "hours": "街区各店营业时间不同，见商店街官网店铺目录。",
+        "dates": "12月14日白天；12月13日晚备选",
+        "routeNote": "沿堺筋和オタロード选几家即可。13日进大阪较晚时，先看目标门店关门时间。"
+      }
+    },
+    {
+      "id": "rinku-premium-outlets",
+      "name": "Rinku Premium Outlets",
+      "japaneseName": "りんくうプレミアム・アウトレット",
+      "city": "大阪",
+      "region": "临空城",
+      "category": "购物",
+      "address": "大阪府泉佐野市りんくう往来南3-28",
+      "officialUrl": "https://www.premiumoutlets.co.jp/rinku/information/info216.html",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%B3%89%E4%BD%90%E9%87%8E%E5%B8%82%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E5%BE%80%E6%9D%A5%E5%8D%973-28",
+      "note": "运动品牌、户外装备、服饰、鞋履。",
+      "shoppingQuest": {
+        "hours": "零售10:00–20:00；部分店铺另有安排。",
+        "dates": "12月15日上午优先",
+        "routeNote": "14日约19:40抵达酒店，离零售关门时间很近；15日逛完按主线预留前往关西机场的时间。"
+      }
+    }
+  ]
+}

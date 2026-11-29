@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="app.css?v=food-20261115">
   <link rel="stylesheet" href="map.css">
-  <link rel="stylesheet" href="travel-guide.css?v=celebrity-events-20261129">
+  <link rel="stylesheet" href="travel-guide.css?v=shopping-quests-20261129">
   <link rel="stylesheet" href="maplibre-gl.css">
   <title>关西口袋收藏</title>
 </head>
@@ -190,7 +190,7 @@
       </section>
       <section id="tripView" class="view" aria-labelledby="tripTitle">
         <div class="section-head"><h2 id="tripTitle">出行</h2><button id="tripBackup" class="outline-btn">备份</button></div>
-        <nav class="wallet-shortcuts" aria-label="出行资料"><button type="button" data-jump="sideQuestSection">明星活动</button><button type="button" data-jump="flightSection">往返航班</button><button type="button" data-jump="staySection">住宿</button><button type="button" data-jump="bookingSection">预约</button><button type="button" data-jump="prepSection">准备事项</button></nav>
+        <nav class="wallet-shortcuts" aria-label="出行资料"><button type="button" data-jump="sideQuestSection">明星活动</button><button type="button" data-jump="shoppingQuestSection">购物寻宝</button><button type="button" data-jump="flightSection">往返航班</button><button type="button" data-jump="staySection">住宿</button><button type="button" data-jump="bookingSection">预约</button><button type="button" data-jump="prepSection">准备事项</button></nav>
         <section id="itinerarySection" class="wallet-section" aria-labelledby="itineraryTitle">
           <div class="wallet-section-head"><h3 id="itineraryTitle">六天五晚行程</h3></div>
           <p class="wallet-dates">2026年12月10日—15日关西旅行</p>
@@ -385,6 +385,12 @@
             <span id="celebrityEventStatus" class="wallet-muted" role="status">正在加载活动…</span>
           </div>
           <div id="celebrityEventList" class="wallet-grid itinerary-days" aria-labelledby="celebrityEventsTitle"></div>
+          <section id="shoppingQuestSection" class="wallet-section" aria-labelledby="shoppingQuestTitle">
+            <h4 id="shoppingQuestTitle">购物寻宝</h4>
+            <p class="wallet-dates">可选购物支线 · 常规营业时间以各店官方公告为准，具体库存待确认。</p>
+            <p id="shoppingQuestStatus" class="wallet-muted" role="status">正在加载购物地点…</p>
+            <div id="shoppingQuestList"></div>
+          </section>
         </section>
         <section id="flightSection" class="wallet-section" aria-labelledby="flightTitle"><div class="wallet-section-head"><h3 id="flightTitle">往返航班</h3><button type="button" data-add="flights">＋ 添加</button></div><div id="flightCards" class="wallet-grid"></div></section>
         <section id="staySection" class="wallet-section" aria-labelledby="stayTitle">
@@ -443,6 +449,7 @@
   <input id="restoreInput" type="file" accept="application/json" hidden>
   <script type="module" src="app.js?v=weekly-20261126"></script>
   <script type="module" src="celebrity-events.mjs?v=20261129"></script>
+  <script type="module" src="shopping-quests.mjs?v=20261129"></script>
   <script type="module" src="transit-guide.js?v=suntory-1"></script>
   <script type="module">
     import {openSuntoryGuide, SUNTORY_PLACE_ID} from './suntory-guide.mjs';

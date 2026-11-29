@@ -105,7 +105,8 @@
 .itinerary-status.reserved {background:#e4edf0;color:#24566a}
 .itinerary-status.pending {background:#f7f1e2;color:#765322}
 
-#celebrityEventsTitle {margin:0 0 6px;font-size:16px}
+#celebrityEventsTitle,#shoppingQuestTitle {margin:0 0 6px;font-size:16px}
+#shoppingQuestList h5 {margin:14px 0 8px;font-size:14px}
 .celebrity-event-filter {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:13px}
 .celebrity-event-filter select {font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
 .celebrity-event-body {margin:0 14px;padding:0 0 14px;border-top:1px solid var(--line)}
