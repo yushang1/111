@@ -259,6 +259,22 @@
         "dates": "12月15日上午 · 主线",
         "routeNote": "14日约19:40抵达酒店，离零售关门时间很近；15日逛完按主线预留前往关西机场的时间。"
       }
+    },
+    {
+      "id": "rinku-mega-trial",
+      "name": "MEGA CENTER TRIAL 临空城店",
+      "japaneseName": "メガセンタートライアル りんくうタウン店",
+      "city": "大阪",
+      "region": "临空城",
+      "category": "购物",
+      "address": "大阪府泉佐野市りんくう往来北1-10",
+      "officialUrl": "https://www.trial-net.co.jp/shops/319/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A1%E3%82%AC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%88%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%AB%20%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%82%BF%E3%82%A6%E3%83%B3%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%B3%89%E4%BD%90%E9%87%8E%E5%B8%82%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E5%BE%80%E6%9D%A5%E5%8C%971-10",
+      "note": "食品、伴手礼和日用品。",
+      "shoppingQuest": {
+        "dates": "12月14日入住后 · 主线",
+        "routeNote": "与临空城奥特莱斯分开安排。"
+      }
     }
   ]
 }

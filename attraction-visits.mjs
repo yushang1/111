@@ -1,0 +1,264 @@
+// 景点参观规则。预约记录由 journey.js 单独管理。
+const date = '2026-11-30';
+const official = '官网核实所列公告及规则';
+const supplied = '本次行程资料 · 尚未逐项复核';
+const reference = '参考资料 · 价格未复核';
+const source = (url, label = '官网') => ({url, label});
+const free = (hours, extra = {}) => ({
+  status: 'free', price: '免费', hours, ...extra,
+});
+const onsite = (price, extra = {}) => ({
+  status: 'onsite', price, evidence: reference, ...extra,
+});
+const street = (note, aliases = '') => free('公共区域，无统一开放时段', {
+  last: '无统一入场截止', closure: '商店和收费设施各有营业安排，临时管制看现场标识。',
+  availability: '可按公共区域规则步行参观，留意现场通行限制。', note, aliases,
+});
+const todaiji = 'https://www.todaiji.or.jp/zh/information/haikan/';
+const ruriko = onsite('2,000日元', {
+  hours: '秋季特别开放 10:00–17:00', last: '16:30', evidence: official,
+  closure: '秋季特别开放期间无休，灾害等情况可能临时关闭。会期外不开放。',
+  availability: '12月10–13日在秋季开放期内，无需预约。12月14–15日已过会期。',
+  action: '到场购买，准备现金。官网的强制预约时段已于12月6日结束。',
+  sources: [source('https://rurikoin.komyoji.com/', '秋季开放公告')],
+});
+const rail = {
+  status: 'recommended', price: '约880日元／成人单程', hours: '按列车时刻表，全车指定席。',
+  last: '按票面班次到站，停止检票时间待核实。',
+  closure: '运行日及临时停运以铁路官网为准。',
+  availability: '12月12日班次及余票待确认。只在选择岚山路线时考虑购买。',
+  action: '通常提前一个月开售。网上选日期、方向及指定席，也可到现场尝试购买当日余票。',
+  evidence: reference,
+  sources: [source('https://www.sagano-kanko.co.jp/', '铁路官网及订票入口')],
+};
+
+export const ATTRACTION_VISITS = {
+  p082: onsite('约500日元', {
+    hours: '12月普通开放 06:00–18:00', last: '普通开放的最后受理时间待核实。',
+    special: '2026年秋季夜间特别开放于11月30日结束。',
+    availability: '12月11日主线，按普通开放时段参观。',
+    action: '普通参观到现场购买门票。',
+    evidence: '普通时段与夜间会期按官网核实 · 成人票价为参考',
+    sources: [source('https://www.kiyomizudera.or.jp/news/open-hour.php', '官网开放时间'), source('https://www.kiyomizudera.or.jp/', '官网夜间公告'), source('https://www.japan-guide.com/e/e3901.html', '票价参考 · Japan Guide')],
+  }),
+  p083: street('二年坂公共街道可直接步行。'),
+  p084: street('三年坂及八坂塔外观可从公共道路观看。八坂塔（法观寺）内部开放及门票另计。', '八坂塔 法观寺 法観寺'),
+  p155: street('适用于祇园公共街道、花见小路公共路段及鸭川公共河岸。祇园私道请勿擅入，遵守禁止拍照标识。', '花见小路 花見小路 鸭川 鴨川'),
+  p085: free('普通参拜时间待核实', {
+    note: '免费范围是普通参拜。授与所等服务有独立时间。',
+    sources: [source('https://www.yasaka-jinja.or.jp/')],
+  }),
+  p081: free('普通参拜及千本鸟居、稻荷山普通步道；授与所等另计。', {
+    availability: '12月12日上午首选。临时通行限制及服务时间待核实。',
+    sources: [source('https://inari.jp/')],
+  }),
+  p087: onsite('1,000日元（夜场）', {
+    hours: '境内 05:00–17:00；金堂和讲堂普通参观 08:00–17:00。',
+    special: '夜间特别拝观 18:00–21:30（10月31日–12月13日），东门入场。五重塔初层白天也在同一会期特别开放，08:00–17:00。',
+    last: '夜场 21:00；白天五重塔初层 16:30，共通券截止时间视组合而定。',
+    closure: '上述两个特别开放均为会期内无休。', evidence: official,
+    availability: '12月12日晚在夜场会期内；12月14–15日已过上述会期。',
+    action: '夜场个人到现场购票，公告未要求提前预约。灯光观览含金堂及讲堂，白天五重塔初层另购票。',
+    sources: [source('https://toji.or.jp/exhibition/2026_autumn/', '秋季特别开放公告'), source('https://toji.or.jp/admission/', '普通参观说明')],
+  }),
+  p146: {
+    status: 'reserve', price: '3,000日元（本次场次）', hours: '工厂见学按项目和预约场次开放。',
+    special: '本次特别试饮场次为12月12日 14:35–16:05，现场付款。',
+    last: '集合及签到时间以预约确认资料为准。',
+    closure: '按场次日历安排，其他时段与临时休馆以官网为准。',
+    availability: '本次日期及场次见「出行」的三得利安排。',
+    action: '工厂见学先在官网选项目及场次。个人预约及参观指南请查看本机「预约」记录。',
+    evidence: '工厂官网入口 · 本次场次及付款沿用既有行程资料',
+    sources: [source('https://www.suntory.co.jp/factory/kyoto/', '工厂官网及预约入口')],
+    bookingSection: true,
+  },
+  p100: rail, p102: rail, p103: rail,
+  p098: ruriko, n4079133de73f: ruriko,
+  nb9b7368d206a: {
+    status: 'recommended', label: '建议提前预约', price: '约2,000日元（普通参观）',
+    action: '官网有中文界面，按日期选择普通参观并预付。建议提前预约。',
+    availability: '12月10–15日的开放时段和余位待核实。',
+    evidence: reference, sources: [source('https://yusai.kyoto/?lang=zh', '中文官网及预约')],
+  },
+  p138: {
+    status: 'recommended', label: '预约优先', price: '待核实',
+    action: '预约优先，名额有限。先查官网余位，现场有无名额以当天为准。',
+    closure: '官网公告12月9日临时闭园；其他日期查预约日历及最新通知。',
+    evidence: '官网公告核对了12月9日临时闭园 · 旅行日期余位和票价待核实',
+    sources: [source('https://murin-an.jp/', '官网及预约入口')],
+  },
+  p092: onsite('入城800日元起', {
+    label: '本丸须预约', advance: true, evidence: official,
+    hours: '普通入城 08:45–17:00；二之丸御殿 08:45 开始受理；本丸御殿 09:30 开始受理。',
+    last: '入城 16:00；二之丸御殿 16:10；本丸御殿按票面指定场次（当日受理至16:00）。',
+    closure: '全城12月29–31日休城。二之丸12月每周二及12月26–28日停观。本丸每月第三个周一及次日、12月26–28日停观。元旦时段及节假日例外详见官网。',
+    availability: '12月15日（周二）普通入城照常按规则开放，二之丸停观。本丸当天不在固定停观日内，仍须确认余位和临时公告。',
+    action: '普通入城800日元，可现场购票；含二之丸御殿1,300日元，可现场购票。只买入城券者也可在城内补二之丸券500日元。本丸御殿须提前购买指定时段票1,000日元，并另购入城券，提前30日开售。',
+    sources: [source('https://nijo-jocastle.city.kyoto.lg.jp/guide/annai/', '开放时间及休城日'), source('https://nijo-jocastle.city.kyoto.lg.jp/admission/fee/', '官方票价'), source('https://nijo-jocastle.city.kyoto.lg.jp/admission/honmaru/', '本丸御殿预约说明'), source('https://nijo-jocastle.city.kyoto.lg.jp/admission/ticket/', '官方网络购票')],
+  }),
+  nd472879c15aa: {
+    status: 'recommended', label: '12月10日须查余位', price: '12月预约1,600日元／当日票2,000日元',
+    special: '秋季特别开放原定至12月6日，园方11月27日公告延长至12月10日。',
+    hours: '参观分场进行，按预约日历为准。',
+    last: '网络预约截止前一日17:00；当日票以余位为准。',
+    closure: '不定休，恶劣天气停园。部分日期和场次不对公众开放。',
+    availability: '12月10日为延长后的最后一天，具体场次及余位待核实。12月11–15日已过会期。',
+    action: '建议按官网申请时段，预约价到现场支付；仅有余位时开放当日票。',
+    evidence: official, sources: [source('https://hakuryuen.com/plan/event/post-394/', '官方会期延长及预约公告')],
+  },
+  p096: onsite('约500日元'),
+  p010: onsite('待核实'),
+  p070: onsite('境内免费，建筑另收费', {action: '收费建筑现场购票，分区价格和时间待核实。'}),
+  nb43052ae8949: onsite('约800日元'),
+  'p1-tenryuji': onsite('庭院500日元起', {
+    hours: '庭院 08:30–17:00；诸堂 08:30–16:45。',
+    special: '法堂云龙图通常周末及法定假日开放 09:00–16:30。',
+    last: '庭院16:50，诸堂16:30，法堂16:20。',
+    closure: '诸堂、法堂可因活动暂停参观，出发前查官方公告。',
+    action: '庭院现场购票500日元，诸堂加300日元；法堂须单购500日元门票。',
+    evidence: official, sources: [source('https://www.tenryuji.com/visit/index.html', '官网分区参观指南')],
+  }),
+  p020: onsite('分区收费，金额待核实', {note: '通天桥、开山堂及本坊庭园等分区核对，开放情况以现场为准。'}),
+  p099: onsite('约700日元'),
+  p095: onsite('约600日元'),
+  p086: onsite('境内免费，神苑另收费', {action: '神苑现场购票，收费和入苑时间待核实。'}),
+  nee22f530aa02: free('普通参拜时间待核实'),
+  p097: free('普通参拜时间待核实'),
+  p093: free('京都御苑公共区域，京都御所另有参观时段。', {
+    aliases: '京都御所 京都仙洞御所 桂离宫 桂離宮 修学院离宫 修学院離宮',
+    note: '京都御所普通参观无需预约。京都仙洞御所、桂离宫、修学院离宫按各自的申请规则及名额参观，请从宫内厅入口选择具体设施。各设施开放、收费和旅行日期名额待核实。',
+    evidence: '宫内厅官网核实申请规则',
+    sources: [source('https://sankan.kunaicho.go.jp/order/index.html', '宫内厅参观申请')],
+  }),
+  p089: free('普通参观时间待核实'),
+  p090: free('普通参观时间待核实'),
+  p034: street('梅小路公园普通区域免费，园内收费设施有独立营业和购票规则。'),
+  p088: onsite('收费，金额待核实'),
+  p035: onsite('收费，金额待核实', {action: '可先查看官方预售，也可现场买票。旅行日期开馆日待核实。'}),
+  p061: {
+    ...street('奈良公园公共区域免费。12月13日奈良马拉松，约08:30–15:00道路交通管制。'),
+    sources: [source('https://www.pref.nara.jp/site/park/', '奈良县公园指南')],
+  },
+  p060: onsite('800日元起', {
+    hours: '冬季大佛殿 08:00–17:00；博物馆 09:30–17:00。',
+    last: '博物馆最晚16:30，可租语音导览至16:30。大佛殿独立的入场截止待核实。',
+    availability: '12月13日按冬季时段安排，马拉松当天的临时调整待核实。',
+    closure: '博物馆有临时休馆的可能。',
+    action: '大佛殿800日元、博物馆800日元、联票1,200日元。现场购票，准备现金。中文语音导览500日元，约30分钟，冬季10:00–16:30租借，个人无需预约。',
+    evidence: official, sources: [source(todaiji, '东大寺中文官方指南')],
+  }),
+  'p1-nigatsudo': free('普通参观；室内与法会有单独安排。', {
+    availability: '12月13日纳入奈良主线，临时调整待核实。',
+    sources: [source('https://www.todaiji.or.jp/zh/information/nigatsudo/', '东大寺二月堂指南')],
+  }),
+  p064: onsite('150日元（成人入山）', {
+    hours: '常规登山季 09:00–17:00', last: '独立的最晚入山时间待核实。',
+    closure: '常规登山季至12月第二个周日。马拉松当日如有调整，以官方公告及现场指引为准。',
+    availability: '12月13日是常规登山季最后一天；12月14–15日已过常规登山季。',
+    evidence: '奈良县官网核实常规登山季及票价',
+    sources: [source('https://www.pref.nara.jp/site/park/2585.html', '奈良县若草山指南')],
+  }),
+  p063: free('冬季普通参拜 07:00–17:00', {
+    price: '普通免费／特别700日元', label: '普通参拜无需预约',
+    action: '普通参拜直接前往，御本殿特别参拜现场付费。', special: '御本殿特别参拜 09:00–16:00（现场购票）。',
+    last: '御本殿特别参拜至16:00，单独的售票截止待核实。',
+    closure: '御本殿特别参拜可因祭典暂停；每月11日通常约09:00–12:00暂停。',
+    availability: '12月13日按冬季时段安排，临时祭典安排仍需留意。',
+    evidence: official, sources: [source('https://www.kasugataisha.or.jp/ch-k/about_ch-k/basic/', '春日大社中文官网')],
+  }),
+  p062: free('普通参拜时间待核实'),
+  'w261126-toshodaiji': {status: 'check', availability: '仍为候选；开放时间、成人票价及购票方式待核实。'},
+  'w261126-rokuen': {status: 'check', availability: '鹿保护设施，开放随活动及条件变化。12月10–15日可否参观待核实。'},
+  p007: {
+    status: 'recommended', price: '约2,800日元／日期浮动', hours: '12月14日预计 10:00–20:00，按官方日历复核。',
+    closure: '休馆日按官方日历发布。', availability: '12月14日高优先级候选，购票尚未决定。实际时段、价格和实时余位待核实。',
+    action: '建议选普通上午指定时段电子票。也可到现场购票，但可能要等入场时段。中文渠道可能显示15:00以后入场优惠票，上午参观请选择明确覆盖上午的票。',
+    evidence: '官网核实浮动票价及购票规则 · 时段和金额为参考',
+    sources: [source('https://www.kaiyukan.com/info/hours/', '官方营业日历'), source('https://www.kaiyukan.com/info/ticket/kaiyukan/', '官方购票'), source('https://www.klook.cn/zh-CN/activity/598-osaka-aquarium-kaiyukan-japan/', 'Klook 中文购票')],
+  },
+  'p1-nakanoshima-renaissance': free('活动期间普通户外观览免费，无需预约。', {
+    special: '2026年12月11–25日。灯光17:00开始，中央公会堂投影17:30–21:30，圣诞市集16:00–22:00。',
+    last: '公会堂投影最后一场21:20；户外观览无统一入场截止。',
+    closure: '个别节目可能因天气变动。',
+    availability: '12月14日在会期内，为弹性体验。',
+    evidence: official, sources: [source('https://hikari-kyoen.com/core/renaissance/', '2026官方活动公告')],
+  }),
+  p126: street('大阪城公园公共区域免费，天守阁及其他收费设施各自售票。'),
+  p127: onsite('约1,200日元'),
+  p066: onsite('普通展望台约1,500日元', {note: '特别展望台、滑梯等另计。'}),
+  p125: onsite('收费，金额待核实'),
+  p029: free('普通参拜时间待核实'),
+  p065: street('中崎町公共街道免费，独立店铺各自营业。'),
+  'p1-grand-green-osaka': street('Grand Green Osaka 公共区域免费。设施、活动及商业区另有开放规则。'),
+  'rinku-premium-outlets': free('常规 10:00–20:00', {
+    last: '各店铺及餐饮的最后接待时间另计。',
+    closure: '官网列有年度休息日，特殊营业日查官网。',
+    availability: '12月15日上午按常规时段安排，特殊营业时间以官网为准。',
+    evidence: official, sources: [source('https://www.premiumoutlets.co.jp/chs/rinku/', '中文官网')],
+  }),
+  'rinku-mega-trial': free('门店24小时营业', {
+    last: '门店无统一入场截止，部分柜台和品类另有时段。',
+    closure: '临时调整以门店公告为准。',
+    availability: '12月14日入住后按门店常规时段前往。',
+    evidence: official, sources: [source('https://www.trial-net.co.jp/shops/319/', 'TRIAL门店官网')],
+  }),
+};
+
+const labels = {
+  free: '免费直接前往', onsite: '现场购票', recommended: '建议提前购买',
+  reserve: '必须预约', blocked: '不在开放期', check: '待核实',
+};
+
+export const visitLabel = visit => visit.label || labels[visit.status];
+
+export function renderAttractionVisit(visit, escape, fallbackSources = []) {
+  const rows = [
+    ['开放时间', visit.hours || '待核实'],
+    ['特别开放', visit.special],
+    ['最晚入场', visit.last || '待核实'],
+    ['休息日与限制', visit.closure || '待核实'],
+    ['12月10–15日', visit.availability || '具体日期及临时调整待核实。'],
+  ];
+  const links = visit.sources || fallbackSources;
+  return `<section class="ticket-info ${visit.status}" tabindex="-1" aria-label="开放、门票与预约">
+    <div class="ticket-info-head"><h3>开放、门票与预约</h3><span>${escape(visitLabel(visit))}</span></div>
+    <p class="ticket-detail-price">${escape(visit.price || '待核实')}<small>成人票价（日元）</small></p>
+    ${rows.filter(([, value]) => value).map(([title, value]) => `<p><strong>${title}</strong>　${escape(value)}</p>`).join('')}
+    <div class="ticket-action-note"><strong>参观与购票</strong>　${escape(visit.action || (visit.status === 'free' ? '普通区域无需购票或预约。' : visitLabel(visit)))}</div>
+    ${visit.note ? `<p>${escape(visit.note)}</p>` : ''}
+    ${visit.bookingSection ? '<button type="button" class="wallet-action" data-visit-booking>查看本机预约及参观指南</button>' : ''}
+    ${links.length ? `<div class="ticket-source-links">${links.map(({url, label}) => `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} ↗</a>`).join('')}</div>` : ''}
+    <p class="ticket-checked">${visit.evidence && ![reference, supplied].includes(visit.evidence) ? '核实／资料更新' : '资料录入'} ${date} · ${escape(visit.evidence || supplied)}</p>
+  </section>`;
+}
+
+// 本次资料涉及、且收藏中尚无独立卡片的地点。沿用原列表与详情。
+export const ADDITIONAL_ATTRACTIONS = [
+  {
+    id: 'p1-tenryuji', name: '天龙寺', japaneseName: '天龍寺', city: '京都', region: '岚山', category: '景点',
+    address: '京都市右京区嵯峨天龍寺芒ノ馬場町68', officialUrl: 'https://www.tenryuji.com/cn/visit/index.html',
+    note: '庭院、诸堂和法堂分区参观。',
+  },
+  {
+    id: 'p1-nigatsudo', name: '东大寺二月堂', japaneseName: '東大寺 二月堂', city: '奈良', region: '奈良公园', category: '景点',
+    officialUrl: 'https://www.todaiji.or.jp/zh/information/nigatsudo/',
+    note: '免费参观区域与大佛殿收费区域分开。',
+  },
+  {
+    id: 'p1-nakanoshima-renaissance', name: '中之岛光之文艺复兴', japaneseName: 'OSAKA光のルネサンス', city: '大阪', region: '中之岛', category: '景点',
+    officialUrl: 'https://hikari-kyoen.com/core/renaissance/', address: '大阪市役所周边至中之岛公园',
+    note: '中之岛冬季灯光节，12月14日弹性体验。',
+  },
+  {
+    id: 'p1-grand-green-osaka', name: 'Grand Green Osaka', japaneseName: 'グラングリーン大阪 うめきた公園', city: '大阪', region: '梅田', category: '散步',
+    officialUrl: 'https://umekita.com/', note: '大阪站北侧，查看梅北公园公共区域参观资料。',
+  },
+].map(place => {
+  const query = encodeURIComponent(`${place.japaneseName} ${place.city} 日本`);
+  return {
+    ...place, sourceLabel: 'P1-A 景点参观资料', sourceUrl: place.officialUrl,
+    evidence: '行程资料补充，未标记为已保存或已去过。',
+    coordinateStatus: '坐标尚未录入，按地图搜索确认位置。',
+    mapSearchUrl: `https://www.google.com/maps/search/?api=1&query=${query}`,
+  };
+});
