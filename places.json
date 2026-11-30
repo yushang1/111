@@ -20,7 +20,7 @@
   },
   "supplementalCount": 92,
   "needsConfirmationCount": 64,
-  "coordinateCount": 96,
+  "coordinateCount": 95,
   "anchors": [
     {
       "name": "大阪站（梅田）",
@@ -4406,21 +4406,14 @@
       "localSavedRecord": true,
       "needsConfirmation": false,
       "japaneseName": "",
-      "address": "6-9 Koyamanishihanaikecho, Kita Ward, Kyoto, 603-8148日本",
-      "addressSourceUrl": "https://www.google.com/maps/place/Roastery+DAUGHTER+%26+Antiques+SON+%2F+by+Wife%26Husband/@35.0406602,135.7594966,17z/data=!3m1!4b1!4m6!3m5!1s0x6001095274ca42b9:0xf5931f9535f76457!8m2!3d35.0406602!4d135.7594966!16s%2Fg%2F11fhlrm_m6?entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D",
-      "addressCheckedAt": "2026-10-24",
-      "officialUrl": null,
-      "coordinate": {
-        "lat": 35.0406602,
-        "lng": 135.7594966,
-        "sourceUrl": "https://www.google.com/maps/place/Roastery+DAUGHTER+%26+Antiques+SON+%2F+by+Wife%26Husband/@35.0406602,135.7594966,17z/data=!3m1!4b1!4m6!3m5!1s0x6001095274ca42b9:0xf5931f9535f76457!8m2!3d35.0406602!4d135.7594966!16s%2Fg%2F11fhlrm_m6",
-        "checkedAt": "2026-10-24",
-        "address": "6-9 Koyamanishihanaikecho, Kita Ward, Kyoto, 603-8148日本",
-        "precision": "Google 地点参考点，非精确入口"
-      },
-      "coordinateStatus": "已匹配公开资料的地点参考坐标（非入口）",
-      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=Roastery%20DAUGHTER%20%26%20Antiques%20SON%20%2F%20by%20Wife%26Husband%206-9%20Koyamanishihanaikecho%2C%20Kita%20Ward%2C%20Kyoto%2C%20603-8148%E6%97%A5%E6%9C%AC%20%E6%97%A5%E6%9C%AC",
-      "mapDirectionsUrl": "https://www.google.com/maps/dir/?api=1&destination=Roastery%20DAUGHTER%20%26%20Antiques%20SON%20%2F%20by%20Wife%26Husband%206-9%20Koyamanishihanaikecho%2C%20Kita%20Ward%2C%20Kyoto%2C%20603-8148%E6%97%A5%E6%9C%AC%20%E6%97%A5%E6%9C%AC&travelmode=walking",
+      "address": "〒603-8148 京都市北区小山西花池町6-9",
+      "addressSourceUrl": "https://www.wifeandhusband.jp/wife-husband",
+      "addressCheckedAt": "",
+      "officialUrl": "https://www.wifeandhusband.jp/wife-husband",
+      "coordinate": null,
+      "coordinateStatus": "已按门店资料更新地址；现址坐标留待确认。",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=Roastery%20DAUGHTER%20%26%20Antiques%20SON%20%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8C%97%E5%8C%BA%E5%B0%8F%E5%B1%B1%E8%A5%BF%E8%8A%B1%E6%B1%A0%E7%94%BA6-9",
+      "mapDirectionsUrl": "https://www.google.com/maps/dir/?api=1&destination=Roastery%20DAUGHTER%20%26%20Antiques%20SON%20%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8C%97%E5%8C%BA%E5%B0%8F%E5%B1%B1%E8%A5%BF%E8%8A%B1%E6%B1%A0%E7%94%BA6-9&travelmode=walking",
       "verified": true
     },
     {

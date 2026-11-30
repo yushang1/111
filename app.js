@@ -1,5 +1,5 @@
 import {ATTRACTION_VISITS, ADDITIONAL_ATTRACTIONS, renderAttractionVisit, renderBookingHowTo, visitLabel} from './attraction-visits.mjs?v=20261201';
-import {FOOD_BOOKINGS, FOOD_DETAILS, ADDITIONAL_FOOD_PLACES} from './food-booking.mjs?v=20261201';
+import {FOOD_BOOKINGS, FOOD_DETAILS, ADDITIONAL_FOOD_PLACES} from './food-booking.mjs?v=p1-final-20261201';
 import {setupJourney,renderJourney,getJourneyData,sanitizeJourneyData} from './journey.js?v=trip-compact-1';
 import {openSuntoryGuide} from './suntory-guide.mjs';
 import {hasCoordinate,distanceKm,orderedPlaces,withinBounds} from './geo.mjs';
@@ -64,6 +64,10 @@ function foodFor(place){
   const old=FOOD_BOOKINGS[place.id];
   const updated=FOOD_DETAILS[place.id];
   const food={status:'check',detail:'先确认具体店名、分店及营业情况。',...old,...updated};
+  if(old?.source&&old.source!==food.source&&old.source!==food.booking){
+    food.bookingSource=old.source;
+  }
+  if(food.branchUnclear)return {...food,status:'check',label:'分店待确认'};
   if(phoneOnlyFood.has(place.id))return {...food,booking:null,channel:'phone',label:place.id==='p015'?'外带仅电话预订':'仅电话预约'};
   if(place.id==='p145')return {...food,label:'单人网上预约受限'};
   return food;
@@ -81,17 +85,26 @@ function foodDetails(place){
   const food=foodFor(place);
   if(!food)return '';
   const link=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
-  const fields=[['营业时间',food.hours],['最晚点单',food.last],['休息日与限制',food.closure],['人均消费',food.budget],['特色单品',food.dishes],['付款方式',food.payment]];
+  const fields=[
+    ['常规营业（日本时间）',food.hours],
+    ['人均消费参考',food.budget],['最晚点单／受理',food.last],
+    ['休息日与限制',food.closure],['预约与到店补充',food.practical],
+    ['特色单品',food.dishes],['付款方式',food.payment],
+  ];
   const bookingLink=food.status==='check'?'候选分店预约资料':foodLabel(food)==='单人网上预约受限'?'查看单人限制与预约资料':(food.language||'')+'网上预约入口';
   return `<section class="food-info ${esc(food.status)}" tabindex="-1" aria-label="餐饮与预约">
     <div class="food-info-head"><h3>餐饮与预约</h3><strong>${esc(foodLabel(food))}</strong></div>
     ${food.booking?`<p class="food-action">${link(food.booking,bookingLink)}</p>`:''}
     <p>${esc(food.detail)}</p>
     ${food.channel==='phone'?'<p>电话预约仅作参考。优先直接到店（如可接待），或选择有网上预约的门店。</p>':''}
-    ${fields.map(([label,value])=>`<p><strong>${label}</strong>　${esc(value||'待核实')}</p>`).join('')}
+    ${!food.hours?'<p><strong>营业时间</strong>　'+(food.branchUnclear?'分店待确认，暂无可用时段。':'暂无营业资料。')+'</p>':''}
+    ${fields.filter(([,value])=>value).map(([label,value])=>`<p><strong>${label}</strong>　${esc(value)}</p>`).join('')}
+    ${food.hours?'<p>旅期临时调整以门店公告为准。</p>':''}
     ${food.booking?renderBookingHowTo('food',food.language):''}
     ${food.menu?`<p class="food-source">${link(food.menu,'菜单／店铺公告')}</p>`:''}
     ${food.source&&food.source!==food.booking?`<p class="food-source">${link(food.source,food.revised?'营业与菜单资料':food.sourceLabel||'资料来源')}</p>`:''}
+    ${food.bookingSource?`<p class="food-source">${link(food.bookingSource,'既有预约规则来源')}${food.checked?' · '+esc(food.checked):''}</p>`:''}
+    ${food.extraSources?.map(source=>`<p class="food-source">${link(source,'补充来源／营业公告')}</p>`).join('')||''}
     <p class="food-checked">${food.revised?`资料更新 ${esc(food.revised)} · ${esc(food.verified||'参考资料，未逐项复核')}`:food.checked?`预约资料核对 ${esc(food.checked)} · ${esc(food.sourceLabel||'门店资料')}`:'尚未核查门店营业与预约细节。'}</p>
   </section>`;
 }
@@ -335,6 +348,6 @@ function restoreBackup(event){
 document.querySelectorAll('.bottom-nav button').forEach(btn=>btn.addEventListener('click',()=>showView(btn.dataset.view)));
 $('#restoreInput').addEventListener('change',restoreBackup);
 setupTrip();
-fetch('places.json?v=weekly-20261126',{cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('data');return response.json()}).then(data=>{state.data={...data,places:[...data.places,...ADDITIONAL_ATTRACTIONS,...ADDITIONAL_FOOD_PLACES]};setup()}).catch(()=>{$('#nearbyList').innerHTML='<div class="privacy-card">地点数据加载失败，请稍后重新打开。</div>'});
+fetch('places.json?v=p1-final-20261201',{cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('data');return response.json()}).then(data=>{state.data={...data,places:[...data.places,...ADDITIONAL_ATTRACTIONS,...ADDITIONAL_FOOD_PLACES]};setup()}).catch(()=>{$('#nearbyList').innerHTML='<div class="privacy-card">地点数据加载失败，请稍后重新打开。</div>'});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 
