@@ -1,4 +1,4 @@
-import {ATTRACTION_VISITS, renderAttractionVisit} from './attraction-visits.mjs?v=20261130';
+import {ATTRACTION_VISITS, renderAttractionVisit} from './attraction-visits.mjs?v=20261201';
 
 const list = document.querySelector('#shoppingQuestList');
 const status = document.querySelector('#shoppingQuestStatus');

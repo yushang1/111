@@ -1,5 +1,5 @@
-import {ATTRACTION_VISITS, ADDITIONAL_ATTRACTIONS, renderAttractionVisit, visitLabel} from './attraction-visits.mjs?v=20261130';
-import {FOOD_BOOKINGS} from './food-booking.mjs?v=weekly-20261116';
+import {ATTRACTION_VISITS, ADDITIONAL_ATTRACTIONS, renderAttractionVisit, renderBookingHowTo, visitLabel} from './attraction-visits.mjs?v=20261201';
+import {FOOD_BOOKINGS, FOOD_DETAILS, ADDITIONAL_FOOD_PLACES} from './food-booking.mjs?v=20261201';
 import {setupJourney,renderJourney,getJourneyData,sanitizeJourneyData} from './journey.js?v=trip-compact-1';
 import {openSuntoryGuide} from './suntory-guide.mjs';
 import {hasCoordinate,distanceKm,orderedPlaces,withinBounds} from './geo.mjs';
@@ -14,18 +14,36 @@ const attractionVisit = place => ATTRACTION_VISITS[place.id];
 function ticketFor(place){return ['景点','散步'].includes(place.category)?place.ticket||TICKET_INFO[place.id]:null}
 function ticketPrice(ticket){return ticket.price==='待确认'?'票价待核':ticket.price==='按日期'?'按日期计价':ticket.price==='按项目'?'按项目计价':ticket.price+ticket.unit}
 function ticketLabel(ticket){if(ticket.name==='二条城')return '本丸另预约';if(ticket.name==='西芳寺（苔寺）')return '需提前预约';if(ticket.name==='白龙园')return '本季公开已结束';return TICKET_LABELS[ticket.status]}
+// These legacy instructions match the current product and remain useful.
+const legacyVisitSteps = new Set(['p138','p092','p066','n4814b99c8331']);
+function visitWithPrevious(place){
+  const visit=attractionVisit(place),old=ticketFor(place);
+  if(!visit||!old||visit.suppressPrevious)return visit;
+  const knownPrice=/^\d[\d,]*$/.test(old.price)&&old.unit&&['onsite','reserve'].includes(old.status);
+  const unknownPrice=!visit.price||/^(待核实|收费，金额待核实)$/.test(visit.price);
+  const price=unknownPrice&&knownPrice&&visit.status!=='check'&&visit.status!=='blocked'?ticketPrice(old)+'（既有资料）':visit.price;
+  const useSteps=legacyVisitSteps.has(place.id);
+  const booking=visit.booking||(useSteps?old.buy:null);
+  const previous=price!==visit.price||useSteps?{
+    checked:old.checkedAt||'2026-11-11', evidence:old.evidence, sources:old.sources||[],
+    steps:useSteps?old.steps||[]:[], note:useSteps?old.note:'',
+  }:null;
+  return {...visit,price,booking,previous,
+    payment:visit.payment||(useSteps||visit.status===old.status?old.payment:undefined),
+  };
+}
 function ticketSummary(place){
-  const visit=attractionVisit(place), legacy=ticketFor(place);
+  const visit=visitWithPrevious(place), legacy=ticketFor(place);
   if(!visit&&!legacy)return '';
   const price=visit?(visit.price||'票价待核实'):ticketPrice(legacy);
   const label=visit?visitLabel(visit):ticketLabel(legacy);
   return `<button class="ticket-summary ${esc((visit||legacy).status)}" data-action="ticket" aria-label="${esc(place.name)}的开放、门票与预约：${esc(price)}，${esc(label)}"><span class="ticket-summary-price"><span>门票</span><strong>${esc(price)}</strong></span><span class="ticket-summary-status">${esc(label)}<span aria-hidden="true">›</span></span></button>`;
 }
 function ticketDetails(place){
-  const visit=attractionVisit(place),t=ticketFor(place);
+  const visit=visitWithPrevious(place),t=ticketFor(place);
   if(visit){
     const sources=place.officialUrl?[{url:place.officialUrl,label:'官网'}]:[];
-    for(const source of t?.sources||[]){
+    for(const source of (visit.suppressPrevious?[]:t?.sources)||[]){
       if(!sources.some(link=>link.url===source.url))sources.push({...source,label:'既有资料 · '+source.label});
     }
     if(!sources.length&&place.sourceUrl)sources.push({url:place.sourceUrl,label:'原收藏来源'});
@@ -39,18 +57,50 @@ function ticketMapSearch(place){return place.id==='p099'?'https://www.google.com
 function practicalCardNote(place){return place.id==='p099'?'大原三千院正常开放，普通参观现场买票；旧地图条目异常不代表寺院不存在。':(typeof cardSummaries==='undefined'?null:cardSummaries[place.name])||place.note||'暂无实用备注'}
 // TICKET_HELPERS_END
 // 餐饮预约：没有证据的条目明确标记待核实。
-const FOOD_LABELS={reserve:'需预约',recommended:'建议预约',optional:'可预约',walkin:'直接去 / 不接受预约',queue:'当日领号',check:'预约待核实'};
+const FOOD_LABELS={reserve:'需预约',recommended:'建议预约',optional:'可预约',walkin:'无需预约／直接到店',queue:'当日领取整理券',check:'预约规则待确认'};
+const phoneOnlyFood=new Set(['n2b25b87ab02a','p015']);
 function foodFor(place){
   if(!['吃饭','咖啡'].includes(place.category))return null;
-  return FOOD_BOOKINGS[place.id]||{status:'check',detail:'这家店的预约规则尚未核实。请先确认具体店名、分店与营业情况，再查看门店资料。'};
+  const old=FOOD_BOOKINGS[place.id];
+  const updated=FOOD_DETAILS[place.id];
+  const food={status:'check',detail:'先确认具体店名、分店及营业情况。',...old,...updated};
+  if(phoneOnlyFood.has(place.id))return {...food,booking:null,channel:'phone',label:place.id==='p015'?'外带仅电话预订':'仅电话预约'};
+  if(place.id==='p145')return {...food,label:'单人网上预约受限'};
+  return food;
 }
-function foodSummary(place){const f=foodFor(place);if(!f)return '';return `<button class="food-summary ${esc(f.status)}" data-action="food" aria-label="${esc(place.name)}的用餐预约：${esc(FOOD_LABELS[f.status])}"><span>用餐预约</span><strong>${esc(FOOD_LABELS[f.status])} <span aria-hidden="true">›</span></strong></button>`}
+function foodLabel(food){
+  return food.label||(food.booking&&food.status!=='check'?(food.language||'')+'网上预约':FOOD_LABELS[food.status]);
+}
+function foodSummary(place){
+  const food=foodFor(place);
+  if(!food)return '';
+  const label=foodLabel(food);
+  return `<button class="food-summary ${esc(food.status)}" data-action="food" aria-label="${esc(place.name)}的餐饮与预约：${esc(label)}"><span>餐饮与预约</span><strong>${esc(label)} <span aria-hidden="true">›</span></strong></button>`;
+}
 function foodDetails(place){
-  const f=foodFor(place);if(!f)return '';
+  const food=foodFor(place);
+  if(!food)return '';
   const link=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
-  return `<section class="food-info ${esc(f.status)}" tabindex="-1" aria-label="用餐预约"><div class="food-info-head"><h3>用餐预约</h3><strong>${esc(FOOD_LABELS[f.status])}</strong></div><p>${esc(f.detail)}</p>${f.booking?`<p class="food-action">${link(f.booking,'查看预约入口')}</p>`:''}${f.source&&f.source!==f.booking?`<p class="food-source">${link(f.source,f.sourceLabel||'查看资料来源')}</p>`:''}<p class="food-checked">${f.checked?`核对 ${esc(f.checked)} · ${esc(f.sourceLabel||'门店资料')} · `:''}规则、空位与营业情况可能变化，出发前以门店最新信息为准。</p></section>`;
+  const fields=[['营业时间',food.hours],['最晚点单',food.last],['休息日与限制',food.closure],['人均消费',food.budget],['特色单品',food.dishes],['付款方式',food.payment]];
+  const bookingLink=food.status==='check'?'候选分店预约资料':foodLabel(food)==='单人网上预约受限'?'查看单人限制与预约资料':(food.language||'')+'网上预约入口';
+  return `<section class="food-info ${esc(food.status)}" tabindex="-1" aria-label="餐饮与预约">
+    <div class="food-info-head"><h3>餐饮与预约</h3><strong>${esc(foodLabel(food))}</strong></div>
+    ${food.booking?`<p class="food-action">${link(food.booking,bookingLink)}</p>`:''}
+    <p>${esc(food.detail)}</p>
+    ${food.channel==='phone'?'<p>电话预约仅作参考。优先直接到店（如可接待），或选择有网上预约的门店。</p>':''}
+    ${fields.map(([label,value])=>`<p><strong>${label}</strong>　${esc(value||'待核实')}</p>`).join('')}
+    ${food.booking?renderBookingHowTo('food',food.language):''}
+    ${food.menu?`<p class="food-source">${link(food.menu,'菜单／店铺公告')}</p>`:''}
+    ${food.source&&food.source!==food.booking?`<p class="food-source">${link(food.source,food.revised?'营业与菜单资料':food.sourceLabel||'资料来源')}</p>`:''}
+    <p class="food-checked">${food.revised?`资料更新 ${esc(food.revised)} · ${esc(food.verified||'参考资料，未逐项复核')}`:food.checked?`预约资料核对 ${esc(food.checked)} · ${esc(food.sourceLabel||'门店资料')}`:'尚未核查门店营业与预约细节。'}</p>
+  </section>`;
 }
-
+function matchesFoodFilter(place,filter){
+  if(filter==='all')return true;
+  const food=foodFor(place);
+  if(filter==='online')return Boolean(food?.booking)&&food.status!=='check'&&place.id!=='p145';
+  return food?.status===filter;
+}
 
 const CATEGORIES=['全部','吃饭','咖啡','景点','散步','购物','住宿'];
 const $=selector=>document.querySelector(selector);
@@ -166,7 +216,7 @@ function matchesScope(place,scope){
 }
 function filteredSaved(){
   const query=$('#savedSearch').value.trim().toLowerCase(),city=$('#savedCity').value,cat=$('#savedCategory').value,mark=$('#savedState').value,origin=$('#savedOrigin').value,foodStatus=$('#savedFoodBooking').value;
-  return state.data.places.filter(place=>matchesScope(place,state.savedScope)&&(foodStatus==='all'||foodFor(place)?.status===foodStatus)&&(city==='all'||place.city===city)&&(cat==='all'||place.category===cat)&&(!query||`${place.city} ${place.name} ${place.googleListRecord?.name||''} ${place.japaneseName} ${place.region} ${place.note} ${place.sourceLabel} ${attractionVisit(place)?.aliases||''}`.toLowerCase().includes(query))&&(mark==='all'||(mark==='unmarked'?!state.marks[place.id]:state.marks[place.id]===mark))&&(origin==='all'||(origin==='google'?Boolean(place.googleListRecord):origin==='saved'?Boolean(place.localSavedRecord)&&!place.googleListRecord:!place.googleListRecord&&!place.localSavedRecord)));
+  return state.data.places.filter(place=>matchesScope(place,state.savedScope)&&matchesFoodFilter(place,foodStatus)&&(city==='all'||place.city===city)&&(cat==='all'||place.category===cat)&&(!query||`${place.city} ${place.name} ${place.googleListRecord?.name||''} ${place.japaneseName} ${place.region} ${place.note} ${place.sourceLabel} ${attractionVisit(place)?.aliases||''}`.toLowerCase().includes(query))&&(mark==='all'||(mark==='unmarked'?!state.marks[place.id]:state.marks[place.id]===mark))&&(origin==='all'||(origin==='google'?Boolean(place.googleListRecord):origin==='saved'?Boolean(place.localSavedRecord)&&!place.googleListRecord:!place.googleListRecord&&!place.localSavedRecord)));
 }
 function renderSaved(){
   const selected=[...$('#savedFilters').querySelectorAll('select')].filter(select=>select.value!=='all');
@@ -285,6 +335,6 @@ function restoreBackup(event){
 document.querySelectorAll('.bottom-nav button').forEach(btn=>btn.addEventListener('click',()=>showView(btn.dataset.view)));
 $('#restoreInput').addEventListener('change',restoreBackup);
 setupTrip();
-fetch('places.json?v=weekly-20261126',{cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('data');return response.json()}).then(data=>{state.data={...data,places:[...data.places,...ADDITIONAL_ATTRACTIONS]};setup()}).catch(()=>{$('#nearbyList').innerHTML='<div class="privacy-card">地点数据加载失败，请稍后重新打开。</div>'});
+fetch('places.json?v=weekly-20261126',{cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('data');return response.json()}).then(data=>{state.data={...data,places:[...data.places,...ADDITIONAL_ATTRACTIONS,...ADDITIONAL_FOOD_PLACES]};setup()}).catch(()=>{$('#nearbyList').innerHTML='<div class="privacy-card">地点数据加载失败，请稍后重新打开。</div>'});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 

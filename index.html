@@ -70,7 +70,7 @@
           <select id="savedState" aria-label="状态筛选">
             <option value="all">全部状态</option><option value="want">特别想去</option><option value="visited">去过</option><option value="unmarked">未标记</option>
           </select>
-          <select id="savedFoodBooking" aria-label="餐饮预约筛选"><option value="all">全部餐饮预约</option><option value="reserve">需预约</option><option value="recommended">建议预约</option><option value="optional">可预约</option><option value="walkin">直接去 / 不接受预约</option><option value="queue">当日领号</option><option value="check">预约待核实</option></select>
+          <select id="savedFoodBooking" aria-label="餐饮预约筛选"><option value="all">全部餐饮预约</option><option value="reserve">需预约</option><option value="recommended">建议预约</option><option value="optional">可预约</option><option value="online">可网上预约</option><option value="walkin">直接到店／现场排队</option><option value="queue">当日领号</option><option value="check">预约待核实</option></select>
           <select id="savedOrigin" aria-label="来源筛选"><option value="all">全部资料</option><option value="google">历史清单已核对</option><option value="saved">后续已有保存记录</option><option value="supplemental">待确认候选</option></select>
         </div>
         <div class="list-meta saved-meta"><span id="savedCount" role="status">载入中…</span><button id="clearFilters" class="text-btn" hidden>清除筛选</button><details id="sourceArchive" class="source-archive"><summary>笔记与来源</summary>
@@ -453,9 +453,9 @@
   </dialog>
   <dialog id="stationPhraseDialog" class="wallet-editor" aria-label="向工作人员出示的日文卡片"><div id="stationPhraseContent" class="station-fullscreen"></div></dialog>
   <input id="restoreInput" type="file" accept="application/json" hidden>
-  <script type="module" src="app.js?v=visits-p1a-20261130"></script>
+  <script type="module" src="app.js?v=practical-p1b-20261201"></script>
   <script type="module" src="celebrity-events.mjs?v=20261129"></script>
-  <script type="module" src="shopping-quests.mjs?v=visits-p1a-20261130"></script>
+  <script type="module" src="shopping-quests.mjs?v=practical-p1b-20261201"></script>
   <script type="module" src="transit-guide.js?v=suntory-1"></script>
   <script type="module">
     import {openSuntoryGuide, SUNTORY_PLACE_ID} from './suntory-guide.mjs';
