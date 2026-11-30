@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="app.css?v=food-20261115">
   <link rel="stylesheet" href="map.css">
-  <link rel="stylesheet" href="travel-guide.css?v=shopping-quests-20261129">
+  <link rel="stylesheet" href="travel-guide.css?v=itinerary-p0-20261130">
   <link rel="stylesheet" href="maplibre-gl.css">
   <title>关西口袋收藏</title>
 </head>
@@ -25,7 +25,7 @@
     </header>
 
     <main>
-      <section id="nearbyView" class="view active" aria-labelledby="nearbyTitle">
+      <section id="nearbyView" class="view" aria-labelledby="nearbyTitle">
         <div class="section-head">
           <div><h2 id="nearbyTitle">附近</h2></div>
           <button id="locateBtn" class="locate-btn">⌖ 定位</button>
@@ -188,51 +188,60 @@
           </div>
         </div>
       </section>
-      <section id="tripView" class="view" aria-labelledby="tripTitle">
+      <section id="tripView" class="view active" aria-labelledby="tripTitle">
         <div class="section-head"><h2 id="tripTitle">出行</h2><button id="tripBackup" class="outline-btn">备份</button></div>
         <nav class="wallet-shortcuts" aria-label="出行资料"><button type="button" data-jump="sideQuestSection">明星活动</button><button type="button" data-jump="shoppingQuestSection">购物寻宝</button><button type="button" data-jump="flightSection">往返航班</button><button type="button" data-jump="staySection">住宿</button><button type="button" data-jump="bookingSection">预约</button><button type="button" data-jump="prepSection">准备事项</button></nav>
         <section id="itinerarySection" class="wallet-section" aria-labelledby="itineraryTitle">
           <div class="wallet-section-head"><h3 id="itineraryTitle">六天五晚行程</h3></div>
-          <p class="wallet-dates">2026年12月10日—15日关西旅行</p>
+          <p class="wallet-dates">2026年12月10日—15日 · 日本当地时间</p>
           <div class="wallet-grid itinerary-days">
-            <details class="wallet-card itinerary-day">
-              <summary><time datetime="2026-12-10">12月10日（周四）</time>｜京都</summary>
+            <details class="wallet-card itinerary-day" open>
+              <summary><time datetime="2026-12-10">12月10日（周四）</time>｜京都初见</summary>
               <ul>
-                <li>下午抵达京都。</li>
-                <li><span class="itinerary-status">已预订</span> 入住京都梅小路皇家花园酒店，10日入住、13日退房，共三晚。</li>
-                <li>京都市区自由活动。</li>
+                <li><span class="itinerary-status">计划前往</span> 抵达日本，前往京都。</li>
+                <li><span class="itinerary-status reserved">已预订</span> 入住京都梅小路皇家花园酒店，13日退房。</li>
+                <li>按抵达时间和体力，自由探索梅小路公园、京都站及周边。</li>
               </ul>
             </details>
-            <details class="wallet-card itinerary-day">
-              <summary><time datetime="2026-12-11">12月11日（周五）</time>｜京都</summary>
+            <details class="wallet-card itinerary-day" open>
+              <summary><time datetime="2026-12-11">12月11日（周五）</time>｜经典京都</summary>
               <ul>
-                <li><span class="itinerary-status pending">待定</span> 全天京都游玩，具体景点待定。</li>
-                <li>晚上返回京都梅小路皇家花园酒店。</li>
+                <li><span class="itinerary-status">计划前往</span> <strong>上午</strong> 清水寺、三年坂、二年坂、八坂塔周边。</li>
+                <li><strong>下午</strong> 八坂神社、祇园、花见小路、鸭川。</li>
+                <li>抹茶甜品和特色餐饮按附近收藏随选。</li>
               </ul>
+              <details class="itinerary-options">
+                <summary>可选支线</summary>
+                <ul>
+                  <li><strong>晚间</strong> 浜崎真緒到店活动及专场合影会。<a href="#celebrityEventsTitle">查看明星活动资料</a>。</li>
+                </ul>
+              </details>
             </details>
-            <details class="wallet-card itinerary-day">
-              <summary><time datetime="2026-12-12">12月12日（周六）</time>｜京都</summary>
+            <details class="wallet-card itinerary-day" open>
+              <summary><time datetime="2026-12-12">12月12日（周六）</time>｜神社、啤酒与京都夜游</summary>
               <ul>
-                <li>上午京都自由活动。</li>
-                <li><strong>13:20</strong> 计划在 JR 长冈京站乘坐免费接驳巴士，出发前复核班次。</li>
-                <li><span class="itinerary-status reserved">已预约</span> <strong>14:35—16:05</strong> 三得利京都天然水啤酒工厂特别试饮体验，3000日元，现场付款。</li>
-                <li>晚上返回京都梅小路皇家花园酒店。</li>
+                <li><span class="itinerary-status">计划前往</span> <strong>上午首选</strong> 伏见稻荷大社、千本鸟居、稻荷山。</li>
+                <li><span class="itinerary-status reserved">已预约</span> <strong>14:35–16:05</strong> 三得利京都天然水啤酒厂特别试饮体验，3,000日元现场付款。<a href="#bookingSection">预约与参观指南</a>。</li>
+                <li><span class="itinerary-status">计划前往</span> <strong>晚上</strong> 东寺夜间特别开放，之后在京都站周边自由活动。</li>
               </ul>
+              <details class="itinerary-options">
+                <summary>可选支线</summary>
+                <ul>
+                  <li>岚山是上午的替代方案，和伏见稻荷二选一。</li>
+                </ul>
+              </details>
             </details>
-            <details class="wallet-card itinerary-day">
-              <summary><time datetime="2026-12-13">12月13日（周日）</time>｜京都 → 奈良 → 大阪</summary>
+            <details class="wallet-card itinerary-day" open>
+              <summary><time datetime="2026-12-13">12月13日（周日）</time>｜奈良自然探索</summary>
               <ul>
-                <li>京都酒店退房，携带行李乘坐近铁前往奈良。</li>
-                <li>在近铁奈良站寄存行李，预计600—1000日元，视柜子尺寸而定。</li>
-                <li><span class="itinerary-status pending">待定</span> 白天游玩奈良，具体景点待定。</li>
-                <li>傍晚取行李，乘坐近铁前往大阪难波。</li>
-                <li><span class="itinerary-status">已预订</span> 入住天然温泉夕雾之汤·多美迎 Premium 大阪难波酒店，已通过智行预订。</li>
-                <li>晚上逛道顿堀、心斋桥，看大阪夜景。</li>
-                <li>酒店免费服务包括天然温泉、桑拿、夜宵拉面、冰淇淋及晨间乳酸菌饮料。夜宵拉面供应时间为 <strong>21:30—23:00</strong>。</li>
-                <li>住宿税200日元，另有可能尚未包含的150日元入浴税，准备现金现场支付。</li>
+                <li><span class="itinerary-status">计划前往</span> 京都退房后尽早出发，游览奈良公园看鹿、东大寺、二月堂、若草山、春日大社。</li>
+                <li><strong>若草山优先</strong>，当天是常规登山季最后一天。</li>
+                <li><strong>奈良马拉松</strong> 约 08:30–15:00 有道路交通管制，建议铁路＋步行，多预留时间。</li>
+                <li><span class="itinerary-status reserved">已预订</span> 傍晚前往大阪，入住多美迎 Premium 大阪难波酒店。</li>
+                <li><span class="itinerary-status pending">预留场次 · 待确认</span> 东洋 Show 首选 <strong>17:20 第三场</strong>。按奈良游玩进度决定，时间不足就留给14日。</li>
               </ul>
               <details id="toyoGuide" class="toyo-guide">
-                <summary>大阪东洋Show剧场体验攻略 <span class="itinerary-status pending">可选体验 · 18+ · 暂未预约</span></summary>
+                <summary>大阪东洋 Show 剧场体验攻略 <span class="itinerary-status pending">18+ · 暂未预约</span></summary>
                 <div class="toyo-guide-content">
                   <section>
                     <h4>基本信息</h4>
@@ -345,32 +354,28 @@
                 </div>
               </details>
             </details>
-            <details class="wallet-card itinerary-day">
-              <summary><time datetime="2026-12-14">12月14日（周一）</time>｜大阪 → 临空城</summary>
+            <details class="wallet-card itinerary-day" open>
+              <summary><time datetime="2026-12-14">12月14日（周一）</time>｜大阪特色体验</summary>
               <ul>
-                <li>上午可再次体验酒店温泉。</li>
-                <li><strong>11:00 前</strong>退房，具体以订单为准。</li>
-                <li>退房后将行李寄存在酒店前台，官网已确认支持退房当日寄存。</li>
-                <li><span class="itinerary-status pending">待定</span> 白天轻装游玩大阪，具体景点待定。</li>
-                <li>傍晚返回酒店领取行李。</li>
-                <li>从南海难波站乘坐空港急行前往临空城。</li>
-                <li><span class="itinerary-status pending">待预订</span> 入住临空城附近酒店。</li>
+                <li><span class="itinerary-status">必体验</span> THE BAR OSAKA，梅田 LINKS UMEDA 一楼的札幌黑标生啤专门店。<a href="https://www.sapporobeer.jp/beer/thebar2026/osaka/" target="_blank" rel="noopener noreferrer">官网 ↗</a></li>
+                <li><span class="itinerary-status pending">预留场次 · 待确认</span> 若13日没看东洋 Show，预留14日 <strong>第一场或第二场</strong>。普通景点为这次体验让路。<a href="#toyoGuide">剧场攻略</a>。</li>
+                <li><span class="itinerary-status">计划前往</span> 取行李后前往临空城，目标 <strong>19:40 左右</strong>抵达酒店。<span class="itinerary-status pending">住宿待预订</span></li>
+                <li>入住后逛 24 小时营业的 MEGA CENTER TRIAL 临空城店，买食品、伴手礼和日用品。<a href="https://www.trial-net.co.jp/shops/319/" target="_blank" rel="noopener noreferrer">官网 ↗</a></li>
               </ul>
+              <details class="itinerary-options">
+                <summary>可选支线</summary>
+                <ul>
+                  <li><span class="itinerary-status pending">优先候选 · 购票待定</span> 大阪海游馆。</li>
+                  <li>中之岛冬季灯光节，按当天时间取舍。</li>
+                </ul>
+              </details>
             </details>
-            <details class="wallet-card itinerary-day">
-              <summary><time datetime="2026-12-15">12月15日（周二）</time>｜临空城 → 回国</summary>
+            <details class="wallet-card itinerary-day" open>
+              <summary><time datetime="2026-12-15">12月15日（周二）</time>｜临空城购物与返程</summary>
               <ul>
-                <li>上午逛临空城奥特莱斯。</li>
-                <li>建议 <strong>13:30 左右</strong>抵达关西机场。</li>
-                <li><span class="itinerary-status">已预订</span> <strong>16:30</strong> 乘飞机返回上海。</li>
-              </ul>
-            </details>
-            <details class="wallet-card itinerary-day itinerary-notes">
-              <summary>行程补充</summary>
-              <ul>
-                <li>本次旅行跳过宇治，原有收藏地点保留。</li>
-                <li>抹茶甜品优先考虑中村藤吉京都站店、茶寮都路里祇园本店，顺路体验，不专程排长队。</li>
-                <li>除已预订酒店、航班和啤酒工厂预约外，其他具体游玩安排均为暂定。</li>
+                <li><span class="itinerary-status">计划前往</span> <strong>上午</strong> 临空城 Premium Outlets，优先看运动鞋、户外装备和服饰。<a href="https://www.premiumoutlets.co.jp/chs/rinku/" target="_blank" rel="noopener noreferrer">官网 ↗</a></li>
+                <li><strong>13:30 左右</strong> 从临空城直接抵达关西机场。</li>
+                <li><span class="itinerary-status reserved">已预订</span> <strong>16:30</strong> 航班返回上海。</li>
               </ul>
             </details>
           </div>
@@ -387,7 +392,7 @@
           <div id="celebrityEventList" class="wallet-grid itinerary-days" aria-labelledby="celebrityEventsTitle"></div>
           <section id="shoppingQuestSection" class="wallet-section" aria-labelledby="shoppingQuestTitle">
             <h4 id="shoppingQuestTitle">购物寻宝</h4>
-            <p class="wallet-dates">可选购物支线 · 常规营业时间以各店官方公告为准，具体库存待确认。</p>
+            <p class="wallet-dates">临空城奥特莱斯已列入15日主线，其余购物点按当天时间取舍。</p>
             <p id="shoppingQuestStatus" class="wallet-muted" role="status">正在加载购物地点…</p>
             <div id="shoppingQuestList"></div>
           </section>
@@ -414,10 +419,10 @@
     </main>
 
     <nav class="bottom-nav" aria-label="主导航">
-      <button class="active" aria-current="page" data-view="nearbyView"><span aria-hidden="true">⌖</span>附近</button>
+      <button data-view="nearbyView"><span aria-hidden="true">⌖</span>附近</button>
       <button data-view="savedView"><span aria-hidden="true">♡</span>收藏</button>
       <button data-view="transitView"><span aria-hidden="true">⇄</span>乘车</button>
-      <button data-view="tripView"><span aria-hidden="true">▣</span>出行</button>
+      <button class="active" aria-current="page" data-view="tripView"><span aria-hidden="true">▣</span>出行</button>
     </nav>
   </div>
 
