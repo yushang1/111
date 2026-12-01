@@ -201,10 +201,7 @@
             <div class="expense-top"><div><strong id="expenseSummary" aria-live="polite">当天支出</strong><small id="expenseTotal"></small></div><button id="expenseAdd" type="button" class="wallet-action">＋ 记一笔</button></div>
             <details id="cashWallet"><summary id="cashSummary">日元现金 · 设置起始金额</summary>
               <form id="cashForm">
-                <div class="wallet-form-pair">
-                  <label class="wallet-field"><span>出发时所带日元</span><input name="opening" inputmode="numeric" maxlength="9" required placeholder="输入实际金额"></label>
-                  <label class="wallet-field"><span>途中累计取现或换入（日元）</span><input name="added" inputmode="numeric" maxlength="9" placeholder="0"></label>
-                </div>
+                <label class="wallet-field"><span>出发时所带日元</span><input name="opening" inputmode="numeric" maxlength="9" required placeholder="输入实际金额"></label>
                 <p id="cashDetail" class="wallet-muted"></p>
                 <div class="cash-save"><button type="submit" class="wallet-action">保存现金设置</button><span id="cashStatus" role="status"></span></div>
               </form>
@@ -669,10 +666,10 @@
     </form>
   </dialog>
   <input id="restoreInput" type="file" accept="application/json" hidden>
-  <script type="module" src="app.js?v=cash-wallet-20261202"></script>
+  <script type="module" src="app.js?v=opening-yen-20261202"></script>
   <script type="module" src="celebrity-events.mjs?v=20261129"></script>
   <script type="module" src="shopping-quests.mjs?v=p3-20261201"></script>
-  <script type="module" src="transit-guide.js?v=cash-wallet-20261202"></script>
+  <script type="module" src="transit-guide.js?v=opening-yen-20261202"></script>
 </body>
 </html>
 
