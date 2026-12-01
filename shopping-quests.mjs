@@ -7,16 +7,49 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char =>
   ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[char]);
 
 function link(url, label) {
-  return `<a class="wallet-action" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+  return `<a class="wallet-action" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} ↗</a>`;
 }
+
+function renderSources(sources = []) {
+  return sources.length ? `<div class="wallet-actions">${sources.map(({url, label}) => link(url, label)).join('')}</div>` : '';
+}
+
+function renderProducts(products = []) {
+  if (!products.length) return '';
+  return `<h5>商品清单 · 库存待确认</h5><ul class="shopping-products">${products.map(product => {
+    const {name, japaneseName, JAN, storeNumber, priceReference, onlinePrice, targetPrice, notes, copy, priority, sources} = product;
+    return `<li>
+      <p class="wallet-note"><strong>${escape(name)}</strong>${priority ? ` <span class="itinerary-status">${escape(priority)}</span>` : ''}
+        ${japaneseName ? `<br><span lang="ja">${escape(japaneseName)}</span>` : ''}
+        ${JAN ? `<br>JAN ${escape(JAN)}` : ''}${storeNumber ? `<br>店号 ${escape(storeNumber)}` : ''}
+        ${priceReference ? `<br>${escape(priceReference)}` : ''}${onlinePrice ? `<br>线上参考：${escape(onlinePrice)}` : ''}
+        ${targetPrice ? `<br>个人入手目标：${escape(targetPrice)}` : ''}${notes ? `<br>${escape(notes)}` : ''}
+      </p>
+      ${copy ? `<button class="wallet-action" type="button" data-copy-text="${escape(copy)}">${JAN ? '复制日文和 JAN' : '复制询问日文'}</button>` : ''}
+      ${renderSources(sources)}
+    </li>`;
+  }).join('')}</ul>`;
+}
+
+function openShoppingCard(hash) {
+  if (!hash.startsWith('#shop-')) return;
+  const card = document.getElementById(hash.slice(1));
+  if (card) card.open = true;
+  return card;
+}
+
+document.querySelector('#itinerarySection').addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#shop-"]');
+  if (link) openShoppingCard(link.hash);
+});
 
 function shoppingCard(place) {
   const {id, name, japaneseName, address, region, category, officialUrl, mapSearchUrl, note, shoppingQuest} = place;
-  const {hours, dates, routeNote, adult} = shoppingQuest;
+  const {hours, dates, routeNote, adult, priority, sources, products} = shoppingQuest;
   const visit = ATTRACTION_VISITS[id];
-  return `<details class="wallet-card itinerary-day">
+  return `<details id="shop-${escape(id)}" class="wallet-card itinerary-day">
     <summary>${escape(name)} ${adult ? '<span class="itinerary-status pending">成人相关</span>' : ''}<br>
-      <span class="wallet-dates">${escape(region)} · ${escape(category)} · ${escape(dates)}</span>
+      <span class="wallet-dates">${escape(region)} · ${escape(category)} · ${escape(dates)}</span>${priority ? ` <span class="itinerary-status">${escape(priority)}</span>` : ''}
     </summary>
     <div class="celebrity-event-body">
       <p class="wallet-note"><strong>日文原名</strong>　<span lang="ja">${escape(japaneseName)}</span><br>
@@ -31,6 +64,8 @@ function shoppingCard(place) {
         ${link(officialUrl, '官方资料')}
         <button type="button" class="wallet-action" data-route="${escape(japaneseName + ' ' + address)}">查乘车路线 ↗</button>
       </div>
+      ${renderSources(sources)}
+      ${renderProducts(products)}
     </div>
   </details>`;
 }
@@ -51,6 +86,7 @@ async function loadShoppingPlaces() {
       <div class="wallet-grid itinerary-days">${items.map(shoppingCard).join('')}</div>
     `).join('');
     status.textContent = `${places.length} 处购物地点`;
+    openShoppingCard(location.hash)?.scrollIntoView();
   } catch {
     status.textContent = '购物地点加载失败，请刷新页面。';
   }

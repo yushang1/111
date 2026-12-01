@@ -66,7 +66,33 @@
       "shoppingQuest": {
         "hours": "食品卖场通常10:00–20:00，部分档口及堂食时间不同。",
         "dates": "12月10日；12月11–12日经过京都站时备选",
-        "routeNote": "抵达京都站后，可在20:00前顺路补便当或伴手礼。"
+        "routeNote": "原有食品层继续保留。茶之菓还可去京都塔商场，阿阇梨饼看京都站食品区；京都高岛屋食品层也可按余量找伴手礼。",
+        "products": [
+          {
+            "name": "京都北山 茶之菓",
+            "japaneseName": "茶の菓",
+            "priceReference": "约 ¥951／5枚",
+            "notes": "抹茶夹心薄饼，可在京都塔商场店找，实际库存待确认。",
+            "sources": [
+              {
+                "label": "京都塔商场门店",
+                "url": "https://www.kyoto-tower-sando.jp/shop/index/123"
+              }
+            ]
+          },
+          {
+            "name": "满月 阿阇梨饼",
+            "japaneseName": "阿闍梨餅",
+            "priceReference": "现场确认",
+            "notes": "京都站食品区可找，红豆馅点心，购买时看保质期。",
+            "sources": [
+              {
+                "label": "JR PLUS 商品资料",
+                "url": "https://www.jr-plus.co.jp/gift/001611/"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -256,8 +282,83 @@
       "note": "运动品牌、户外装备、服饰、鞋履。",
       "shoppingQuest": {
         "hours": "零售10:00–20:00；部分店铺另有安排。",
-        "dates": "12月15日上午 · 主线",
-        "routeNote": "14日约19:40抵达酒店，离零售关门时间很近；15日逛完按主线预留前往关西机场的时间。"
+        "dates": "12/15 10:00–11:30 · 原主线购物窗口",
+        "routeNote": "按楼层图取舍，店号相近也要看实际楼层。型号、尺码、售价、促销、库存及退税现场确认；目标价为个人门槛。11:30离开回酒店取箱，12:30到机场优先。",
+        "priority": "先选 1–2 组品牌",
+        "products": [
+          {
+            "name": "Arc'teryx Beta Jacket",
+            "japaneseName": "アークテリクス ベータ ジャケット",
+            "priceReference": "日本原价参考 ¥68,200",
+            "targetPrice": "≤¥48,000",
+            "storeNumber": "7825"
+          },
+          {
+            "name": "Arc'teryx Gamma Hoody",
+            "japaneseName": "アークテリクス ガンマ フーディ",
+            "priceReference": "日本原价参考 ¥50,600",
+            "targetPrice": "≤¥35,000",
+            "storeNumber": "7825"
+          },
+          {
+            "name": "ASICS GEL-KAYANO 32",
+            "japaneseName": "ゲルカヤノ 32",
+            "priceReference": "日本原价参考 ¥22,000",
+            "targetPrice": "≤¥13,000",
+            "storeNumber": "2965"
+          },
+          {
+            "name": "ASICS GT-2000 14",
+            "japaneseName": "GT-2000 14",
+            "priceReference": "日本原价参考 ¥16,500",
+            "targetPrice": "≤¥10,000",
+            "storeNumber": "2965"
+          },
+          {
+            "name": "Mizuno WAVE CLAW 3 羽毛球鞋",
+            "japaneseName": "ミズノ ウエーブクロー 3",
+            "priceReference": "日本原价参考 ¥16,500",
+            "targetPrice": "≤¥10,000",
+            "storeNumber": "2820"
+          },
+          {
+            "name": "Salomon 户外鞋／服装",
+            "japaneseName": "サロモン",
+            "priceReference": "现场确认",
+            "storeNumber": "7820"
+          },
+          {
+            "name": "Onitsuka Tiger 鬼塚虎",
+            "japaneseName": "オニツカタイガー",
+            "priceReference": "现场确认",
+            "storeNumber": "6815"
+          },
+          {
+            "name": "Thermos 膳魔师",
+            "japaneseName": "サーモス",
+            "priceReference": "现场确认",
+            "storeNumber": "2505"
+          },
+          {
+            "name": "New Balance / The North Face / Columbia / BEAMS",
+            "priceReference": "现场确认",
+            "storeNumber": "见官方目录"
+          }
+        ],
+        "sources": [
+          {
+            "label": "品牌与楼层图",
+            "url": "https://www.premiumoutlets.co.jp/chs/rinku/brands/shop_name.html"
+          },
+          {
+            "label": "官方库存查询",
+            "url": "https://www.premiumoutlets.co.jp/stock-finder/rinku/"
+          },
+          {
+            "label": "营业日历",
+            "url": "https://www.premiumoutlets.co.jp/rinku/calendar/"
+          }
+        ]
       }
     },
     {
@@ -272,8 +373,598 @@
       "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A1%E3%82%AC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%88%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%AB%20%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%82%BF%E3%82%A6%E3%83%B3%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%B3%89%E4%BD%90%E9%87%8E%E5%B8%82%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E5%BE%80%E6%9D%A5%E5%8C%971-10",
       "note": "食品、伴手礼和日用品。",
       "shoppingQuest": {
-        "dates": "12月14日入住后 · 主线",
-        "routeNote": "与临空城奥特莱斯分开安排。"
+        "dates": "12/14 · 入住 OMO 后有余量再去",
+        "routeNote": "24小时营业参考；店铺支持免税，深夜免税柜台时间待确认。价格为此前商品资料参考，临空城售价及供货看现场。免税商品先登记、满足门槛，出境前海关确认。当晚吃的食品不作免税带出；冷藏食品、肉类及鲜果不作回国采购重点，入境要求以官方为准。",
+        "products": [
+          {
+            "name": "当晚吃｜满馅奶油泡芙",
+            "japaneseName": "クリームたっぷりシュークリーム",
+            "priceReference": "约 ¥105"
+          },
+          {
+            "name": "当晚吃｜TRIAL 自有品牌吐司",
+            "japaneseName": "トライアル 食パン",
+            "priceReference": "约 ¥102"
+          },
+          {
+            "name": "当晚吃｜滑蛋猪排饭便当、牛奶、布丁和甜品",
+            "japaneseName": "かつ丼／牛乳／プリン",
+            "priceReference": "现场确认",
+            "notes": "便当晚上可能售罄。"
+          },
+          {
+            "name": "带回候选｜糖果、巧克力、饼干",
+            "priceReference": "现场确认",
+            "notes": "KitKat 抹茶／日本限定、UHA 味觉糖、Puré 果汁软糖、Bourbon 饼干、明治抹茶巧克力、北海道牛奶饼干。"
+          },
+          {
+            "name": "带回候选｜茶与调味料",
+            "priceReference": "现场确认",
+            "notes": "焙茶、玄米茶、柚子胡椒、七味唐辛子。"
+          },
+          {
+            "name": "带回候选｜日用杂货",
+            "priceReference": "现场确认",
+            "notes": "牙刷、牙膏、入浴剂、保鲜袋、便携餐具。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chiikawa-kyoto-station",
+      "name": "Chiikawa 京都站圣诞快闪",
+      "japaneseName": "ちいかわ POP UP STORE エキマルア・ラ・モードJR京都駅西口店",
+      "city": "京都",
+      "region": "JR京都站",
+      "category": "购物",
+      "address": "JR京都駅 2F 西口改札外 エキマルア・ラ・モード",
+      "officialUrl": "https://prtimes.jp/main/html/rd/p/000000750.000026530.html",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20POP%20UP%20STORE%20%E3%82%A8%E3%82%AD%E3%83%9E%E3%83%AB%E3%82%A2%E3%83%BB%E3%83%A9%E3%83%BB%E3%83%A2%E3%83%BC%E3%83%89JR%E4%BA%AC%E9%83%BD%E9%A7%85%E8%A5%BF%E5%8F%A3%E5%BA%97%20JR%E4%BA%AC%E9%83%BD%E9%A7%85%202F%20%E8%A5%BF%E5%8F%A3%E6%94%B9%E6%9C%AD%E5%A4%96%20%E3%82%A8%E3%82%AD%E3%83%9E%E3%83%AB%E3%82%A2%E3%83%BB%E3%83%A9%E3%83%BB%E3%83%A2%E3%83%BC%E3%83%89",
+      "note": "快闪最后一天。",
+      "shoppingQuest": {
+        "hours": "11/26–12/10，通常10:00–21:00，12/10 18:00闭场。",
+        "dates": "12/10 · 可选",
+        "routeNote": "出关和转车优先，赶不上18:00就略过。",
+        "priority": "限时",
+        "products": [
+          {
+            "name": "圣诞泰迪熊挂件",
+            "japaneseName": "クリスマス テディベア",
+            "priceReference": "约 ¥2,420",
+            "notes": "参考款式和价格，公告只确认活动日程，现场商品及库存待确认。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "yodobashi-kyoto",
+      "name": "友都八喜京都",
+      "japaneseName": "ヨドバシカメラ マルチメディア京都",
+      "city": "京都",
+      "region": "JR京都站",
+      "category": "购物",
+      "address": "京都駅北側 京都ヨドバシ",
+      "officialUrl": "https://global.yodobashi/stores/yodobashi_camera/kyoto/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E4%BA%AC%E9%83%BD%20%E4%BA%AC%E9%83%BD%E9%A7%85%E5%8C%97%E5%81%B4%20%E4%BA%AC%E9%83%BD%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7",
+      "note": "按 JAN 找波加曼。可看游戏、相机配件及小型数码。",
+      "shoppingQuest": {
+        "hours": "玩具区营业看官网。",
+        "dates": "12/10 晚 · 顺路",
+        "routeNote": "JR京都站原 Bic 已关闭；Bic 线上价仅作为参照。普通手机、电脑及充电宝有明确价差或限定时再考虑。",
+        "priority": "优先找波加曼",
+        "products": [
+          {
+            "name": "波加曼精灵球发声玩具（册那）",
+            "japaneseName": "ぴょこぷにゅ ポッチャマ",
+            "priceReference": "官方标价 ¥2,200",
+            "notes": "打开球会弹出发声，触碰有反应。实体库存待确认。",
+            "JAN": "4904810075837",
+            "onlinePrice": "Bic 线上 ¥1,760；乐天线上 ¥2,035（参考）",
+            "priority": "重点",
+            "copy": "ぴょこぷにゅ ポッチャマはありますか？ JAN：4904810075837",
+            "sources": [
+              {
+                "label": "Takara Tomy 商品页",
+                "url": "https://takaratomymall.jp/shop/g/g4904810075837/"
+              },
+              {
+                "label": "宝可梦官方商品",
+                "url": "https://www.pokemoncenter-online.com/4904810075837.html"
+              },
+              {
+                "label": "Bic 线上参考",
+                "url": "https://www.biccamera.com/bc/item/15161107/"
+              },
+              {
+                "label": "乐天线上参考",
+                "url": "https://books.rakuten.co.jp/rb/18661022/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pokemon-center-kyoto",
+      "name": "宝可梦中心京都",
+      "japaneseName": "ポケモンセンターキョウト",
+      "city": "京都",
+      "region": "四条乌丸",
+      "category": "购物",
+      "address": "京都市下京区函谷鉾町78 SUINA室町 2F",
+      "officialUrl": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-kyoto",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%AD%E3%83%A7%E3%82%A6%E3%83%88%20%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E5%87%BD%E8%B0%B7%E9%89%BE%E7%94%BA78%20SUINA%E5%AE%A4%E7%94%BA%202F",
+      "note": "京都限定茶会皮卡丘及波加曼。",
+      "shoppingQuest": {
+        "hours": "10:00–20:00",
+        "dates": "12/11 · 顺路",
+        "routeNote": "东山行程之后有余量再去。",
+        "priority": "京都限定优先",
+        "products": [
+          {
+            "name": "京都茶会皮卡丘玩偶",
+            "japaneseName": "はんなりお茶会ごっこ ピカチュウ ぬいぐるみ",
+            "priceReference": "约 ¥3,300／只（12/1 起参考）",
+            "notes": "京都限定，男女款，库存待确认。",
+            "priority": "重点",
+            "copy": "京都限定のピカチュウのぬいぐるみはありますか？",
+            "sources": [
+              {
+                "label": "京都店官方页",
+                "url": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-kyoto"
+              }
+            ]
+          },
+          {
+            "name": "京都茶会皮卡丘挂件",
+            "japaneseName": "はんなりお茶会ごっこ ピカチュウ マスコット",
+            "priceReference": "约 ¥1,980／只（12/1 起参考）",
+            "notes": "京都限定，适合作小礼物，库存待确认。",
+            "priority": "重点",
+            "sources": [
+              {
+                "label": "京都店官方页",
+                "url": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-kyoto"
+              }
+            ]
+          },
+          {
+            "name": "波加曼精灵球发声玩具（册那）",
+            "japaneseName": "ぴょこぷにゅ ポッチャマ",
+            "priceReference": "官方标价 ¥2,200",
+            "notes": "打开球会弹出发声，触碰有反应。实体库存待确认。",
+            "JAN": "4904810075837",
+            "onlinePrice": "Bic 线上 ¥1,760；乐天线上 ¥2,035（参考）",
+            "priority": "重点",
+            "copy": "ぴょこぷにゅ ポッチャマはありますか？ JAN：4904810075837",
+            "sources": [
+              {
+                "label": "Takara Tomy 商品页",
+                "url": "https://takaratomymall.jp/shop/g/g4904810075837/"
+              },
+              {
+                "label": "宝可梦官方商品",
+                "url": "https://www.pokemoncenter-online.com/4904810075837.html"
+              },
+              {
+                "label": "Bic 线上参考",
+                "url": "https://www.biccamera.com/bc/item/15161107/"
+              },
+              {
+                "label": "乐天线上参考",
+                "url": "https://books.rakuten.co.jp/rb/18661022/"
+              }
+            ]
+          },
+          {
+            "name": "其他波加曼玩偶／挂件",
+            "japaneseName": "ポッチャマ グッズ／ぬいぐるみ／マスコット",
+            "priceReference": "现场确认",
+            "notes": "区分普通款与限定联名；京都限定资格及库存待确认。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chiikawa-land-kyoto",
+      "name": "Chiikawa Land 京都四条河原町店",
+      "japaneseName": "ちいかわらんど 京都四条河原町店",
+      "city": "京都",
+      "region": "四条河原町",
+      "category": "购物",
+      "address": "四条河原町 キデイランド京都四条河原町店 3F",
+      "officialUrl": "https://chiikawa-info.jp/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%E3%82%89%E3%82%93%E3%81%A9%20%E4%BA%AC%E9%83%BD%E5%9B%9B%E6%9D%A1%E6%B2%B3%E5%8E%9F%E7%94%BA%E5%BA%97%20%E5%9B%9B%E6%9D%A1%E6%B2%B3%E5%8E%9F%E7%94%BA%20%E3%82%AD%E3%83%87%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E4%BA%AC%E9%83%BD%E5%9B%9B%E6%9D%A1%E6%B2%B3%E5%8E%9F%E7%94%BA%E5%BA%97%203F",
+      "note": "Chiikawa 与 Kiddy Land 内其他 IP。",
+      "shoppingQuest": {
+        "hours": "11:00–21:00参考，当日入店限制待核。",
+        "dates": "12/11 · 顺路",
+        "routeNote": "新品指定门店和入店规则待核。",
+        "products": [
+          {
+            "name": "Chiikawa Clinic 第二弹",
+            "japaneseName": "ちいかわクリニック",
+            "priceReference": "现场确认",
+            "notes": "牙齿造型挂件及小手办。12/11起发售为参考，适用分店、入店方式及库存待核。",
+            "sources": [
+              {
+                "label": "新品公告入口",
+                "url": "https://chiikawa-info.jp/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "nintendo-kyoto",
+      "name": "Nintendo KYOTO",
+      "japaneseName": "Nintendo KYOTO",
+      "city": "京都",
+      "region": "四条河原町",
+      "category": "购物",
+      "address": "京都髙島屋S.C.［T8］7F",
+      "officialUrl": "https://www.nintendo.com/jp/topics/article/f3c8fd7e-587f-4067-89c5-f88b48a63fc2",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=Nintendo%20KYOTO%20%E4%BA%AC%E9%83%BD%E9%AB%99%E5%B3%B6%E5%B1%8BS.C.%EF%BC%BBT8%EF%BC%BD7F",
+      "note": "任天堂周边、京都传统工艺联名；商品、价格及库存待确认。",
+      "shoppingQuest": {
+        "hours": "10:30–20:00参考。",
+        "dates": "12/11 · 顺路",
+        "routeNote": "还有购物余量时去；高岛屋食品楼层可顺看伴手礼。"
+      }
+    },
+    {
+      "id": "snoopy-chaya-nishiki",
+      "name": "史努比茶屋 京都锦店",
+      "japaneseName": "SNOOPY茶屋 京都錦店",
+      "city": "京都",
+      "region": "锦市场",
+      "category": "购物",
+      "address": "京都 錦市場",
+      "officialUrl": "https://www.kyoto-nishiki.or.jp/stores/snoopychaya/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=SNOOPY%E8%8C%B6%E5%B1%8B%20%E4%BA%AC%E9%83%BD%E9%8C%A6%E5%BA%97%20%E4%BA%AC%E9%83%BD%20%E9%8C%A6%E5%B8%82%E5%A0%B4",
+      "note": "西阵织零钱包、清水烧茶碗为选购方向，库存和价格待确认。",
+      "shoppingQuest": {
+        "hours": "营业时间待核。",
+        "dates": "12/11 · 顺路",
+        "routeNote": "锦市场 Chiikawa 卡斯特拉店开业期采用预约制；旅行日期抽签已于11/28截止为参考，勿为此专程。",
+        "sources": [
+          {
+            "label": "Chiikawa 开业公告入口",
+            "url": "https://www.chiikawamogumogu.jp/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sumikko-kiyomizuzaka",
+      "name": "角落生物堂 京都清水坂店",
+      "japaneseName": "すみっコぐらし堂 京都清水坂店",
+      "city": "京都",
+      "region": "清水坂",
+      "category": "购物",
+      "address": "京都 清水坂",
+      "officialUrl": "https://sumikkogurashido.jp/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%BF%E3%81%A3%E3%82%B3%E3%81%90%E3%82%89%E3%81%97%E5%A0%82%20%E4%BA%AC%E9%83%BD%E6%B8%85%E6%B0%B4%E5%9D%82%E5%BA%97%20%E4%BA%AC%E9%83%BD%20%E6%B8%85%E6%B0%B4%E5%9D%82",
+      "note": "地域周边，具体款式、价格和库存待确认。",
+      "shoppingQuest": {
+        "hours": "营业时间待核。",
+        "dates": "12/11 · 顺路",
+        "routeNote": "清水寺主线途中按余量。"
+      }
+    },
+    {
+      "id": "chiikawa-fushimi",
+      "name": "Chiikawa 伏见店",
+      "japaneseName": "ちいかわもぐもぐ本舗 京都伏見店",
+      "city": "京都",
+      "region": "伏见稻荷",
+      "category": "购物",
+      "address": "京都市伏見区深草稲荷中之町46-1",
+      "officialUrl": "https://www.chiikawamogumogu.jp/stores/fushimi/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%E3%82%82%E3%81%90%E3%82%82%E3%81%90%E6%9C%AC%E8%88%97%20%E4%BA%AC%E9%83%BD%E4%BC%8F%E8%A6%8B%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%B8%82%E4%BC%8F%E8%A6%8B%E5%8C%BA%E6%B7%B1%E8%8D%89%E7%A8%B2%E8%8D%B7%E4%B8%AD%E4%B9%8B%E7%94%BA46-1",
+      "note": "三周年舞妓挂件，另可找伏见稻荷狐狸造型、刺绣包、饼干。",
+      "shoppingQuest": {
+        "hours": "09:30–17:30参考；周六需电子入店券。",
+        "dates": "12/12 · 有券才去",
+        "routeNote": "12/12 周六需官方 LINE 先到先得电子券。12/11 20:00 JST（北京时间19:00）开始申请，以当周公告为准。没有券就跳过，不影响伏见稻荷主线和14:35三得利。",
+        "priority": "需 LINE 电子入店券",
+        "products": [
+          {
+            "name": "伏见三周年舞妓造型挂件",
+            "japaneseName": "ちいかわもぐもぐ本舗 舞妓さんなみんなのマスコット",
+            "priceReference": "约 ¥2,530／只",
+            "notes": "11/13 推出，商品库存待确认。",
+            "priority": "重点",
+            "sources": [
+              {
+                "label": "官方三周年商品公告",
+                "url": "https://www.chiikawamogumogu.jp/products/product-2649/"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "label": "官方入店规则及 LINE",
+            "url": "https://www.chiikawamogumogu.jp/2026/10/23/post-2472/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pokemon-center-osaka",
+      "name": "宝可梦中心大阪",
+      "japaneseName": "ポケモンセンターオーサカ",
+      "city": "大阪",
+      "region": "梅田",
+      "category": "购物",
+      "address": "大丸梅田店 13F",
+      "officialUrl": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-osaka",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%AA%E3%83%BC%E3%82%B5%E3%82%AB%20%E5%A4%A7%E4%B8%B8%E6%A2%85%E7%94%B0%E5%BA%97%2013F",
+      "note": "波加曼及皮卡丘周边。",
+      "shoppingQuest": {
+        "hours": "10:00–20:00参考。",
+        "dates": "12/14 · 梅田顺路",
+        "routeNote": "与大阪DX二选一即可。关西机场旧宝可梦店关闭为参考，别把采购留到机场。",
+        "priority": "优先找波加曼",
+        "products": [
+          {
+            "name": "波加曼精灵球发声玩具（册那）",
+            "japaneseName": "ぴょこぷにゅ ポッチャマ",
+            "priceReference": "官方标价 ¥2,200",
+            "notes": "打开球会弹出发声，触碰有反应。实体库存待确认。",
+            "JAN": "4904810075837",
+            "onlinePrice": "Bic 线上 ¥1,760；乐天线上 ¥2,035（参考）",
+            "priority": "重点",
+            "copy": "ぴょこぷにゅ ポッチャマはありますか？ JAN：4904810075837",
+            "sources": [
+              {
+                "label": "Takara Tomy 商品页",
+                "url": "https://takaratomymall.jp/shop/g/g4904810075837/"
+              },
+              {
+                "label": "宝可梦官方商品",
+                "url": "https://www.pokemoncenter-online.com/4904810075837.html"
+              },
+              {
+                "label": "Bic 线上参考",
+                "url": "https://www.biccamera.com/bc/item/15161107/"
+              },
+              {
+                "label": "乐天线上参考",
+                "url": "https://books.rakuten.co.jp/rb/18661022/"
+              }
+            ]
+          },
+          {
+            "name": "其他波加曼玩偶／挂件",
+            "japaneseName": "ポッチャマ グッズ／ぬいぐるみ／マスコット",
+            "priceReference": "现场确认",
+            "notes": "区分普通款与限定联名；京都限定资格及库存待确认。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "yodobashi-umeda",
+      "name": "友都八喜梅田",
+      "japaneseName": "ヨドバシカメラ マルチメディア梅田",
+      "city": "大阪",
+      "region": "梅田",
+      "category": "购物",
+      "address": "大阪市北区大深町1-1",
+      "officialUrl": "https://global.yodobashi/stores/yodobashi_camera/umeda/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E6%A2%85%E7%94%B0%20%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E5%A4%A7%E6%B7%B1%E7%94%BA1-1",
+      "note": "玩具、游戏、相机和小型数码配件。",
+      "shoppingQuest": {
+        "hours": "玩具区营业看官网。",
+        "dates": "12/14 · 梅田顺路",
+        "routeNote": "先用 JAN 找波加曼；按 THE BAR OSAKA 和离开大阪的时间取舍。",
+        "products": [
+          {
+            "name": "波加曼精灵球发声玩具（册那）",
+            "japaneseName": "ぴょこぷにゅ ポッチャマ",
+            "priceReference": "官方标价 ¥2,200",
+            "notes": "打开球会弹出发声，触碰有反应。实体库存待确认。",
+            "JAN": "4904810075837",
+            "onlinePrice": "Bic 线上 ¥1,760；乐天线上 ¥2,035（参考）",
+            "priority": "重点",
+            "copy": "ぴょこぷにゅ ポッチャマはありますか？ JAN：4904810075837",
+            "sources": [
+              {
+                "label": "Takara Tomy 商品页",
+                "url": "https://takaratomymall.jp/shop/g/g4904810075837/"
+              },
+              {
+                "label": "宝可梦官方商品",
+                "url": "https://www.pokemoncenter-online.com/4904810075837.html"
+              },
+              {
+                "label": "Bic 线上参考",
+                "url": "https://www.biccamera.com/bc/item/15161107/"
+              },
+              {
+                "label": "乐天线上参考",
+                "url": "https://books.rakuten.co.jp/rb/18661022/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pokemon-center-osaka-dx",
+      "name": "宝可梦中心大阪 DX",
+      "japaneseName": "ポケモンセンターオーサカDX",
+      "city": "大阪",
+      "region": "心斋桥",
+      "category": "购物",
+      "address": "大丸心斎橋店 本館9F",
+      "officialUrl": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-osakadx",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%AA%E3%83%BC%E3%82%B5%E3%82%ABDX%20%E5%A4%A7%E4%B8%B8%E5%BF%83%E6%96%8E%E6%A9%8B%E5%BA%97%20%E6%9C%AC%E9%A4%A89F",
+      "note": "波加曼及皮卡丘周边。",
+      "shoppingQuest": {
+        "hours": "随大丸百货营业。",
+        "dates": "12/14 · 备选",
+        "routeNote": "梅田店不合适且顺路才去。",
+        "products": [
+          {
+            "name": "波加曼精灵球发声玩具（册那）",
+            "japaneseName": "ぴょこぷにゅ ポッチャマ",
+            "priceReference": "官方标价 ¥2,200",
+            "notes": "打开球会弹出发声，触碰有反应。实体库存待确认。",
+            "JAN": "4904810075837",
+            "onlinePrice": "Bic 线上 ¥1,760；乐天线上 ¥2,035（参考）",
+            "priority": "重点",
+            "copy": "ぴょこぷにゅ ポッチャマはありますか？ JAN：4904810075837",
+            "sources": [
+              {
+                "label": "Takara Tomy 商品页",
+                "url": "https://takaratomymall.jp/shop/g/g4904810075837/"
+              },
+              {
+                "label": "宝可梦官方商品",
+                "url": "https://www.pokemoncenter-online.com/4904810075837.html"
+              },
+              {
+                "label": "Bic 线上参考",
+                "url": "https://www.biccamera.com/bc/item/15161107/"
+              },
+              {
+                "label": "乐天线上参考",
+                "url": "https://books.rakuten.co.jp/rb/18661022/"
+              }
+            ]
+          },
+          {
+            "name": "其他波加曼玩偶／挂件",
+            "japaneseName": "ポッチャマ グッズ／ぬいぐるみ／マスコット",
+            "priceReference": "现场确认",
+            "notes": "区分普通款与限定联名；京都限定资格及库存待确认。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "myakumyakuhouse-hanshin",
+      "name": "MYAKU-MYAKU 阪神梅田官方店",
+      "japaneseName": "ミャクミャク オフィシャルストア 阪神梅田本店",
+      "city": "大阪",
+      "region": "梅田",
+      "category": "购物",
+      "address": "阪神梅田本店",
+      "officialUrl": "https://myakumyakuhouse.jp/officialstore/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%9F%E3%83%A3%E3%82%AF%E3%83%9F%E3%83%A3%E3%82%AF%20%E3%82%AA%E3%83%95%E3%82%A3%E3%82%B7%E3%83%A3%E3%83%AB%E3%82%B9%E3%83%88%E3%82%A2%20%E9%98%AA%E7%A5%9E%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97%20%E9%98%AA%E7%A5%9E%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97",
+      "note": "世博吉祥物、阪神虎联名为参考，实际商品及库存待确认。",
+      "shoppingQuest": {
+        "hours": "以官方店铺公告为准。",
+        "dates": "12/14 · 备选",
+        "routeNote": "仅梅田顺路有空时看。"
+      }
+    },
+    {
+      "id": "shuttle-house-namba",
+      "name": "SHUTTLE HOUSE 大阪难波本店",
+      "japaneseName": "シャトルハウス 大阪店",
+      "city": "大阪",
+      "region": "难波",
+      "category": "购物",
+      "address": "大阪市浪速区難波中2-8-91 2F・3F",
+      "officialUrl": "https://shuttle-house.com/page/Shop%7COsaka?lang=en",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%82%B7%E3%83%A3%E3%83%88%E3%83%AB%E3%83%8F%E3%82%A6%E3%82%B9%20%E5%A4%A7%E9%98%AA%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-8-91%202F%E3%83%BB3F",
+      "note": "羽毛球拍、鞋、球线、手胶，尤尼克斯和美津浓；日本限定及价格待核。",
+      "shoppingQuest": {
+        "hours": "10:00–20:00参考。",
+        "dates": "12/14 · 经过难波才去",
+        "routeNote": "经过难波且时间够才进店，取行李和南海出发优先。",
+        "products": [
+          {
+            "name": "羽毛球专项",
+            "japaneseName": "バドミントン ラケット／シューズ／ガット／グリップ",
+            "priceReference": "现场确认",
+            "notes": "型号、尺码、是否日本限定及库存待确认。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ippodo-kyoto",
+      "name": "一保堂京都本店",
+      "japaneseName": "一保堂茶舗 京都本店",
+      "city": "京都",
+      "region": "寺町",
+      "category": "购物",
+      "address": "京都市中京区常盤木町52",
+      "officialUrl": "https://www.ippodo-tea.co.jp/blogs/news/renewal_matcha2026",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E4%BF%9D%E5%A0%82%E8%8C%B6%E8%88%97%20%E4%BA%AC%E9%83%BD%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%B8%B8%E7%9B%A4%E6%9C%A8%E7%94%BA52",
+      "note": "抹茶、焙茶及伴手礼。",
+      "shoppingQuest": {
+        "hours": "营业时间看店方公告。",
+        "dates": "12/11 · 顺路",
+        "routeNote": "京都市内购买即可。",
+        "products": [
+          {
+            "name": "京极之昔 抹茶",
+            "japaneseName": "京極の昔",
+            "priceReference": "约 ¥2,484／20g",
+            "notes": "京都限定参考，库存待确认。",
+            "sources": [
+              {
+                "label": "官方抹茶公告",
+                "url": "https://www.ippodo-tea.co.jp/blogs/news/renewal_matcha2026"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "itoya-kyoto",
+      "name": "京都伊东屋",
+      "japaneseName": "伊東屋 京都店",
+      "city": "京都",
+      "region": "四条河原町",
+      "category": "购物",
+      "address": "京都髙島屋S.C. 伊東屋 京都店",
+      "officialUrl": "https://www.ito-ya.co.jp/store/itoya/kyoto/index.html",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BC%8A%E6%9D%B1%E5%B1%8B%20%E4%BA%AC%E9%83%BD%E5%BA%97%20%E4%BA%AC%E9%83%BD%E9%AB%99%E5%B3%B6%E5%B1%8BS.C.%20%E4%BC%8A%E6%9D%B1%E5%B1%8B%20%E4%BA%AC%E9%83%BD%E5%BA%97",
+      "note": "日本文具、钢笔、自动铅笔。",
+      "shoppingQuest": {
+        "hours": "楼层及营业时间看官网。",
+        "dates": "12/11 · 顺路",
+        "routeNote": "有余量与高岛屋一起看；商品库存待确认。"
+      }
+    },
+    {
+      "id": "nara-station-gifts",
+      "name": "近铁奈良站｜大佛布丁与鹿周边",
+      "japaneseName": "まほろば大仏プリン 近鉄奈良駅店",
+      "city": "奈良",
+      "region": "近铁奈良站",
+      "category": "购物",
+      "address": "近鉄奈良駅",
+      "officialUrl": "https://daibutsu-purin.com/shop/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%BE%E3%81%BB%E3%82%8D%E3%81%B0%E5%A4%A7%E4%BB%8F%E3%83%97%E3%83%AA%E3%83%B3%20%E8%BF%91%E9%89%84%E5%A5%88%E8%89%AF%E9%A7%85%E5%BA%97%20%E8%BF%91%E9%89%84%E5%A5%88%E8%89%AF%E9%A7%85",
+      "note": "布丁可在奈良吃完，玻璃瓶可留；冷藏商品不作回国采购重点。",
+      "shoppingQuest": {
+        "hours": "营业时间及临时调整待核。",
+        "dates": "12/13 · 取箱或进站时顺路",
+        "routeNote": "马拉松日留出绕行时间。鹿周边也可在奈良公园顺看，不专程。",
+        "products": [
+          {
+            "name": "奈良大佛布丁",
+            "japaneseName": "まほろば大仏プリン",
+            "priceReference": "约 ¥378 小瓶／¥864 大瓶",
+            "notes": "冷藏，适合现场吃，库存待确认。"
+          },
+          {
+            "name": "奈良鹿小挂件",
+            "japaneseName": "奈良の鹿 グッズ／キーホルダー",
+            "priceReference": "现场确认",
+            "notes": "具体门店、款式及库存待确认。"
+          }
+        ]
       }
     }
   ]
