@@ -110,10 +110,61 @@ document.addEventListener('click',event=>{
   };
 });
 document.querySelector('#stationPhraseDialog').addEventListener('click',event=>{if(event.target===event.currentTarget)event.currentTarget.close()});
-const tripAnchors=['#p2Tax','#naraTraffic','#toyoGuide','#harukaAirportGuide'];
+const dateNav=document.getElementById('itineraryDateNav');
+const dayPanels=[...document.querySelectorAll('#itinerarySection .itinerary-day')];
+const japanCalendar=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'});
+let today=japanCalendar.format(new Date());
+const dayButtons=new Map();
+function selectDay(panel){
+  for(const [day,button] of dayButtons){
+    day.hidden=day!==panel;
+    button.setAttribute('aria-pressed',String(day===panel));
+  }
+  panel.open=true;
+}
+for(const panel of dayPanels){
+  const time=panel.querySelector('summary time');
+  const date=time.dateTime;
+  panel.id='trip-day-'+date;
+  const button=document.createElement('button');
+  button.type='button';
+  button.dataset.date=date;
+  button.textContent=date.slice(5).replace('-','/');
+  button.setAttribute('aria-label',panel.querySelector('summary').textContent);
+  button.setAttribute('aria-controls',panel.id);
+  button.addEventListener('click',()=>{
+    const top=dateNav.getBoundingClientRect().top;
+    selectDay(panel);
+    if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+    if(top<=1)dateNav.parentElement.scrollIntoView({block:'start'});
+  });
+  dateNav.append(button);
+  dayButtons.set(panel,button);
+}
+function selectCalendarDay(){
+  for(const button of dayButtons.values()){
+    if(button.dataset.date===today)button.setAttribute('aria-current','date');
+    else button.removeAttribute('aria-current');
+  }
+  const panel=dayPanels.find(day=>dayButtons.get(day).dataset.date>=today)||dayPanels.at(-1);
+  selectDay(panel);
+}
+selectCalendarDay();
+dateNav.hidden=false;
+document.addEventListener('visibilitychange',()=>{
+  const date=japanCalendar.format(new Date());
+  if(document.visibilityState==='visible'&&date!==today){
+    today=date;
+    selectCalendarDay();
+  }
+});
+const tripAnchors=['#p2Tax','#naraTraffic','#toyoGuide','#harukaAirportGuide',
+  ...dayPanels.map(panel=>'#'+panel.querySelector('[data-day-route]').id)];
 function openTripAnchor(hash){
   if(!tripAnchors.includes(hash))return;
   const target=document.getElementById(hash.slice(1));
+  const day=target?.closest('.itinerary-day');
+  if(day)selectDay(day);
   for(let details=target?.closest('details');details;details=details.parentElement?.closest('details'))details.open=true;
   return target;
 }

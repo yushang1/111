@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="app.css?v=food-20261115">
   <link rel="stylesheet" href="map.css">
-  <link rel="stylesheet" href="travel-guide.css?v=trip-entry-20261201">
+  <link rel="stylesheet" href="travel-guide.css?v=itinerary-day-20261201">
   <link rel="stylesheet" href="maplibre-gl.css">
   <title>关西口袋收藏</title>
 </head>
@@ -190,20 +190,23 @@
       </section>
       <section id="tripView" class="view active" aria-labelledby="tripTitle">
         <div class="section-head"><h2 id="tripTitle">出行</h2><button id="tripBackup" class="outline-btn">备份</button></div>
-        <nav class="wallet-shortcuts" aria-label="出行资料"><button type="button" data-jump="flightSection">往返航班</button><button type="button" data-jump="staySection">住宿</button><button type="button" data-jump="bookingSection">预约</button><button type="button" data-jump="p2Prep">交通与应急</button><button type="button" data-jump="prepSection">准备事项</button><button type="button" data-jump="sideQuestSection">明星活动</button><button type="button" data-jump="shoppingQuestSection">购物寻宝</button></nav>
         <section id="itinerarySection" class="wallet-section" aria-labelledby="itineraryTitle">
           <div class="wallet-section-head"><h3 id="itineraryTitle">六天五晚行程</h3></div>
           <p class="wallet-dates">2026年12月10日—15日 · 日本当地时间</p>
+          <nav id="itineraryDateNav" class="itinerary-date-nav" aria-label="按日期查看行程" hidden></nav>
           <div class="wallet-grid itinerary-days">
             <details class="wallet-card itinerary-day" open>
               <summary><time datetime="2026-12-10">12月10日（周四）</time>｜京都初见</summary>
+              <div class="day-brief">
+                <p><strong>15:00 抵达关西机场 T1</strong>（国航 CA857）。入境取行李后，搭 HARUKA 去京都。</p>
+                <div class="wallet-actions"><a class="wallet-action" href="#day-route-10">机场到酒店</a><a class="wallet-action" href="#harukaAirportGuide">HARUKA 换票</a></div>
+              </div>
               <ul>
-                <li><span class="itinerary-status">计划前往</span> 国航 <strong>CA857 15:00</strong> 抵达关西机场 T1，前往京都。</li>
                 <li><span class="itinerary-status reserved">已预订</span> 入住京都梅小路皇家花园酒店，13日退房。</li>
                 <li>按抵达时间和体力，自由探索梅小路公园、京都站及周边。</li>
               </ul>
               <details class="itinerary-options"><summary>顺路购物与可选体验</summary><ul><li><a href="#shop-chiikawa-kyoto-station">Chiikawa 快闪</a> 18:00闭场，赶得上才逛。<a href="#shop-yodobashi-kyoto">友都八喜京都</a>可在晚间找波加曼。</li><li><a href="https://www.kyoto-station-building.co.jp/graphical_illumination/" target="_blank" rel="noopener noreferrer">京都站大阶梯灯光 ↗</a> 免费，15:00–22:00参考，晚间顺路。</li></ul></details>
-              <details class="itinerary-options p2-card"><summary>交通｜关西机场 → 京都梅小路</summary><div class="toyo-guide-content"><p><strong>15:00 T1 落地</strong>。16:00–17:00 预留入境、取行李及启用或换票时间，按实际出关调整。T1 二楼连通 <span lang="ja">関西空港駅</span>，走 JR 入口。</p>
+              <details class="itinerary-options p2-card" id="day-route-10" data-day-route><summary>交通｜关西机场 → 京都梅小路</summary><div class="toyo-guide-content"><p><strong>15:00 T1 落地</strong>。16:00–17:00 预留入境、取行李及启用或换票时间，按实际出关调整。T1 二楼连通 <span lang="ja">関西空港駅</span>，走 JR 入口。</p>
 <p><span lang="ja">JR特急 はるか（京都方面） → 京都駅</span>。17点左右仅参考，通常约75–90分钟；选出关后实际能搭的车。</p>
 <p><span lang="ja">JR嵯峨野線 普通（嵯峨嵐山・亀岡・園部方面） → 梅小路京都西駅</span>，确认停站，酒店出站约1分钟。18:30–19:30 入住为目标。HARUKA 票是否涵盖后段、是否要出闸另刷 ICOCA，看所买商品。</p>
 <p><strong>HARUKA 淘宝已购买，待使用／兑换。</strong> 票券类型待确认。先在淘宝订单里核对12月10日有效区间、是否包含基本车费和特急费、取票或启用办法、指定席及误车规则。带护照原件，备好订单和电子凭证。</p>
@@ -274,12 +277,14 @@
             </details>
             <details class="wallet-card itinerary-day" open>
               <summary><time datetime="2026-12-11">12月11日（周五）</time>｜经典京都</summary>
+              <div class="day-brief">
+                <p><strong>上午</strong> 清水寺、三年坂、二年坂、八坂塔。<br><strong>下午</strong> 八坂神社、祇园、花见小路、鸭川。</p>
+                <div class="wallet-actions"><a class="wallet-action" href="#day-route-11">怎么去京都东山</a></div>
+              </div>
               <ul>
-                <li><span class="itinerary-status">计划前往</span> <strong>上午</strong> 清水寺、三年坂、二年坂、八坂塔周边。</li>
-                <li><strong>下午</strong> 八坂神社、祇园、花见小路、鸭川。</li>
                 <li>抹茶甜品和特色餐饮按附近收藏随选。</li>
               </ul>
-              <details class="itinerary-options p2-card"><summary>交通｜京都东山往返</summary><div class="toyo-guide-content"><p><span lang="ja">梅小路京都西駅 → JR嵯峨野線 普通（京都方面） → 京都駅</span>。换京都市巴士206路，确认往清水寺／祇園方向，<span lang="ja">五条坂</span>下车后步行上坡。206是循环线路，站位和方向看现场。</p>
+              <details class="itinerary-options p2-card" id="day-route-11" data-day-route><summary>交通｜京都东山往返</summary><div class="toyo-guide-content"><p><span lang="ja">梅小路京都西駅 → JR嵯峨野線 普通（京都方面） → 京都駅</span>。换京都市巴士206路，确认往清水寺／祇園方向，<span lang="ja">五条坂</span>下车后步行上坡。206是循环线路，站位和方向看现场。</p>
 <p>景点间步行。祇园避免进入私人小巷，遵守禁拍标识。</p>
 <p>回程可在祇园乘206路往 <span lang="ja">京都駅</span>；公交拥挤时，步行到 <span lang="ja">京阪 祇園四条駅 → 七条駅</span>，再步行或转公交到京都站，必要时短途打车。京都站换 JR 普通回 <span lang="ja">梅小路京都西駅</span>。</p>
 <p class="wallet-note"><a href="https://www.city.kyoto.lg.jp/kotsu/" target="_blank" rel="noopener noreferrer">京都市巴士 ↗</a> · <a href="https://www2.city.kyoto.lg.jp/kotsu/webguide/en/index.html" target="_blank" rel="noopener noreferrer">英文交通指南 ↗</a></p></div></details>
@@ -292,12 +297,15 @@
             </details>
             <details class="wallet-card itinerary-day" open>
               <summary><time datetime="2026-12-12">12月12日（周六）</time>｜神社、啤酒与京都夜游</summary>
+              <div class="day-brief">
+                <p><strong>12:45 左右回到京都站</strong>，转车去长冈京。<br><strong>14:35–16:05</strong> 三得利特别试饮，已预约，¥3,000 现场付。</p>
+                <div class="wallet-actions"><button type="button" class="wallet-action" data-open-suntory>打开参观攻略</button><a class="wallet-action" href="#day-route-12">当天往返路线</a></div>
+              </div>
               <ul>
                 <li><span class="itinerary-status">计划前往</span> <strong>上午首选</strong> 伏见稻荷大社、千本鸟居、稻荷山。</li>
-                <li><span class="itinerary-status reserved">已预约</span> <strong>14:35–16:05</strong> 三得利京都天然水啤酒厂特别试饮体验，3,000日元现场付款。<button type="button" class="wallet-edit" data-open-suntory>打开参观攻略</button></li>
                 <li><span class="itinerary-status">计划前往</span> <strong>晚上</strong> 东寺夜间特别开放，之后在京都站周边自由活动。</li>
               </ul>
-              <details class="itinerary-options p2-card"><summary>交通｜伏见稻荷 → 三得利 → 东寺</summary><div class="toyo-guide-content"><p><span lang="ja">梅小路京都西駅 → 京都駅 → JR奈良線 普通（奈良方面） → 稲荷駅</span>。确认停稲荷，避免坐不停的快速车；参拜后原路返回。岚山与伏见稻荷二选一。</p>
+              <details class="itinerary-options p2-card" id="day-route-12" data-day-route><summary>交通｜伏见稻荷 → 三得利 → 东寺</summary><div class="toyo-guide-content"><p><span lang="ja">梅小路京都西駅 → 京都駅 → JR奈良線 普通（奈良方面） → 稲荷駅</span>。确认停稲荷，避免坐不停的快速车；参拜后原路返回。岚山与伏见稻荷二选一。</p>
 <p>目标12:45前后回到 <span lang="ja">京都駅</span>。乘 <span lang="ja">JR京都線（大阪方面）</span>普通或确认停站的快速到 <span lang="ja">長岡京駅</span>，从<span lang="ja">西口バスターミナル 1番のりば</span>搭免费接驳，车程约10分钟。目标13:45–14:00前到厂，签到以确认单为准。</p>
 <p>13:20→13:30、14:10→14:20，以及返程16:30→16:40均为旧表候选，12月12日实际班次待核实。13:20若有车优先；14:10偏紧，错过接驳从长冈京站打车。阪急 <span lang="ja">西山天王山駅</span> 步行约10分钟为另一方案。</p>
 <p>三得利14:35–16:05已预约，¥3,000现场付。结束后回 <span lang="ja">長岡京駅 → JR京都線（京都方面） → 京都駅</span>，步行或乘近铁到 <span lang="ja">東寺駅</span> 后步行。东寺夜场18:00–21:30，21:00截止，东门入场，¥1,000。回酒店前看当晚末班。</p>
@@ -311,15 +319,18 @@
             </details>
             <details class="wallet-card itinerary-day" open>
               <summary><time datetime="2026-12-13">12月13日（周日）</time>｜奈良自然探索</summary>
+              <div class="day-brief">
+                <p><strong>06:30–07:00 退房去奈良</strong>，优先铁路＋步行。<br><strong>约 15:00</strong> 判断能否赶上 <strong>17:20 东洋 Show</strong>（场次待确认）。来不及就继续逛奈良，留给 14 日。</p>
+                <div class="wallet-actions"><a class="wallet-action" href="#day-route-13">乘车与寄存</a><a class="wallet-action" href="#naraTraffic">中文地图与绕行</a></div>
+              </div>
               <ul>
                 <li><span class="itinerary-status">计划前往</span> 京都退房后尽早出发，游览奈良公园看鹿、东大寺、二月堂、若草山、春日大社。</li>
                 <li><strong>若草山优先</strong>，当天是常规登山季最后一天。</li>
-                <li><strong>奈良马拉松</strong> 约 08:30–15:00 分路段管制，建议铁路＋步行。<a href="#naraTraffic">中文地图与绕行</a>。</li>
+                <li><strong>奈良马拉松</strong> 约 08:30–15:00 分路段管制，建议铁路＋步行。</li>
                 <li><span class="itinerary-status reserved">已预订</span> 傍晚前往大阪，入住多美迎 Premium 大阪难波酒店本馆。</li>
-                <li><span class="itinerary-status pending">预留场次 · 待确认</span> 东洋 Show 首选 <strong>17:20 第三场</strong>。按奈良游玩进度决定，时间不足就留给14日。</li>
               </ul>
               <details class="itinerary-options"><summary>顺路购物与可选体验</summary><ul><li><a href="#shop-nara-station-gifts">大佛布丁和奈良鹿周边</a>，进站或取箱时顺路。</li></ul></details>
-              <details class="itinerary-options p2-card"><summary>交通、寄存行李与马拉松地图</summary><div class="toyo-guide-content"><p><strong>06:30–07:00 退房</strong>，约07:00乘 JR 从 <span lang="ja">梅小路京都西駅</span> 到 <span lang="ja">京都駅</span>，转 <span lang="ja">近鉄京都駅</span>。优先 <span lang="ja">近鉄京都線 急行・近鉄奈良行き</span>；否则在 <span lang="ja">大和西大寺駅</span> 换 <span lang="ja">近鉄奈良線</span>。急行可刷 ICOCA，特急另购特急券。约40–50分钟、¥760为参考，目标08:00–08:30到近铁奈良。</p>
+              <details class="itinerary-options p2-card" id="day-route-13" data-day-route><summary>交通、寄存行李与马拉松地图</summary><div class="toyo-guide-content"><p><strong>06:30–07:00 退房</strong>，约07:00乘 JR 从 <span lang="ja">梅小路京都西駅</span> 到 <span lang="ja">京都駅</span>，转 <span lang="ja">近鉄京都駅</span>。优先 <span lang="ja">近鉄京都線 急行・近鉄奈良行き</span>；否则在 <span lang="ja">大和西大寺駅</span> 换 <span lang="ja">近鉄奈良線</span>。急行可刷 ICOCA，特急另购特急券。约40–50分钟、¥760为参考，目标08:00–08:30到近铁奈良。</p>
 <p><strong>首选近铁奈良站柜子</strong>。旧公示参考551格（超大49、大248、中91、小163）；马拉松日可能满且尺寸、支付均以现场为准。记录柜号、位置和操作，保留钥匙、IC卡或密码。满柜时找附近柜或人工点。站内观光案内所人工寄存参考09:00–16:00、14:00停止接收，晚于16:00取件不适用。也可提前向两家酒店确认配送、价格和签收；<a href="https://www.kkday.com/en/product/570982" target="_blank" rel="noopener noreferrer">KKday 候选 ↗</a>参考10点前交、16点前到，可订及实际送达待核。</p>
 <div id="naraTraffic" class="p2-anchor"><h4>12月13日奈良马拉松｜先看市区图</h4><p>约08:30–15:00 分路段管制。东大寺境内也有赛事路线。跑者经过时勿横穿；往东大寺或春日大社，优先看 <span lang="ja">県庁東交差点</span> 地下通道和北侧人行道，跟现场标志走。回站多留30–60分钟，各路段解除时间不同。尽量步行。若草山09:00–17:00、¥150，常规登山季最后一天；当天临时变化待核。</p><div class="suntory-photos">
     <figure class="suntory-photo"><a href="nara-maps/nara_city_zh.png" target="_blank" rel="noopener"><img src="nara-maps/nara_city_zh.png" alt="奈良市区管制中文重点图，点开查看原图并缩放" loading="lazy"></a><figcaption>奈良市区重点｜点开原图后可缩放</figcaption></figure>
@@ -446,13 +457,17 @@
             </details>
             <details class="wallet-card itinerary-day" open>
               <summary><time datetime="2026-12-14">12月14日（周一）</time>｜大阪特色体验</summary>
+              <div class="day-brief">
+                <p><strong>约 18:40 前到南海难波站</strong>。先回酒店取行李，再搭空港急行，目标 <strong>19:40 左右</strong> 到 OMO 临空城。</p>
+                <div class="wallet-actions"><a class="wallet-action" href="#day-route-14">大阪到临空城</a><a class="wallet-action" href="#toyoGuide">剧场攻略</a></div>
+              </div>
               <ul>
                 <li><span class="itinerary-status">必体验</span> THE BAR OSAKA，梅田 LINKS UMEDA 一楼的札幌黑标生啤专门店。<a href="https://www.sapporobeer.jp/beer/thebar2026/osaka/" target="_blank" rel="noopener noreferrer">官网 ↗</a></li>
-                <li><span class="itinerary-status pending">预留场次 · 待确认</span> 若13日没看东洋 Show，预留14日 <strong>14:40 第二场</strong>。普通景点为这次体验让路。<a href="#toyoGuide">剧场攻略</a>。</li>
-                <li><span class="itinerary-status">计划前往</span> 取行李后前往临空城，目标 <strong>19:40 左右</strong>抵达 <strong>OMO关西机场 by 星野集团</strong>。<span class="itinerary-status reserved">已预订</span></li>
+                <li><span class="itinerary-status pending">预留场次 · 待确认</span> 若13日没看东洋 Show，预留14日 <strong>14:40 第二场</strong>。普通景点为这次体验让路。</li>
+                <li><span class="itinerary-status">计划前往</span> 当晚入住 <strong>OMO关西机场 by 星野集团</strong>。<span class="itinerary-status reserved">已预订</span></li>
                 <li>入住后有余量可逛 24 小时营业的 MEGA CENTER TRIAL 临空城店，买食品、伴手礼和日用品。<a href="https://www.trial-net.co.jp/shops/319/" target="_blank" rel="noopener noreferrer">官网 ↗</a></li>
               </ul>
-              <details class="itinerary-options p2-card"><summary>交通｜大阪两套方案 → OMO临空城</summary><div class="toyo-guide-content"><p>退房后在多美迎寄存大行李，先确认傍晚能否领取。上午海游馆仍是候选，开放时间、票价及余位待核。</p>
+              <details class="itinerary-options p2-card" id="day-route-14" data-day-route><summary>交通｜大阪两套方案 → OMO临空城</summary><div class="toyo-guide-content"><p>退房后在多美迎寄存大行李，先确认傍晚能否领取。上午海游馆仍是候选，开放时间、票价及余位待核。</p>
 <p><span lang="ja">日本橋駅 → 堺筋線 北行 → 堺筋本町駅 → 中央線（夢洲方面） → 大阪港駅</span> 1号出口步行到海游馆。去梅田时，<span lang="ja">大阪港駅 → 中央線（本町方面） → 本町駅 → 御堂筋線 北行 → 梅田駅</span>，THE BAR OSAKA 在 LINKS UMEDA 1F。</p>
 <p><strong>A｜13日已看剧场</strong>：上午海游馆，下午梅田啤酒；有余量才去中之岛（灯光17:00、公会堂投影17:30）。梅田到 <span lang="ja">淀屋橋駅</span> 或步行，之后回酒店取箱。</p>
 <p><strong>B｜13日未看剧场</strong>：上午海游馆，中午往 <span lang="ja">天神橋筋六丁目／天満</span>，预留14:40前入场。可从堺筋本町换堺筋线，或本町换御堂筋线到梅田，再从JR大阪到天满。先去酒吧通常更稳；如17:00散场后才去，应留足回酒店取箱和乘车时间。取消中之岛，必要时顺延OMO入住目标。</p>
@@ -468,19 +483,23 @@
             </details>
             <details class="wallet-card itinerary-day" open>
               <summary><time datetime="2026-12-15">12月15日（周二）</time>｜临空城购物与返程</summary>
+              <div class="day-brief">
+                <p><strong>11:30 结束奥莱购物</strong>，回酒店取行李。<br><strong>12:30 目标到关西机场 T1 四楼</strong>，先办免税商品海关确认，再托运。</p>
+                <div class="wallet-actions"><a class="wallet-action" href="#day-route-15">奥莱到机场</a><a class="wallet-action" href="#p2Tax">退税流程</a></div>
+              </div>
               <ul>
                 <li><span class="itinerary-status">计划前往</span> <strong>上午</strong> 临空城 Premium Outlets，优先看运动鞋、户外装备和服饰。<a href="https://www.premiumoutlets.co.jp/chs/rinku/" target="_blank" rel="noopener noreferrer">官网 ↗</a></li>
-                <li><strong>12:30 目标到达关西机场 T1 四楼</strong>。先办免税商品海关确认，再托运行李。<a href="#p2Tax">退税流程</a>。</li>
                 <li><span class="itinerary-status reserved">已预订</span> <strong>16:30</strong> 从关西机场 T1 起飞返回上海，返程航班号待补。</li>
               </ul>
               <details class="itinerary-options"><summary>顺路购物与可选体验</summary><ul><li><a href="#shop-rinku-premium-outlets">奥莱品牌店号和入手目标价</a>，购物窗口10:00–11:30，随后取箱、称重，12:30机场优先。</li></ul></details>
-              <details class="itinerary-options p2-card"><summary>交通｜退房、奥莱、行李与机场</summary><div class="toyo-guide-content"><p><strong>09:30</strong>退房并问前台能否寄存大行李。OMO 有寄存区与称重秤，退房后使用条件当面确认。免费机场接驳参考05:00–11:00，需官网预约，下午航班优先电车。</p>
+              <details class="itinerary-options p2-card" id="day-route-15" data-day-route><summary>交通｜退房、奥莱、行李与机场</summary><div class="toyo-guide-content"><p><strong>09:30</strong>退房并问前台能否寄存大行李。OMO 有寄存区与称重秤，退房后使用条件当面确认。免费机场接驳参考05:00–11:00，需官网预约，下午航班优先电车。</p>
 <p><strong>10:00–11:30</strong>临空城奥莱，之后回酒店整理、称重并取箱。<strong>约12:10</strong>从 <span lang="ja">りんくうタウン駅</span> 搭南海空港急行或 JR 普通到 <span lang="ja">関西空港駅</span>，1站约5分钟、南海普通票¥370参考，无需特急券。留出等车和步行时间。</p>
 <p><strong>目标12:30到T1四楼</strong>。离16:30航班约4小时，依次安排海关确认、值机托运、安检出境、适用的现金退款和登机。值机截止以国航通知为准，排队可能超出预留，必要时提前离开奥莱或放弃退款。</p>
 <p class="wallet-note"><a href="https://hoshinoresorts.com/en/hotels/omokansaiairport/activities/13776/" target="_blank" rel="noopener noreferrer">OMO 接驳说明 ↗</a> · <a href="https://www.premiumoutlets.co.jp/chs/rinku/" target="_blank" rel="noopener noreferrer">临空城奥莱 ↗</a> · <a href="https://www.kansai-airport.or.jp/en/" target="_blank" rel="noopener noreferrer">关西机场 ↗</a></p></div></details>
             </details>
           </div>
         </section>
+        <nav class="wallet-shortcuts" aria-label="出行资料"><button type="button" data-jump="flightSection">往返航班</button><button type="button" data-jump="staySection">住宿</button><button type="button" data-jump="bookingSection">预约</button><button type="button" data-jump="p2Prep">交通与应急</button><button type="button" data-jump="prepSection">准备事项</button><button type="button" data-jump="sideQuestSection">明星活动</button><button type="button" data-jump="shoppingQuestSection">购物寻宝</button></nav>
         <section id="p2Prep" class="wallet-section" aria-labelledby="p2PrepTitle">
           <div class="wallet-section-head"><h3 id="p2PrepTitle">交通与出行准备</h3></div>
           <details class="wallet-storage-note"><summary>航班、酒店和交通卡</summary>
@@ -624,7 +643,7 @@
   <script type="module" src="app.js?v=trip-entry-20261201"></script>
   <script type="module" src="celebrity-events.mjs?v=20261129"></script>
   <script type="module" src="shopping-quests.mjs?v=p3-20261201"></script>
-  <script type="module" src="transit-guide.js?v=trip-entry-20261201"></script>
+  <script type="module" src="transit-guide.js?v=itinerary-day-20261201"></script>
 </body>
 </html>
 
