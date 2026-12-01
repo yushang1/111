@@ -74,13 +74,45 @@ window.addEventListener('journey-updated',event=>updateHotel(event.detail));
 try{updateHotel(JSON.parse(localStorage.getItem('kansai-journey-v2')||'{}'))}catch{}
 const replyPairs={stop:[['停まります','停这一站'],['停まりません','不停这一站']],ticket:[['必要です','还要另买'],['不要です','不用另买']]};
 document.addEventListener('click',event=>{
-  const button=event.target.closest('#transitView [data-phrase], #suntoryDialog [data-phrase]');if(!button)return;
+  const button=event.target.closest('#transitView [data-phrase], #suntoryDialog [data-phrase], #p2Phrases [data-phrase]');if(!button)return;
   const answers=replyPairs[button.dataset.answer];
   const reply=answers?'<div class="station-replies">'+answers.map(([japanese,chinese])=>'<div><strong lang="ja">'+japanese+'</strong><span>'+chinese+'</span></div>').join('')+'</div>':'';
   const dialog=document.querySelector('#stationPhraseDialog');
+  dialog.classList.remove('phrase-expanded');
   const place=button.dataset.phrasePlace??to.value.trim();
-  dialog.querySelector('#stationPhraseContent').innerHTML=`<p class="travel-eyebrow" lang="ja">すみません。日本語がよく分かりません。</p><p class="phrase-jp" lang="ja">${esc(button.dataset.phrase)}</p>${place?`<p class="wallet-muted">目的地</p><p class="phrase-place" lang="${button.hasAttribute('data-phrase-place')?'ja':'zh-CN'}">${esc(place)}</p>`:''}${reply}<button type="button" id="closeStationPhrase">收起</button>`;
-  dialog.showModal();dialog.querySelector('#closeStationPhrase').onclick=()=>dialog.close();
+  dialog.querySelector('#stationPhraseContent').innerHTML=`<p class="travel-eyebrow" lang="ja">すみません。日本語がよく分かりません。</p><p class="phrase-jp" lang="ja">${esc(button.dataset.phrase)}</p>${place?`<p class="wallet-muted">目的地</p><p class="phrase-place" lang="${button.hasAttribute('data-phrase-place')?'ja':'zh-CN'}">${esc(place)}</p>`:''}${reply}<div class="station-phrase-actions">
+    <button type="button" data-phrase-copy>复制日文</button>
+    <button type="button" data-phrase-expand aria-pressed="false">全屏</button>
+    <button type="button" id="closeStationPhrase">收起</button>
+  </div><p role="status" class="status-line"></p><textarea hidden readonly aria-label="手动复制日文"></textarea>`;
+  dialog.showModal();
+  dialog.querySelector('#closeStationPhrase').onclick=()=>dialog.close();
+  dialog.querySelector('[data-phrase-expand]').onclick=event=>{
+    const expanded=dialog.classList.toggle('phrase-expanded');
+    event.currentTarget.setAttribute('aria-pressed',String(expanded));
+    event.currentTarget.textContent=expanded?'退出全屏':'全屏';
+  };
+  dialog.querySelector('[data-phrase-copy]').onclick=async ()=>{
+    const status=dialog.querySelector('[role="status"]');
+    try {
+      await navigator.clipboard.writeText(button.dataset.phrase);
+      status.textContent='已复制日文';
+    } catch {
+      const field=dialog.querySelector('textarea');
+      field.value=button.dataset.phrase;
+      field.hidden=false;
+      field.focus();
+      field.select();
+      status.textContent='已选中日文，可手动复制';
+    }
+  };
 });
 document.querySelector('#stationPhraseDialog').addEventListener('click',event=>{if(event.target===event.currentTarget)event.currentTarget.close()});
+document.querySelectorAll('a[href="#p2Tax"], a[href="#naraTraffic"]').forEach(link=>{
+  link.addEventListener('click',()=>{
+    const target=document.querySelector(link.hash);
+    const disclosure=target.closest('details');
+    if(disclosure)disclosure.open=true;
+  });
+});
 selectTab('tickets');updateRoute();

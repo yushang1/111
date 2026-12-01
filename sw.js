@@ -1,6 +1,6 @@
-const CACHE='kansai-pocket-v45-practical-p1-final-20261201';
+const CACHE='kansai-pocket-v46-transport-p2-20261201';
 const ASSETS=['./','index.html','app.css','map.css','transit.js','transit-guide.js','journey.js','travel-guide.css','app.js','food-booking.mjs','geo.mjs','free-map.mjs','maplibre-gl.js','maplibre-gl.css','icon.svg','icon-192.png','icon-512.png','manifest.webmanifest','places.json','suntory-guide.mjs','suntory-photos/west.jpg','suntory-photos/shuttle.jpg','suntory-photos/factory.jpg','suntory-photos/hankyu.jpg','suntory-photos/umekoji-entrance.jpg','suntory-photos/umekoji-gates.jpg','suntory-photos/umekoji-platform.jpg','suntory-photos/kyoto-transfer.jpg','suntory-photos/kyoto-departures.jpg','suntory-photos/kyoto-christmas.jpg','suntory-photos/toji-night.jpg'];
-ASSETS.push('celebrity-events.mjs','celebrity-events.json','shopping-quests.mjs','shopping-places.json','attraction-visits.mjs');
+ASSETS.push('celebrity-events.mjs','celebrity-events.json','shopping-quests.mjs','shopping-places.json','attraction-visits.mjs','nara-maps/nara_city_zh.png','nara-maps/nara_full_zh.png');
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('kansai-pocket-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

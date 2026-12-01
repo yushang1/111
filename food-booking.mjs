@@ -243,18 +243,30 @@ export const FOOD_DETAILS = {
 };
 
 export const ADDITIONAL_FOOD_PLACES = [
-  ['p1b-shizuka-koen', '志津香公园店', '釜めし志津香 公園店', '奈良', '奈良公园'],
-  ['p1b-hiraso-nara', '平宗奈良本馆', '柿の葉ずし 平宗 奈良本館', '奈良', '奈良町'],
-  ['p1b-kamameshi-naraya', '釜饭ならや', '釜めし ならや', '奈良', '东大寺'],
-  ['p1b-yamato-ramen-jo', '大和牛拉面城', '大和牛らーめん城', '奈良', '东大寺'],
-  ['p1b-izasa-todaiji', 'ゐざさ东大寺店', 'ゐざさ 東大寺店', '奈良', '东大寺'],
-  ['p1b-tokichi-takashimaya', '中村藤吉四条河原町店', '中村藤吉本店 京都髙島屋S.C.店', '京都', '四条河原町'],
-  ['p1b-the-bar-osaka', 'THE BAR OSAKA', 'サッポロ生ビール黒ラベル THE BAR OSAKA', '大阪', '梅田 LINKS UMEDA'],
-].map(([id, name, japaneseName, city, region]) => ({
+  ['p1b-shizuka-koen', '志津香公园店', '釜めし志津香 公園店', '奈良', '奈良公园', '奈良県奈良市登大路町59-11'],
+  ['p1b-hiraso-nara', '平宗奈良本馆', '柿の葉ずし 平宗 奈良本館', '奈良', '奈良町', '〒630-8374 奈良県奈良市今御門町30-1'],
+  ['p1b-kamameshi-naraya', '釜饭ならや', '釜めし ならや', '奈良', '东大寺', '〒630-8212 奈良県奈良市春日野町16 東大寺門前 夢風ひろば'],
+  ['p1b-yamato-ramen-jo', '大和牛拉面城', '大和牛らーめん城', '奈良', '东大寺', '〒630-8212 奈良県奈良市春日野町16 東大寺門前 夢風ひろば'],
+  ['p1b-izasa-todaiji', 'ゐざさ东大寺店', 'ゐざさ 東大寺店', '奈良', '东大寺', '〒630-8212 奈良県奈良市春日野町16 東大寺門前 夢風ひろば'],
+  ['p1b-tokichi-takashimaya', '中村藤吉四条河原町店', '中村藤吉本店 京都髙島屋S.C.店', '京都', '四条河原町', '京都府京都市下京区四条通寺町東入二丁目御旅町35 京都髙島屋S.C.［T8］3F'],
+  ['p1b-the-bar-osaka', 'THE BAR OSAKA', 'サッポロ生ビール黒ラベル THE BAR OSAKA', '大阪', '梅田 LINKS UMEDA', '〒530-0011 大阪府大阪市北区大深町1-1 LINKS UMEDA 1F'],
+].map(([id, name, japaneseName, city, region, address]) => {
+  const isMall = id === 'p1b-the-bar-osaka';
+  const isYumeKaze = address.includes('夢風ひろば');
+  const source = isYumeKaze ? 'https://www.yume-kaze.com/facility/' : FOOD_DETAILS[id].source;
+  const point = isYumeKaze ? {
+    lat: 34.6842542, lng: 135.8389944, sourceUrl: 'https://maps.app.goo.gl/i3t4LpnhShvbSs256',
+  } : isMall ? {
+    lat: 34.704704, lng: 135.4965441, sourceUrl: 'https://www.google.co.jp/maps/place/リンクス梅田/data=!4m2!3m1!1s0x6000e78a5fea439b:0xa572eaf0d46b5383',
+  } : null;
+  const coordinate = point ? {...point, checkedAt: '2026-12-01', precision: '商场或园区参考点，非店铺入口'} : null;
+  return {
   id, name, japaneseName, city, region, category: id === 'p1b-tokichi-takashimaya' ? '咖啡' : '吃饭',
   note: city === '奈良' ? '餐饮候选。12月13日奈良马拉松可能影响排队和交通，临时营业待核实。' : FOOD_DETAILS[id].detail,
   sourceLabel: 'P1-B 餐饮资料', sourceUrl: FOOD_DETAILS[id].source,
   evidence: '行程资料补充，未标记为已收藏或已去过。',
-  coordinateStatus: '坐标尚未录入，按地图搜索确认位置。',
-  mapSearchUrl: 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(japaneseName+' '+city+' '+region),
-}));
+  address, addressSourceUrl: source, addressCheckedAt: '2026-12-01',
+  coordinate, coordinateStatus: coordinate ? coordinate.precision : '坐标待核实，按地图搜索确认。',
+  mapSearchUrl: 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(japaneseName+' '+address),
+  };
+});

@@ -110,7 +110,7 @@ function renderNightReturn(places, factory) {
     <div class="suntory-actions"><a href="#suntoryEarlyReturn" data-suntory-jump>提前回酒店</a>${online(notices,'工厂运行公告')}${online(jrInfo,'JR 实时运行')}</div>
     <h4>返程时间轴与交通衔接</h4>
     <ol class="suntory-steps">
-      ${row('16:30–16:40','常规接驳','工厂 → JR 长冈京站西口',`免费接驳｜道路约 2–3 公里（估算）｜表定车程 10 分钟。建议 16:25 前到工厂返程上车点，先确认当天运行及位置。${online(busPdf,'官方接驳表')}${route(factory||'サントリー京都ビール工場 正門',west,'driving','到站道路参考')}`)}
+      ${row('16:30–16:40','返程候选 · 当天待核','工厂 → JR 长冈京站西口',`免费接驳｜道路约 2–3 公里（估算）｜表定车程 10 分钟。建议 16:25 前到工厂返程上车点，先确认当天运行及位置。${online(busPdf,'官方交通 PDF')}${route(factory||'サントリー京都ビール工場 正門',west,'driving','到站道路参考')}`)}
       ${row('16:40–17:00','步行＋等候','西口下车点 → Bambio 广场',`约 100–200 米（估算）｜步行 2–5 分钟。到西口广场附近休息，等 17:00 点灯。${route(west,bambio,'walking','步行导航')}`)}
       ${row('17:00–17:30','可选','长冈京冬季灯光节','在西口广场逛一圈。想搭 17:40 的车，17:30 左右离开广场。')}
       ${row('17:30–18:00','步行＋JR','长冈京 → 京都站',`步行回西口进站，乘 JR 京都线往京都／草津方向。铁路 10.1 公里。12 月 12 日表列 <strong>17:40 → 17:52</strong>，乘车 12 分钟，其余时间给进站、等车和京都站出闸。若已在站内可考虑 <strong>17:35 → 17:47</strong>。错过则顺延晚饭。${online(nagaokaTimetable,'当天 JR 时刻')}${route('JR長岡京駅',kyoto,'transit','乘车导航')}`)}
@@ -176,7 +176,7 @@ function renderGuide(booking,place,places) {
       <p class="suntory-kicker">本机预约 · ${bookingStatus} · 日本时间</p>
       <h3>${date} <span>${time}${end}</span></h3>
       <p>${esc(booking.name || '工厂参观')}${booking.payment ? ` · ${esc(booking.payment)}` : ''}</p>
-      ${bus ? `<p><strong>${plan.hotelTime} 出发 · ${bus[0]} 接驳（常规）</strong></p>` : ''}
+      ${bus ? `<p><strong>${plan.hotelTime} 出发 · ${bus[0]} 接驳候选（当天待核）</strong></p>` : ''}
       <p>${plan.arrivalTarget ? `<strong>建议 ${plan.arrivalTarget} 前到厂</strong>。以确认单的到场、付款和登记要求为准。` : '补齐并确认预约后查看接驳建议。'}</p>
       ${booking.payment ? `<p class="suntory-small">同类特饮公告写明事前付款，请核对确认单。${paymentNotice ? online(paymentNotice,'官方公告') : ''}</p>` : ''}
       <div class="suntory-actions"><a href="#suntoryStop" data-suntory-jump>找站点</a><a href="#suntoryFallback" data-suntory-jump>满员／误车</a><a href="#suntoryPhrases" data-suntory-jump>日文求助</a>${online(notices,'当天公告')}</div>
@@ -195,20 +195,20 @@ function renderGuide(booking,place,places) {
         ${row(plan.datedRail?'12:39':'','计划发车','京都站 → 长冈京站',`搭 JR 京都线（Google Maps 可显示为「东海道本线」），往大阪方向。选停靠 <strong lang="ja">長岡京</strong> 的普通或快速。<strong>新快速不停长冈京。</strong>${plan.datedRail?'计划 <strong>12:50 到</strong>。':''}`,`
           <p>普通列车坐 <strong>4 站</strong><br><span lang="ja">京都 → 西大路 → 桂川 → 向日町 → 長岡京</span></p>`)}
         ${row(plan.stationTime ? `≤ ${plan.stationTime}` : '', '目标到站','长冈京站刷卡出站','用进站时的同一张交通卡刷卡出站，顺着 <strong lang="ja">西口</strong> 去 <strong lang="ja">西口バスターミナル 1番のりば</strong>。' + '<br><a href="#suntoryStop" data-suntory-jump>看西口和乘车点指引</a>')}
-        ${row(bus?.[0],'官方常规','西口巴士总站 1 号点','免费接驳，先到先上。' + (bus ? `如按常规运行，预计 ${bus[1]} 到厂。` : '请按当日安排选择接驳或备用交通。'))}
-        ${row(bus?.[1],'估算到厂','到工厂正门后去受付','预留付款和登记时间，出示预约确认单。')}
+        ${row(bus?.[0],'候选 · 当天待核','西口巴士总站 1 号点','免费接驳，先到先上。' + (bus ? `如按常规运行，预计 ${bus[1]} 到厂。` : '请按当日安排选择接驳或备用交通。'))}
+        ${row(bus?.[1],'候选到厂','到工厂正门后去受付','预留付款和登记时间，出示预约确认单。')}
         ${row(`${booking.time || ''}${end}`,bookingStatus,'参观与试饮','返程上车点可在登记时一并确认。')}
-        ${row(back?.[0],'常规返程','工厂 → JR 长冈京站',back ? `计划搭乘，预计 ${back[1]} 到站。到厂后问当天是否运行。` : '按实际结束时间确认返程班次。没有合适班次时，走到阪急站或请工厂叫车。')}
+        ${row(back?.[0],'返程候选','工厂 → JR 长冈京站',back ? `计划搭乘，预计 ${back[1]} 到站。到厂后问当天是否运行。` : '按实际结束时间确认返程班次。没有合适班次时，走到阪急站或请工厂叫车。')}
       </ol>
       ${plan.datedRail ? '<p class="suntory-small">JR 备选为 12:31 梅小路京都西 → 12:34 京都，再搭 12:54 京都 → 13:05 长冈京。到站后确认来得及走到接驳点。</p>' : ''}
-      <p class="suntory-small">${plan.datedRail ? `JR 时刻按 ${date} 西日本旅客铁道公布的当日表核对。` : 'JR 班次与站台待按预约日期核对。'}工厂时刻表为 2026 年 10 月常规版。截至 ${researchDate}，未取得 ${date} 的接驳运行确认。</p>
+      <p class="suntory-small">${plan.datedRail ? `JR 时刻按 ${date} 西日本旅客铁道公布的当日表核对。` : 'JR 班次与站台待按预约日期核对。'}工厂时刻表为 2026 年 10 月常规版。截至 ${researchDate}，未取得 ${date} 的接驳运行确认。旧表候选不可当作当天时刻；错过或查不到班次时，优先从长冈京西口打车。</p>
       <div class="suntory-actions">${online(`${jr}station-timetable/11141055002${dateQuery}`,'梅小路京都西时刻')}${online(`${jr}station-timetable/2784011001${dateQuery}`,'京都站时刻')}${online(jrInfo,'JR 实时运行')}</div>
     </section>
     <section id="suntoryFallback" class="suntory-fallback" tabindex="-1" aria-labelledby="suntoryFallbackTitle">
       <h3 id="suntoryFallbackTitle">赶不上接驳时</h3>
       <p><strong>${booking.status==='confirmed'&&booking.time?`先看能否在 ${time} 前付款（如适用）并完成登记。`:'先按确认单的到场要求倒推。'}</strong> 把等车、路上和办手续的时间都算进去。</p>
       <dl class="suntory-decisions">
-        <dt>满员／错过</dt><dd>${next ? `常规下一班 ${next[0]}，表定 ${next[1]} 到厂，只剩 ${plan.laterBuffer} 分钟。只有确认运行、能上车且赶得及登记才等。` : '先问下一班实际发车时间和能否上车。'}信息不明或时间紧，去西口出租车点。</dd>
+        <dt>满员／错过</dt><dd>${next ? `旧表下一候选班次 ${next[0]}，表定 ${next[1]} 到厂，只剩 ${plan.laterBuffer} 分钟。只有确认运行、能上车且赶得及登记才等。` : '先问下一班实际发车时间和能否上车。'}信息不明或时间紧，去西口出租车点。</dd>
         <dt>临时换站台／换乘车点</dt><dd>看现场电子屏、公告或问站员；以当日指示为准。接驳停运时直接换出租车，尚未到长冈京可比较阪急方案。</dd>
         <dt>断网</dt><dd>对照站名、指示牌和离线照片，出示下方日文卡。无法确认还有接驳时，按出租车或已到阪急站后的步行路线走。</dd>
         <dt>可能迟到</dt><dd>尽快联系工厂，确认最晚受付时间和能否参加。日本时间 9:30–17:00 可致电 <a href="tel:${phone}">${phone}</a>。</dd>
@@ -227,14 +227,14 @@ function renderGuide(booking,place,places) {
     <details open id="suntoryStop" class="suntory-details" tabindex="-1">
       <summary>长冈京西口、1 号点与接驳车</summary>
       <p>出闸看 <strong lang="ja">西口</strong>，到西口环岛找 <strong lang="ja">${stop}</strong>。同一站台也有普通巴士，上车前问是否去三得利工厂。</p>
-      <div class="suntory-actions">${online(mapSearch(west),'西口地图')}${online(mapSearch('JR長岡京駅 '+stop),'1 号点地图')}${online('https://eki.jr-odekake.net/premises?id=0610120','JR 官方西口站内图')}${online(busPdf,'三得利官方站点、车型和时刻表 PDF')}</div>
+      <div class="suntory-actions">${online(mapSearch(west),'西口地图')}${online(mapSearch('JR長岡京駅 '+stop),'1 号点地图')}${online('https://eki.jr-odekake.net/premises?id=0610120','JR 官方西口站内图')}${online(busPdf,'三得利官方站点与交通 PDF')}</div>
       <div class="suntory-photos">${photo('west')}${photo('shuttle')}</div>
     </details>
     <details class="suntory-details">
-      <summary>常规时刻表 · 日本时间</summary>
+      <summary>历次常规时刻参考 · 日本时间</summary>
       <div class="suntory-tables">${timetable('长冈京站发','工厂到',outbound)}${timetable('工厂发','长冈京站到',inbound)}</div>
       <p class="suntory-small">2026 年 10 月版的常规班次摘录。夕暮体验日取消首班往返并有特班；运营可能临时调整。</p>
-      <div class="suntory-actions">${online(busPdf,'放大看三得利官方原表')}${online(notices,'核对当天公告')}</div>
+      <div class="suntory-actions">${online(busPdf,'三得利官方交通 PDF')}${online(notices,'核对当天公告')}</div>
     </details>
     <details class="suntory-details">
       <summary>工厂正门与阪急步行备选</summary>
