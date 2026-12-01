@@ -1,4 +1,4 @@
-import {getJourneyStays} from './journey.js?v=trip-entry-20261201';
+import {getJourneyStays} from './journey.js?v=expenses-20261202';
 
 const root=document.querySelector('#transitView');
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -189,6 +189,7 @@ function selectDay(panel){
   }
   panel.open=true;
   renderTransitDay(panel);
+  window.dispatchEvent(new CustomEvent('trip-date-changed',{detail:panel.querySelector('time').dateTime}));
 }
 for(const panel of dayPanels){
   const date=panel.querySelector('summary time').dateTime;

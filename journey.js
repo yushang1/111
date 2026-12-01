@@ -1,3 +1,4 @@
+import {cleanExpenses,setupExpenses} from './expenses.mjs';
 import {SUNTORY_PLACE_ID, SUNTORY_TRIP_BOOKING, bookingPlaceId} from './suntory-guide.mjs?v=trip-entry-20261201';
 
 const KEY='kansai-journey-v2';
@@ -23,7 +24,7 @@ const safeURL=value=>{try{const url=new URL(value);return url.protocol==='https:
 const uid=()=>globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;
 const load=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}};
 export function sanitizeJourneyData(raw){
-  const result={schema:2,flights:[],stays:[],bookings:[],tasks:[]};
+  const result={schema:2,expenses:cleanExpenses(raw?.expenses),flights:[],stays:[],bookings:[],tasks:[]};
   for(const [kind,names] of Object.entries(fields)){
     if(!Array.isArray(raw?.[kind]))continue;
     result[kind]=raw[kind].filter(x=>x&&typeof x==='object').slice(0,100).map((x,i)=>{
@@ -126,6 +127,7 @@ function openEditor(kind,id){
 async function copyText(value){try{await navigator.clipboard.writeText(value);status('已复制')}catch{const box=document.querySelector('#copyFallback');box.value=value;box.hidden=false;box.focus();box.select();status('已选中内容，可以使用系统复制')}}
 export function setupJourney(config){
   options=config;
+  setupExpenses(getJourneyData,save,uid);
   document.querySelector('#tripBackup').onclick=()=>options.onBackup();
   root().addEventListener('click',event=>{
     const button=event.target.closest('button');if(!button)return;

@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="app.css?v=food-20261115">
   <link rel="stylesheet" href="map.css">
-  <link rel="stylesheet" href="travel-guide.css?v=itinerary-day-20261201">
+  <link rel="stylesheet" href="travel-guide.css?v=expenses-20261202">
   <link rel="stylesheet" href="maplibre-gl.css">
   <title>关西口袋收藏</title>
 </head>
@@ -36,6 +36,7 @@
           <label class="search-wrap"><span class="sr-only">手动输入街区或车站</span><input id="areaQuery" type="search" placeholder="街区 / 车站，如：梅田"></label>
         </div>
         <div id="nearbyCategories" class="chips" aria-label="地点分类"></div>
+        <label id="nearbyFoodField" class="wallet-field" hidden><span>想吃什么</span><select id="nearbyFoodType"></select></label>
         <div class="nearby-layout"><div class="map-pane"><div class="map-card" aria-label="收藏地图">
           <div id="tripMap" aria-label="收藏互动地图"></div>
           <div class="map-copy" id="mapFallback">
@@ -70,6 +71,7 @@
           <select id="savedState" aria-label="状态筛选">
             <option value="all">全部状态</option><option value="want">特别想去</option><option value="visited">去过</option><option value="unmarked">未标记</option>
           </select>
+          <select id="savedFoodType" aria-label="餐饮类型"></select>
           <select id="savedFoodBooking" aria-label="餐饮预约筛选"><option value="all">全部餐饮预约</option><option value="reserve">需预约</option><option value="recommended">建议预约</option><option value="optional">可预约</option><option value="online">可网上预约</option><option value="walkin">直接到店／现场排队</option><option value="queue">当日领号</option><option value="check">预约待核实</option></select>
           <select id="savedOrigin" aria-label="来源筛选"><option value="all">全部资料</option><option value="google">历史清单已核对</option><option value="saved">后续已有保存记录</option><option value="supplemental">待确认候选</option></select>
         </div>
@@ -195,6 +197,10 @@
           <div class="wallet-section-head"><h3 id="itineraryTitle">六天五晚行程</h3></div>
           <p class="wallet-dates">2026年12月10日—15日 · 日本当地时间</p>
           <nav id="itineraryDateNav" class="itinerary-date-nav" aria-label="按日期查看行程" hidden></nav>
+          <section id="expenseLedger" aria-label="旅行记账">
+            <div class="expense-top"><div><strong id="expenseSummary" aria-live="polite">当天支出</strong><small id="expenseTotal"></small></div><button id="expenseAdd" type="button" class="wallet-action">＋ 记一笔</button></div>
+            <details><summary id="expenseListTitle">当天明细</summary><p id="expenseBreakdown" class="wallet-muted"></p><ul id="expenseList"></ul></details>
+          </section>
           <div class="wallet-grid itinerary-days">
             <details class="wallet-card itinerary-day" open>
               <summary><time datetime="2026-12-10">12月10日（周四）</time>｜京都初见</summary>
@@ -641,11 +647,22 @@
     <p></p>
   </dialog>
   <dialog id="stationPhraseDialog" class="wallet-editor" aria-label="向工作人员出示的日文卡片"><div id="stationPhraseContent" class="station-fullscreen"></div></dialog>
+  <dialog id="expenseDialog" class="wallet-editor" aria-labelledby="expenseEditorTitle">
+    <form id="expenseForm">
+      <div class="wallet-editor-head"><h3 id="expenseEditorTitle">记一笔</h3><button type="button" id="expenseCancel" aria-label="关闭记账">×</button></div>
+      <div class="wallet-form-pair"><label class="wallet-field"><span>金额</span><input name="amount" inputmode="decimal" placeholder="0" maxlength="14" required autofocus></label><label class="wallet-field"><span>币种</span><select name="currency"><option value="JPY">日元 JPY</option><option value="CNY">人民币 CNY</option></select></label></div>
+      <div class="wallet-form-pair"><label class="wallet-field"><span>日期</span><select name="day"></select></label><label class="wallet-field"><span>类别</span><select name="category"></select></label></div>
+      <label class="wallet-field"><span>付款方式（选填）</span><select name="payment"><option value="">未记录</option></select></label>
+      <label class="wallet-field"><span>备注（选填）</span><input name="note" maxlength="100" placeholder="例如：午餐或奈良站寄存柜"></label>
+      <p id="expenseError" class="wallet-editor-error" role="alert"></p>
+      <div class="wallet-editor-actions"><button id="expenseRemove" type="button" hidden>删除这笔</button><button type="submit">保存</button></div>
+    </form>
+  </dialog>
   <input id="restoreInput" type="file" accept="application/json" hidden>
-  <script type="module" src="app.js?v=stars-20261201"></script>
+  <script type="module" src="app.js?v=expenses-20261202"></script>
   <script type="module" src="celebrity-events.mjs?v=20261129"></script>
   <script type="module" src="shopping-quests.mjs?v=p3-20261201"></script>
-  <script type="module" src="transit-guide.js?v=day-routes-20261201"></script>
+  <script type="module" src="transit-guide.js?v=expenses-20261202"></script>
 </body>
 </html>
 
