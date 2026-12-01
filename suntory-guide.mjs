@@ -1,4 +1,8 @@
 export const SUNTORY_PLACE_ID = 'p146';
+export const SUNTORY_TRIP_BOOKING = {
+  id: 'plan-suntory', placeId: SUNTORY_PLACE_ID, name: '三得利京都啤酒工厂特别试饮',
+  date: '2026-12-12', time: '14:35', endTime: '16:05', status: 'confirmed', payment: '¥3,000 现场付'
+};
 
 export function bookingPlaceId(booking) {
   // Older bookings lacked a place ID. An explicit empty selection opts out.
@@ -156,16 +160,17 @@ function renderNightReturn(places, factory) {
   </section>`;
 }
 
-function renderGuide(booking,place,places) {
+function renderGuide(booking,place,places,reference) {
   const plan = suntoryPlan(booking);
   const date = esc(booking.date || '日期待补');
   const time = esc(booking.time || '开始时间待补');
   const end = booking.endTime ? `–${esc(booking.endTime)}` : '';
-  const factory = [place?.japaneseName,place?.address].filter(Boolean).join(' ');
-  const gate = place?.gate?.name || '工場正門';
-  const gateQuery = [gate,place?.address].filter(Boolean).join(' ');
-  const gateLink = place?.gate?.mapUrl || place?.mapSearchUrl || access;
-  const paymentNotice = place?.ticket?.sources.find(source=>source.kind==='special-tasting')?.url;
+  const factoryAddress = place?.address || '京都府長岡京市調子3-1-1';
+  const factory = `${place?.japaneseName || 'サントリー〈天然水のビール工場〉京都'} ${factoryAddress}`;
+  const gate = place?.gate?.name || 'サントリー京都ビール工場 正門';
+  const gateQuery = `${gate} ${factoryAddress}`;
+  const gateLink = place?.gate?.mapUrl || place?.mapSearchUrl || mapSearch(gateQuery);
+  const paymentNotice = place?.ticket?.sources?.find(source=>source.kind==='special-tasting')?.url;
   const dateQuery = booking.date ? `?date=${booking.date.replaceAll('-','')}` : '';
   const bus = plan.bus;
   const back = plan.returnBus;
@@ -173,7 +178,7 @@ function renderGuide(booking,place,places) {
   const bookingStatus = booking.status === 'pending' ? '待确认' : '已预约';
   return `
     <section class="suntory-summary" aria-label="预约和登记时间">
-      <p class="suntory-kicker">本机预约 · ${bookingStatus} · 日本时间</p>
+      <p class="suntory-kicker">${reference ? '主行程' : '本机预约'} · ${bookingStatus} · 日本时间</p>
       <h3>${date} <span>${time}${end}</span></h3>
       <p>${esc(booking.name || '工厂参观')}${booking.payment ? ` · ${esc(booking.payment)}` : ''}</p>
       ${bus ? `<p><strong>${plan.hotelTime} 出发 · ${bus[0]} 接驳候选（当天待核）</strong></p>` : ''}
@@ -247,10 +252,10 @@ function renderGuide(booking,place,places) {
     ${renderNightReturn(places,factory)}`;
 }
 
-export function openSuntoryGuide(booking,place,places=[]) {
+export function openSuntoryGuide(booking,place,places=[],{reference=false}={}) {
   const dialog = document.querySelector('#suntoryDialog');
   const content = document.querySelector('#suntoryContent');
-  content.innerHTML = renderGuide(booking,place,places);
+  content.innerHTML = renderGuide(booking,place,places,reference);
   const network = content.querySelector('#suntoryNetwork');
   const updateNetwork = () => { network.textContent = navigator.onLine ? '离线指引' : '手机已离线'; };
   const networkListeners = new AbortController();

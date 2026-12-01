@@ -134,6 +134,7 @@
 .p2-card .suntory-photo img {display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
 .p2-card .suntory-photo a {display:block}
 .p2-anchor {scroll-margin-top:16px}
+#bookingCards {display:contents}
 #p2Prep li + li {margin-top:8px}
 #p2Prep code {overflow-wrap:anywhere}
 #p2Phrases .wallet-actions {margin:6px 0 10px}

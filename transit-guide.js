@@ -1,3 +1,5 @@
+import {getJourneyStays} from './journey.js?v=trip-entry-20261201';
+
 const root=document.querySelector('#transitView');
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const source=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
@@ -68,10 +70,10 @@ from.addEventListener('input',updateRoute);to.addEventListener('input',updateRou
 swap.onclick=()=>{[from.value,to.value]=[to.value,from.value];updateRoute()};
 const hotelButton=root.querySelector('#routeHotel');
 let hotelAddress='';
-function updateHotel(data){const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date());const hotels=(data.stays||[]).filter(x=>x.address&&(!x.checkout||x.checkout>now)).sort((a,b)=>a.checkin.localeCompare(b.checkin));const item=hotels.find(x=>x.checkin<=now&&(!x.checkout||now<x.checkout))||hotels[0];hotelAddress=item?.address||'';hotelButton.hidden=!hotelAddress;hotelButton.textContent=item&&item.checkin<=now?'回酒店':'去已记的酒店'}
+function updateHotel(data){const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date());const hotels=getJourneyStays(data).filter(x=>(x.address||x.routeName)&&(!x.checkout||x.checkout>now)).sort((a,b)=>a.checkin.localeCompare(b.checkin));const item=hotels.find(x=>x.checkin<=now&&(!x.checkout||now<x.checkout))||hotels[0];hotelAddress=item?.address||item?.routeName||'';hotelButton.hidden=!hotelAddress;hotelButton.textContent=item&&item.checkin<=now?'回酒店':'去已记的酒店'}
 hotelButton.onclick=()=>{from.value='';to.value=hotelAddress;updateRoute()};
 window.addEventListener('journey-updated',event=>updateHotel(event.detail));
-try{updateHotel(JSON.parse(localStorage.getItem('kansai-journey-v2')||'{}'))}catch{}
+updateHotel();
 const replyPairs={stop:[['停まります','停这一站'],['停まりません','不停这一站']],ticket:[['必要です','还要另买'],['不要です','不用另买']]};
 document.addEventListener('click',event=>{
   const button=event.target.closest('#transitView [data-phrase], #suntoryDialog [data-phrase], #p2Phrases [data-phrase], #harukaAirportGuide [data-phrase]');if(!button)return;
@@ -108,11 +110,17 @@ document.addEventListener('click',event=>{
   };
 });
 document.querySelector('#stationPhraseDialog').addEventListener('click',event=>{if(event.target===event.currentTarget)event.currentTarget.close()});
-document.querySelectorAll('a[href="#p2Tax"], a[href="#naraTraffic"]').forEach(link=>{
-  link.addEventListener('click',()=>{
-    const target=document.querySelector(link.hash);
-    const disclosure=target.closest('details');
-    if(disclosure)disclosure.open=true;
-  });
+const tripAnchors=['#p2Tax','#naraTraffic','#toyoGuide','#harukaAirportGuide'];
+function openTripAnchor(hash){
+  if(!tripAnchors.includes(hash))return;
+  const target=document.getElementById(hash.slice(1));
+  for(let details=target?.closest('details');details;details=details.parentElement?.closest('details'))details.open=true;
+  return target;
+}
+document.querySelectorAll(tripAnchors.map(hash=>`a[href="${hash}"]`).join(',')).forEach(link=>{
+  link.addEventListener('click',()=>openTripAnchor(link.hash));
 });
+function showTripAnchor(){openTripAnchor(location.hash)?.scrollIntoView({block:'start'})}
+window.addEventListener('hashchange',showTripAnchor);
+if(tripAnchors.includes(location.hash))requestAnimationFrame(showTripAnchor);
 selectTab('tickets');updateRoute();

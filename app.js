@@ -1,7 +1,7 @@
 import {ATTRACTION_VISITS, ADDITIONAL_ATTRACTIONS, renderAttractionVisit, renderBookingHowTo, visitLabel} from './attraction-visits.mjs?v=20261201';
 import {FOOD_BOOKINGS, FOOD_DETAILS, ADDITIONAL_FOOD_PLACES} from './food-booking.mjs?v=p2-20261201';
-import {setupJourney,renderJourney,getJourneyData,sanitizeJourneyData} from './journey.js?v=trip-compact-1';
-import {openSuntoryGuide} from './suntory-guide.mjs';
+import {setupJourney,renderJourney,getJourneyData,sanitizeJourneyData,getTripSuntoryBooking} from './journey.js?v=trip-entry-20261201';
+import {openSuntoryGuide} from './suntory-guide.mjs?v=trip-entry-20261201';
 import {hasCoordinate,distanceKm,orderedPlaces,withinBounds} from './geo.mjs';
 import {createFreeMap,mapCategory} from './free-map.mjs';
 
@@ -315,10 +315,11 @@ function locate(){
 function restoreTrip(){renderJourney()}
 function setupTrip(){
   const getPlace=id=>state.data?.places.find(place=>place.id===id);
+  const onGuide=(booking,reference)=>openSuntoryGuide(booking,getPlace(booking.placeId),state.data?.places,{reference});
   setupJourney({
     getPlace,
     onBackup:showBackup,
-    onGuide:booking=>openSuntoryGuide(booking,getPlace(booking.placeId),state.data?.places),
+    onGuide,
     onRoute:address=>{
       $('#routeDestination').value=address;
       $('#routeOrigin').value='';
@@ -327,6 +328,10 @@ function setupTrip(){
       $('#routeDestination').focus();
     }
   });
+  document.querySelectorAll('[data-open-suntory]').forEach(button=>button.addEventListener('click',()=>{
+    const {item,saved}=getTripSuntoryBooking();
+    onGuide(item,!saved);
+  }));
 }
 function showBackup(){
   $('#detailContent').innerHTML='<div class="detail-inner backup-sheet"><div class="eyebrow">本机数据</div><h2>备份与恢复</h2><p class="intro">导出包含地点标记、航班、住宿、预约、准备事项和之前填写的记录。恢复会替换本机现有记录。</p><button id="exportBackup" class="primary-btn">导出 JSON 备份</button><button id="importBackup">从备份恢复</button><button id="closeBackup">取消</button></div>';

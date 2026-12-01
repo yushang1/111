@@ -1,9 +1,21 @@
-import {SUNTORY_PLACE_ID, bookingPlaceId} from './suntory-guide.mjs';
+import {SUNTORY_PLACE_ID, SUNTORY_TRIP_BOOKING, bookingPlaceId} from './suntory-guide.mjs?v=trip-entry-20261201';
 
 const KEY='kansai-journey-v2';
 const clean=(value,max=2000)=>typeof value==='string'?value.slice(0,max):'';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fields={flights:['label','number','depDate','depTime','depPlace','depZone','arrDate','arrTime','arrPlace','arrZone','note'],stays:['name','address','checkin','checkout','confirmation','url','note'],bookings:['name','date','time','endTime','address','confirmation','url','note','status','payment']};
+const tripPlan={
+  flights:[
+    {id:'plan-flight-out',label:'去程',number:'CA857',depDate:'2026-12-10',depZone:'北京时间',arrDate:'2026-12-10',arrTime:'15:00',arrPlace:'关西机场 T1',arrZone:'日本时间'},
+    {id:'plan-flight-back',label:'返程',depDate:'2026-12-15',depTime:'16:30',depPlace:'关西机场 T1',depZone:'日本时间',arrDate:'2026-12-15',arrPlace:'上海',arrZone:'北京时间'}
+  ],
+  stays:[
+    {id:'plan-stay-kyoto',name:'京都梅小路皇家花园酒店',address:'京都府京都市下京区観喜寺町9-3',checkin:'2026-12-10',checkout:'2026-12-13',hotelMatch:/梅小路|umekoji/i},
+    {id:'plan-stay-osaka',name:'多美迎 Premium 大阪难波酒店本馆',routeName:'ドーミーインPREMIUMなんば（本館）',checkin:'2026-12-13',checkout:'2026-12-14',hotelMatch:/^(?!.*(?:annex|別館|别馆)).*(?:多美迎|dormy inn|ドーミーイン)/i,note:'从日本桥站 6 号出口步行约 5 分钟，入住前核对订单为本馆。'},
+    {id:'plan-stay-rinku',name:'OMO关西机场 by 星野集团',address:'〒598-0048 大阪府泉佐野市りんくう往来北1-833',checkin:'2026-12-14',checkout:'2026-12-15',hotelMatch:/omo/i}
+  ],
+  bookings:[SUNTORY_TRIP_BOOKING]
+};
 const validTime=value=>/^([01]\d|2[0-3]):[0-5]\d$/.test(value);
 const validDate=value=>/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value+'T00:00:00Z'))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;
 const niceDate=value=>validDate(value)?`${Number(value.slice(5,7))}月${Number(value.slice(8))}日`:'';
@@ -30,29 +42,51 @@ export function sanitizeJourneyData(raw){
   return result;
 }
 export const getJourneyData=()=>sanitizeJourneyData(load(KEY,{}));
+function matchesPlan(kind,plan,item){
+  if(plan.id===item.id)return true;
+  if(kind==='flights')return plan.depDate===item.depDate&&(plan.arrTime?item.arrTime===plan.arrTime||item.number.toUpperCase().replace(/\s/g,'')===plan.number:item.depTime===plan.depTime);
+  if(kind==='stays')return plan.checkin===item.checkin&&plan.hotelMatch.test(item.name);
+  return plan.date===item.date&&plan.placeId===item.placeId&&plan.time===item.time;
+}
+function itineraryRecords(kind,items){
+  const records=items.map(item=>{
+    const plan=tripPlan[kind].find(candidate=>matchesPlan(kind,candidate,item));
+    const fields=Object.fromEntries(Object.entries(item).filter(([key,value])=>key==='placeId'||value!==''));
+    return {item:plan?{...plan,...fields}:item,saved:true};
+  });
+  for(const plan of tripPlan[kind]){
+    if(!items.some(item=>matchesPlan(kind,plan,item)))records.push({item:plan,saved:false});
+  }
+  return records;
+}
+export const getJourneyStays=(data=getJourneyData())=>itineraryRecords('stays',data.stays).map(({item})=>item);
+export function getTripSuntoryBooking(){
+  return itineraryRecords('bookings',getJourneyData().bookings).find(({item})=>matchesPlan('bookings',SUNTORY_TRIP_BOOKING,item)&&item.placeId===SUNTORY_PLACE_ID)
+    || {item:SUNTORY_TRIP_BOOKING,saved:false};
+}
 let options={},editorState=null;
 const root=()=>document.querySelector('#tripView');
 function status(message){document.querySelector('#tripSaveStatus').textContent=message}
 function save(data){try{localStorage.setItem(KEY,JSON.stringify(sanitizeJourneyData(data)));return true}catch{status('本机空间不足，未保存。请先导出备份。');return false}}
 function mapButton(address,label='查乘车路线'){return address?`<button type="button" class="wallet-action" data-route="${esc(address)}">${label}<span aria-hidden="true"> ↗</span></button>`:''}
-function links(item,guide=false){return `<div class="wallet-actions">${guide?`<button type="button" class="wallet-action wallet-guide" data-booking-guide="${esc(item.id)}">怎么去 <span aria-hidden="true"> →</span></button>`:mapButton(item.address)}${item.address?`<button type="button" class="wallet-action" data-copy-text="${esc(item.address)}">复制地址</button>`:''}${item.confirmation?`<button type="button" class="wallet-action" data-copy-text="${esc(item.confirmation)}">复制确认号</button>`:''}${safeURL(item.url)?`<a class="wallet-action" href="${esc(safeURL(item.url))}" target="_blank" rel="noopener noreferrer">查看确认资料 ↗</a>`:''}</div>`}
-function editButton(kind,id){return `<button type="button" class="wallet-edit" data-edit-kind="${kind}" data-id="${esc(id)}" aria-label="编辑${kind==='flights'?'航班':kind==='stays'?'住宿':'预约'}">编辑</button>`}
-function emptyCard(title,body,kind,button){return `<div class="wallet-empty"><div><strong>${title}</strong>${body?`<p>${body}</p>`:''}</div>${kind?`<button type="button" class="wallet-action" data-add="${kind}">${button}</button>`:''}</div>`}
-function stayCard(item){return `<article class="wallet-card"><div class="wallet-card-top"><span class="wallet-kicker">住宿</span>${editButton('stays',item.id)}</div><h4>${esc(item.name||'住宿')}</h4><p class="wallet-dates">${esc(niceDate(item.checkin))}入住${item.checkout?' · '+esc(niceDate(item.checkout))+'退房':''}</p>${item.address?`<p class="wallet-address" lang="ja">${esc(item.address)}</p>`:''}${item.confirmation?`<p class="wallet-meta">确认号 <span>${esc(item.confirmation)}</span></p>`:''}${item.note?`<p class="wallet-note">${esc(item.note)}</p>`:''}${links(item)}</article>`}
-function bookingCard(item){
+function links(item,guide=''){return `<div class="wallet-actions">${guide||mapButton(item.address||item.routeName)}${item.address?`<button type="button" class="wallet-action" data-copy-text="${esc(item.address)}">复制地址</button>`:''}${item.confirmation?`<button type="button" class="wallet-action" data-copy-text="${esc(item.confirmation)}">复制确认号</button>`:''}${safeURL(item.url)?`<a class="wallet-action" href="${esc(safeURL(item.url))}" target="_blank" rel="noopener noreferrer">查看确认资料 ↗</a>`:''}</div>`}
+function editButton(kind,id,saved){const label=saved?'编辑':'补充本机资料';const type={flights:'航班',stays:'住宿',bookings:'预约'}[kind];return `<button type="button" class="wallet-edit" data-edit-kind="${kind}" data-id="${esc(id)}" aria-label="${label}：${type}">${label}</button>`}
+function stayCard({item,saved}){return `<article class="wallet-card"><div class="wallet-card-top"><span class="wallet-kicker">${saved?'住宿':'主行程 · 已预订'}</span>${editButton('stays',item.id,saved)}</div><h4>${esc(item.name||'住宿')}</h4><p class="wallet-dates">${esc(niceDate(item.checkin))}入住${item.checkout?' · '+esc(niceDate(item.checkout))+'退房':''}</p>${item.address?`<p class="wallet-address" lang="ja">${esc(item.address)}</p>`:''}${item.confirmation?`<p class="wallet-meta">确认号 <span>${esc(item.confirmation)}</span></p>`:''}${item.note?`<p class="wallet-note">${esc(item.note)}</p>`:''}${links(item)}</article>`}
+function bookingCard({item,saved}){
   const guide=item.placeId===SUNTORY_PLACE_ID;
   const place=guide?options.getPlace?.(item.placeId):null;
   const address=place?.address||item.address;
   const time=item.endTime?`${item.time}–${item.endTime}`:item.time;
-  return `<article class="wallet-card"><div class="wallet-card-top"><span class="wallet-kicker">${item.status==='pending'?'待确认':'已预约'}${time?' · '+esc(time)+' 日本时间':''}</span>${editButton('bookings',item.id)}</div><h4>${esc(item.name||place?.name||'预约')}</h4><p class="wallet-dates">${esc(niceDate(item.date))}</p>${address?`<p class="wallet-address">${esc(address)}</p>`:''}${item.payment?`<p class="wallet-meta">${esc(item.payment)}</p>`:''}${item.confirmation?`<p class="wallet-meta">确认号 <span>${esc(item.confirmation)}</span></p>`:''}${item.note?`<p class="wallet-note">${esc(item.note)}</p>`:''}${links({...item,address},guide)}</article>`;
+  const guideButton=guide?`<button type="button" class="wallet-action wallet-guide" data-booking-guide="${esc(item.id)}">怎么去</button>`:'';
+  return `<article class="wallet-card"><div class="wallet-card-top"><span class="wallet-kicker">${item.status==='pending'?'待确认':'已预约'}${time?' · '+esc(time)+' 日本时间':''}</span>${editButton('bookings',item.id,saved)}</div><h4>${esc(item.name||place?.name||'预约')}</h4><p class="wallet-dates">${esc(niceDate(item.date))}</p>${address?`<p class="wallet-address">${esc(address)}</p>`:''}${item.payment?`<p class="wallet-meta">${esc(item.payment)}</p>`:''}${item.confirmation?`<p class="wallet-meta">确认号 <span>${esc(item.confirmation)}</span></p>`:''}${item.note?`<p class="wallet-note">${esc(item.note)}</p>`:''}${links({...item,address},guideButton)}</article>`;
 }
-function flightCard(item){return `<article class="wallet-card flight-card"><div class="wallet-card-top"><span class="wallet-kicker">${esc(item.label||'航班')}${item.number?' · '+esc(item.number):''}</span>${editButton('flights',item.id)}</div><div class="flight-leg"><div><strong>${esc(item.depTime||'待补时间')}</strong><p>${esc(item.depPlace||'出发机场')}</p><small>${esc(niceDate(item.depDate))} · ${esc(item.depZone||'当地时间')}</small></div><span class="flight-arrow" aria-hidden="true">→</span><div><strong>${esc(item.arrTime||'待补时间')}</strong><p>${esc(item.arrPlace||'到达机场')}</p><small>${esc(niceDate(item.arrDate))} · ${esc(item.arrZone||'当地时间')}</small></div></div>${!item.number?'<p class="wallet-meta">航班号待补充</p>':''}${item.note?`<p class="wallet-note">${esc(item.note)}</p>`:''}</article>`}
+function flightCard({item,saved}){return `<article class="wallet-card flight-card"><div class="wallet-card-top"><span class="wallet-kicker">${esc(item.label||'航班')}${item.number?' · '+esc(item.number):''}</span>${editButton('flights',item.id,saved)}</div><div class="flight-leg"><div><strong>${esc(item.depTime||'—')}</strong><p>${esc(item.depPlace||'出发')}</p><small>${esc(niceDate(item.depDate))} · ${esc(item.depZone||'当地时间')}</small></div><span class="flight-arrow" aria-hidden="true">→</span><div><strong>${esc(item.arrTime||'—')}</strong><p>${esc(item.arrPlace||'到达')}</p><small>${esc(niceDate(item.arrDate))} · ${esc(item.arrZone||'当地时间')}</small></div></div>${!item.number?'<p class="wallet-meta">航班号待补充</p>':''}${item.note?`<p class="wallet-note">${esc(item.note)}</p>`:''}</article>`}
 export function renderJourney(){
   if(!root())return;
   const data=getJourneyData();
-  document.querySelector('#flightCards').innerHTML=data.flights.length?data.flights.slice().sort((a,b)=>(a.depDate+a.depTime).localeCompare(b.depDate+b.depTime)).map(flightCard).join(''):emptyCard('暂无航班','添加后显示起飞和到达的当地时间。','flights','添加航班');
-  document.querySelector('#stayCards').innerHTML=data.stays.length?data.stays.slice().sort((a,b)=>a.checkin.localeCompare(b.checkin)).map(x=>stayCard(x)).join(''):emptyCard('暂无住宿','');
-  document.querySelector('#bookingCards').innerHTML=data.bookings.length?data.bookings.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(x=>bookingCard(x)).join(''):emptyCard('暂无预约','');
+  document.querySelector('#flightCards').innerHTML=itineraryRecords('flights',data.flights).sort((a,b)=>a.item.depDate.localeCompare(b.item.depDate)||(a.item.depTime||'').localeCompare(b.item.depTime||'')).map(flightCard).join('');
+  document.querySelector('#stayCards').innerHTML=itineraryRecords('stays',data.stays).sort((a,b)=>a.item.checkin.localeCompare(b.item.checkin)).map(stayCard).join('');
+  document.querySelector('#bookingCards').innerHTML=itineraryRecords('bookings',data.bookings).sort((a,b)=>a.item.date.localeCompare(b.item.date)||(a.item.time||'').localeCompare(b.item.time||'')).map(bookingCard).join('');
   const tasks=data.tasks;
   document.querySelector('#prepCount').textContent=tasks.length?`${tasks.filter(x=>x.done).length}/${tasks.length}`:'';
   document.querySelector('#journeyTasks').innerHTML=tasks.map(task=>`<div class="wallet-task"><label><input type="checkbox" data-task="${esc(task.id)}" ${task.done?'checked':''}><span>${esc(task.label)}</span></label><button type="button" data-remove-task="${esc(task.id)}" aria-label="删除准备事项：${esc(task.label)}">×</button></div>`).join('')||'<p class="wallet-muted">把还没办好的事加在这里，完成一项勾一项。</p>';
@@ -65,12 +99,13 @@ export function renderJourney(){
 }
 function input(name,label,value='',type='text',required=false){return `<label class="wallet-field"><span>${label}${required?' <small>必填</small>':''}</span><input name="${name}" type="${type}" value="${esc(value)}" ${required?'required':''} ${type==='text'?'maxlength="2000"':''}></label>`}
 function openEditor(kind,id){
-  const item=getJourneyData()[kind].find(x=>x.id===id)||{};
+  const record=itineraryRecords(kind,getJourneyData()[kind]).find(({item})=>item.id===id);
+  const item=record?.item||{};
   editorState={kind,id};
   const dialog=document.querySelector('#journeyEditor');
-  document.querySelector('#journeyEditorTitle').textContent=(id?'编辑':'添加')+({flights:'航班',stays:'住宿',bookings:'预约'}[kind]);
+  document.querySelector('#journeyEditorTitle').textContent=(record?(record.saved?'编辑':'补充'):'添加')+({flights:'航班',stays:'住宿',bookings:'预约'}[kind]);
   let content='';
-  if(kind==='flights')content=input('label','名称（例如：去程）',item.label)+input('number','航班号',item.number)+'<div class="wallet-form-pair">'+input('depDate','起飞日期',item.depDate,'date',true)+input('depTime','起飞时间',item.depTime,'time')+'</div>'+input('depPlace','出发机场与航站楼',item.depPlace,'text',true)+input('depZone','起飞时间所属地',item.depZone||'北京时间')+'<div class="wallet-form-pair">'+input('arrDate','到达日期',item.arrDate,'date',true)+input('arrTime','到达时间',item.arrTime,'time')+'</div>'+input('arrPlace','到达机场与航站楼',item.arrPlace,'text',true)+input('arrZone','到达时间所属地',item.arrZone||'日本时间');
+  if(kind==='flights')content=input('label','名称（例如：去程）',item.label)+input('number','航班号',item.number)+'<div class="wallet-form-pair">'+input('depDate','起飞日期',item.depDate,'date',true)+input('depTime','起飞时间',item.depTime,'time')+'</div>'+input('depPlace','出发机场与航站楼',item.depPlace)+input('depZone','起飞时间所属地',item.depZone||'北京时间')+'<div class="wallet-form-pair">'+input('arrDate','到达日期',item.arrDate,'date',true)+input('arrTime','到达时间',item.arrTime,'time')+'</div>'+input('arrPlace','到达机场与航站楼',item.arrPlace)+input('arrZone','到达时间所属地',item.arrZone||'日本时间');
   if(kind==='stays')content=input('name','酒店名称',item.name,'text',true)+input('address','日文地址',item.address)+'<div class="wallet-form-pair">'+input('checkin','入住日期',item.checkin,'date',true)+input('checkout','退房日期',item.checkout,'date',true)+'</div>';
   if(kind==='bookings'){
     const place=options.getPlace?.(SUNTORY_PLACE_ID);
@@ -84,7 +119,7 @@ function openEditor(kind,id){
   if(kind!=='flights')content+=input('confirmation','确认号',item.confirmation)+input('url','确认资料链接（https）',item.url,'url');
   content+=`<label class="wallet-field"><span>备注</span><textarea name="note" rows="3" maxlength="2000">${esc(item.note||'')}</textarea></label>`;
   document.querySelector('#journeyEditorFields').innerHTML=content;
-  document.querySelector('#journeyDelete').hidden=!id;
+  document.querySelector('#journeyDelete').hidden=!record?.saved;
   document.querySelector('#journeyEditorError').textContent='';
   dialog.showModal();
 }
@@ -98,8 +133,8 @@ export function setupJourney(config){
     if(button.dataset.editKind)openEditor(button.dataset.editKind,button.dataset.id);
     if(button.dataset.route)options.onRoute(button.dataset.route);
     if(button.dataset.bookingGuide){
-      const booking=getJourneyData().bookings.find(item=>item.id===button.dataset.bookingGuide);
-      if(booking?.placeId===SUNTORY_PLACE_ID)options.onGuide(booking);
+      const booking=itineraryRecords('bookings',getJourneyData().bookings).find(({item})=>item.id===button.dataset.bookingGuide);
+      if(booking?.item.placeId===SUNTORY_PLACE_ID)options.onGuide(booking.item,!booking.saved);
     }
     if(button.dataset.copyText)copyText(button.dataset.copyText);
     if(button.dataset.jump)document.getElementById(button.dataset.jump).scrollIntoView({behavior:'smooth',block:'start'});
