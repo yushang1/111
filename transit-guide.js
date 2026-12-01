@@ -1,4 +1,4 @@
-import {getJourneyStays} from './journey.js?v=expenses-20261202';
+import {getJourneyStays} from './journey.js?v=cash-wallet-20261202';
 
 const root=document.querySelector('#transitView');
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -34,6 +34,14 @@ export function totalText(records){
   for(const item of records)sums[item.currency]+=item.units;
   return Object.keys(sums).filter(c=>sums[c]).map(c=>money(sums[c],c)).join(' ＋ ')||'0 日元';
 }
+const validYen=value=>Number.isSafeInteger(value)&&value>=0&&value<=999999999;
+export function cleanCashWallet(value){
+  if(!validYen(value?.opening)||!validYen(value?.added))return null;
+  return {opening:value.opening,added:value.added};
+}
+export function cashSpent(records){
+  return records.reduce((sum,item)=>sum+(item.currency==='JPY'&&item.payment==='现金'?item.units:0),0);
+}
 export function setupExpenses(readJourney,saveJourney,makeId){
   const byId=id=>document.getElementById(id);
   const form=byId('expenseForm'),fields=form.elements,dialog=byId('expenseDialog');
@@ -43,11 +51,36 @@ export function setupExpenses(readJourney,saveJourney,makeId){
   for(const day of dates)fields.day.add(new Option(day.slice(5).replace('-','/'),day));
   for(const category of categories)fields.category.add(new Option(category,category));
   for(const payment of payments)fields.payment.add(new Option(payment,payment));
-  const entries=()=>readJourney().expenses;
-  function render(records=entries()){
+  const cashForm=byId('cashForm'),cashFields=cashForm.elements;
+  function fillCashForm(){
+    const wallet=readJourney().cashWallet;
+    cashFields.opening.value=wallet?.opening??'';
+    cashFields.added.value=wallet?.added??'';
+    byId('cashStatus').textContent='';
+  }
+  byId('cashWallet').addEventListener('toggle',event=>{
+    if(event.currentTarget.open)fillCashForm();
+  });
+  cashForm.onsubmit=event=>{
+    event.preventDefault();
+    const opening=cashFields.opening.value.trim(),added=cashFields.added.value.trim()||'0';
+    if(![opening,added].every(value=>/^\d{1,9}$/.test(value))){
+      byId('cashStatus').textContent='金额请填非负整数日元。';return;
+    }
+    const data=readJourney();
+    data.cashWallet={opening:Number(opening),added:Number(added)};
+    if(!saveJourney(data)){byId('cashStatus').textContent='未能保存，请检查浏览器存储空间。';return}
+    render(data);byId('cashStatus').textContent='已保存';
+  };
+  function render(data=readJourney()){
+    const records=data.expenses;
     const daily=records.filter(x=>x.date===date);
     byId('expenseSummary').textContent=date.slice(5).replace('-','/')+' 已记 '+totalText(daily);
-    byId('expenseTotal').textContent='全程 '+totalText(records);
+    byId('expenseTotal').textContent='六天累计 '+totalText(records);
+    const wallet=data.cashWallet,spent=cashSpent(records);
+    byId('cashSummary').textContent=wallet?'现金余量 · '+money(wallet.opening+wallet.added-spent,'JPY'):'日元现金 · 设置起始金额';
+    const unmarked=records.filter(item=>item.currency==='JPY'&&!item.payment).length;
+    byId('cashDetail').textContent='六天已记日元现金支出 '+money(spent,'JPY')+'。记账时选「现金」会自动扣减。'+(unmarked?'另有 '+unmarked+' 笔日元支出未填付款方式。':'');
     byId('expenseListTitle').textContent='当天明细（'+daily.length+' 笔）';
     byId('expenseList').replaceChildren(...daily.slice().reverse().map(item=>{
       const row=document.createElement('li'),label=document.createElement('span'),amount=document.createElement('button');
@@ -88,14 +121,14 @@ export function setupExpenses(readJourney,saveJourney,makeId){
     if(!saveJourney(data)){byId('expenseError').textContent='未能保存，请检查浏览器存储空间。';return}
     dialog.close();
     if(!remove&&fields.day.value!==date)document.querySelector('#itineraryDateNav [data-date="'+fields.day.value+'"]')?.click();
-    render(data.expenses);
+    render(data);
   }
   byId('expenseAdd').onclick=()=>open();
   byId('expenseCancel').onclick=()=>dialog.close();
   byId('expenseRemove').onclick=()=>{if(confirm('删除这笔支出？'))persist(true)};
   form.onsubmit=event=>{event.preventDefault();persist()};
   window.addEventListener('trip-date-changed',event=>{date=event.detail;render()});
-  window.addEventListener('journey-updated',event=>render(event.detail.expenses));
+  window.addEventListener('journey-updated',event=>{render(event.detail);if(byId('cashWallet').open)fillCashForm()});
   window.addEventListener('storage',event=>{if(!event.key||event.key==='kansai-journey-v2')render()});
   render();
 }
