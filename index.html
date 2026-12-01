@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="app.css?v=food-20261115">
   <link rel="stylesheet" href="map.css">
-  <link rel="stylesheet" href="travel-guide.css?v=cash-wallet-20261202">
+  <link rel="stylesheet" href="travel-guide.css?v=daily-totals-20261202">
   <link rel="stylesheet" href="maplibre-gl.css">
   <title>关西口袋收藏</title>
 </head>
@@ -199,14 +199,16 @@
           <nav id="itineraryDateNav" class="itinerary-date-nav" aria-label="按日期查看行程" hidden></nav>
           <section id="expenseLedger" aria-label="旅行记账">
             <div class="expense-top"><div><strong id="expenseSummary" aria-live="polite">当天支出</strong><small id="expenseTotal"></small></div><button id="expenseAdd" type="button" class="wallet-action">＋ 记一笔</button></div>
-            <details id="cashWallet"><summary id="cashSummary">日元现金 · 设置起始金额</summary>
+            <p id="cashCarry" class="wallet-muted"></p>
+            <details id="cashWallet"><summary id="cashSummary">设置出发时带的日元现金（全程一次）</summary>
               <form id="cashForm">
-                <label class="wallet-field"><span>出发时所带日元</span><input name="opening" inputmode="numeric" maxlength="9" required placeholder="输入实际金额"></label>
+                <label class="wallet-field"><span>整趟旅行出发时带了多少日元现金？</span><input name="opening" inputmode="numeric" maxlength="9" required placeholder="输入实际金额"></label>
                 <p id="cashDetail" class="wallet-muted"></p>
                 <div class="cash-save"><button type="submit" class="wallet-action">保存现金设置</button><span id="cashStatus" role="status"></span></div>
               </form>
             </details>
             <details><summary id="expenseListTitle">当天明细</summary><p id="expenseBreakdown" class="wallet-muted"></p><ul id="expenseList"></ul></details>
+            <table class="ledger-days"><caption>六天支出汇总 · 所有付款方式</caption><thead><tr><th scope="col">日期</th><th scope="col">当天支出</th><th scope="col">截至当天累计</th></tr></thead><tbody id="expenseDays"></tbody></table>
           </section>
           <div class="wallet-grid itinerary-days">
             <details class="wallet-card itinerary-day" open>
@@ -659,17 +661,17 @@
       <div class="wallet-editor-head"><h3 id="expenseEditorTitle">记一笔</h3><button type="button" id="expenseCancel" aria-label="关闭记账">×</button></div>
       <div class="wallet-form-pair"><label class="wallet-field"><span>金额</span><input name="amount" inputmode="decimal" placeholder="0" maxlength="14" required autofocus></label><label class="wallet-field"><span>币种</span><select name="currency"><option value="JPY">日元 JPY</option><option value="CNY">人民币 CNY</option></select></label></div>
       <div class="wallet-form-pair"><label class="wallet-field"><span>日期</span><select name="day"></select></label><label class="wallet-field"><span>类别</span><select name="category"></select></label></div>
-      <label class="wallet-field"><span>付款方式（选「现金」可扣减日元余量）</span><select name="payment"><option value="">未记录</option></select></label>
+      <label class="wallet-field"><span>付款方式（日元现金会扣钱包余额）</span><select name="payment"><option value="">未记录</option></select></label>
       <label class="wallet-field"><span>备注（选填）</span><input name="note" maxlength="100" placeholder="例如：午餐或奈良站寄存柜"></label>
       <p id="expenseError" class="wallet-editor-error" role="alert"></p>
       <div class="wallet-editor-actions"><button id="expenseRemove" type="button" hidden>删除这笔</button><button type="submit">保存</button></div>
     </form>
   </dialog>
   <input id="restoreInput" type="file" accept="application/json" hidden>
-  <script type="module" src="app.js?v=opening-yen-20261202"></script>
+  <script type="module" src="app.js?v=daily-totals-20261202"></script>
   <script type="module" src="celebrity-events.mjs?v=20261129"></script>
   <script type="module" src="shopping-quests.mjs?v=p3-20261201"></script>
-  <script type="module" src="transit-guide.js?v=opening-yen-20261202"></script>
+  <script type="module" src="transit-guide.js?v=daily-totals-20261202"></script>
 </body>
 </html>
 

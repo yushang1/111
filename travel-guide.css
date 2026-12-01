@@ -189,3 +189,10 @@
 #cashForm .wallet-field {margin-bottom:0}
 #cashDetail,.cash-save {font-size:13px}
 .cash-save {display:flex;align-items:center;gap:10px}
+
+#cashCarry {margin:8px 0 0;font-size:13px}
+.ledger-days {width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.ledger-days caption {text-align:left;font-weight:650;padding:6px 0}
+.ledger-days td,.ledger-days th {text-align:right;padding:5px 4px;border-bottom:1px solid var(--line)}
+.ledger-days th:first-child {text-align:left;white-space:nowrap}
+.ledger-days .ledger-selected {background:var(--paper);font-weight:650}

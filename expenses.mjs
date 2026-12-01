@@ -1,5 +1,5 @@
 const categories=['餐饮','交通','购物','门票体验','住宿','其他'];
-const payments=['现金','ICOCA','银行卡','支付宝','微信','其他'];
+const payments=['现金','ICOCA','银行卡','支付宝','支付宝（花呗）','微信','其他'];
 const currencies={JPY:'日元',CNY:'元人民币'};
 const format=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:2});
 const validDate=date=>typeof date==='string'&&/^2026-12-1[0-5]$/.test(date);
@@ -69,17 +69,34 @@ export function setupExpenses(readJourney,saveJourney,makeId){
     const data=readJourney();
     data.cashWallet={opening:Number(opening)};
     if(!saveJourney(data)){byId('cashStatus').textContent='未能保存，请检查浏览器存储空间。';return}
-    render(data);byId('cashStatus').textContent='已保存';
+    render(data);byId('cashWallet').open=false;
   };
   function render(data=readJourney()){
     const records=data.expenses;
     const daily=records.filter(x=>x.date===date);
-    byId('expenseSummary').textContent=date.slice(5).replace('-','/')+' 已记 '+totalText(daily);
-    byId('expenseTotal').textContent='六天累计 '+totalText(records);
-    const wallet=data.cashWallet,spent=cashSpent(records);
-    byId('cashSummary').textContent=wallet?'现金余量 · '+money(wallet.opening-spent,'JPY'):'日元现金 · 设置起始金额';
-    const unmarked=records.filter(item=>item.currency==='JPY'&&!item.payment).length;
-    byId('cashDetail').textContent='六天已记日元现金支出 '+money(spent,'JPY')+'。记账时选「现金」会自动扣减。'+(unmarked?'另有 '+unmarked+' 笔日元支出未填付款方式。':'');
+    byId('expenseSummary').textContent=date.slice(5).replace('-','/')+' 当天支出 '+totalText(daily);
+    byId('expenseTotal').textContent='全程已记支出 '+totalText(records);
+    const throughDay=records.filter(item=>item.date<=date);
+    const wallet=data.cashWallet,spent=cashSpent(throughDay);
+    byId('cashSummary').textContent=wallet?'截至 '+date.slice(5).replace('-','/')+' 现金余量 · '+money(wallet.opening-spent,'JPY'):'设置出发时带的日元现金（全程一次）';
+    byId('cashCarry').textContent=wallet?'当天起始 '+money(wallet.opening-spent+cashSpent(daily),'JPY')+'，当天现金支出 '+money(cashSpent(daily),'JPY'):'只填钱包里的纸币和硬币。哪天补填都按全程起始现金计算。';
+    const unmarked=throughDay.filter(item=>item.currency==='JPY'&&!item.payment).length;
+    byId('cashDetail').textContent='现金会自动结转到次日。支付宝、花呗、微信和刷卡消费只计入支出。'+(unmarked?'截至当天有 '+unmarked+' 笔日元支出未填付款方式。':'');
+    byId('expenseDays').replaceChildren(...dates.map(day=>{
+      const row=document.createElement('tr');
+      if(day===date)row.className='ledger-selected';
+      const sameDay=records.filter(item=>item.date===day);
+      const cumulative=records.filter(item=>item.date<=day);
+      const label=document.createElement('th');
+      label.scope='row';label.textContent=day.slice(5).replace('-','/');
+      row.append(label);
+      for(const group of [sameDay,cumulative]){
+        const cell=document.createElement('td');
+        cell.textContent=group.length?totalText(group):'—';
+        row.append(cell);
+      }
+      return row;
+    }));
     byId('expenseListTitle').textContent='当天明细（'+daily.length+' 笔）';
     byId('expenseList').replaceChildren(...daily.slice().reverse().map(item=>{
       const row=document.createElement('li'),label=document.createElement('span'),amount=document.createElement('button');
