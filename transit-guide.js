@@ -74,7 +74,7 @@ window.addEventListener('journey-updated',event=>updateHotel(event.detail));
 try{updateHotel(JSON.parse(localStorage.getItem('kansai-journey-v2')||'{}'))}catch{}
 const replyPairs={stop:[['停まります','停这一站'],['停まりません','不停这一站']],ticket:[['必要です','还要另买'],['不要です','不用另买']]};
 document.addEventListener('click',event=>{
-  const button=event.target.closest('#transitView [data-phrase], #suntoryDialog [data-phrase], #p2Phrases [data-phrase]');if(!button)return;
+  const button=event.target.closest('#transitView [data-phrase], #suntoryDialog [data-phrase], #p2Phrases [data-phrase], #harukaAirportGuide [data-phrase]');if(!button)return;
   const answers=replyPairs[button.dataset.answer];
   const reply=answers?'<div class="station-replies">'+answers.map(([japanese,chinese])=>'<div><strong lang="ja">'+japanese+'</strong><span>'+chinese+'</span></div>').join('')+'</div>':'';
   const dialog=document.querySelector('#stationPhraseDialog');

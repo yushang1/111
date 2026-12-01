@@ -148,3 +148,8 @@
 .shopping-products {list-style:none;margin:0;padding:0}
 .shopping-products > li {border-top:1px solid var(--line);padding:8px 0 12px}
 .shopping-products .wallet-actions {margin-top:6px}
+
+.toyo-guide-content .haruka-photos {gap:10px 26px;margin:12px 0}
+.haruka-photos > li {margin:0;padding-bottom:8px}
+.haruka-photos .wallet-action {margin-top:4px}
+@media(max-width:600px){.haruka-photos {grid-template-columns:minmax(0,1fr)}}
