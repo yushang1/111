@@ -193,20 +193,22 @@
       </section>
       <section id="tripView" class="view active" aria-labelledby="tripTitle">
         <div class="section-head"><h2 id="tripTitle">出行</h2><button id="tripBackup" class="outline-btn">备份</button></div>
+        <details id="cashWallet"><summary id="cashSummary">旅行钱包 · 设置起始现金</summary>
+              <form id="cashForm">
+                <label class="wallet-field"><span>出发时带的日元现金（整趟填一次）</span><input name="opening" inputmode="numeric" maxlength="9" required placeholder="输入实际金额"></label>
+                <p class="wallet-muted">填出发时钱包里的纸币和硬币，六天共用这个金额。</p>
+                <div class="cash-save"><button type="submit" class="wallet-action">保存现金设置</button><span id="cashStatus" role="status"></span></div>
+              </form>
+            </details>
         <section id="itinerarySection" class="wallet-section" aria-labelledby="itineraryTitle">
           <div class="wallet-section-head"><h3 id="itineraryTitle">六天五晚行程</h3></div>
           <p class="wallet-dates">2026年12月10日—15日 · 日本当地时间</p>
           <nav id="itineraryDateNav" class="itinerary-date-nav" aria-label="按日期查看行程" hidden></nav>
           <section id="expenseLedger" aria-label="旅行记账">
             <div class="expense-top"><div><strong id="expenseSummary" aria-live="polite">当天支出</strong><small id="expenseTotal"></small></div><button id="expenseAdd" type="button" class="wallet-action">＋ 记一笔</button></div>
-            <p id="cashCarry" class="wallet-muted"></p>
-            <details id="cashWallet"><summary id="cashSummary">设置出发时带的日元现金（全程一次）</summary>
-              <form id="cashForm">
-                <label class="wallet-field"><span>整趟旅行出发时带了多少日元现金？</span><input name="opening" inputmode="numeric" maxlength="9" required placeholder="输入实际金额"></label>
-                <p id="cashDetail" class="wallet-muted"></p>
-                <div class="cash-save"><button type="submit" class="wallet-action">保存现金设置</button><span id="cashStatus" role="status"></span></div>
-              </form>
-            </details>
+            <p id="cashCarry" class="wallet-muted" hidden></p>
+            <p id="cashDetail" class="wallet-muted" hidden></p>
+
             <details><summary id="expenseListTitle">当天明细</summary><p id="expenseBreakdown" class="wallet-muted"></p><ul id="expenseList"></ul></details>
             <table class="ledger-days"><caption>六天支出汇总 · 所有付款方式</caption><thead><tr><th scope="col">日期</th><th scope="col">当天支出</th><th scope="col">截至当天累计</th></tr></thead><tbody id="expenseDays"></tbody></table>
           </section>
@@ -668,10 +670,10 @@
     </form>
   </dialog>
   <input id="restoreInput" type="file" accept="application/json" hidden>
-  <script type="module" src="app.js?v=daily-totals-20261202"></script>
+  <script type="module" src="app.js?v=trip-wallet-20261202"></script>
   <script type="module" src="celebrity-events.mjs?v=20261129"></script>
   <script type="module" src="shopping-quests.mjs?v=p3-20261201"></script>
-  <script type="module" src="transit-guide.js?v=daily-totals-20261202"></script>
+  <script type="module" src="transit-guide.js?v=trip-wallet-20261202"></script>
 </body>
 </html>
 

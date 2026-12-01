@@ -78,10 +78,15 @@ export function setupExpenses(readJourney,saveJourney,makeId){
     byId('expenseTotal').textContent='全程已记支出 '+totalText(records);
     const throughDay=records.filter(item=>item.date<=date);
     const wallet=data.cashWallet,spent=cashSpent(throughDay);
-    byId('cashSummary').textContent=wallet?'截至 '+date.slice(5).replace('-','/')+' 现金余量 · '+money(wallet.opening-spent,'JPY'):'设置出发时带的日元现金（全程一次）';
-    byId('cashCarry').textContent=wallet?'当天起始 '+money(wallet.opening-spent+cashSpent(daily),'JPY')+'，当天现金支出 '+money(cashSpent(daily),'JPY'):'只填钱包里的纸币和硬币。哪天补填都按全程起始现金计算。';
+    byId('cashSummary').textContent=wallet?'旅行钱包 · 起始现金 '+money(wallet.opening,'JPY')+'（修改）':'旅行钱包 · 设置起始现金';
+    byId('cashCarry').hidden=!wallet;
+    if(wallet){
+      const dayCash=cashSpent(daily);
+      byId('cashCarry').textContent='当天起始 '+money(wallet.opening-spent+dayCash,'JPY')+' · 现金支出 '+money(dayCash,'JPY')+' · 剩余 '+money(wallet.opening-spent,'JPY');
+    }
     const unmarked=throughDay.filter(item=>item.currency==='JPY'&&!item.payment).length;
-    byId('cashDetail').textContent='现金会自动结转到次日。支付宝、花呗、微信和刷卡消费只计入支出。'+(unmarked?'截至当天有 '+unmarked+' 笔日元支出未填付款方式。':'');
+    byId('cashDetail').hidden=!wallet||!unmarked;
+    byId('cashDetail').textContent=unmarked?'截至当天有 '+unmarked+' 笔日元支出未填付款方式。':'';
     byId('expenseDays').replaceChildren(...dates.map(day=>{
       const row=document.createElement('tr');
       if(day===date)row.className='ledger-selected';
@@ -143,7 +148,7 @@ export function setupExpenses(readJourney,saveJourney,makeId){
   byId('expenseCancel').onclick=()=>dialog.close();
   byId('expenseRemove').onclick=()=>{if(confirm('删除这笔支出？'))persist(true)};
   form.onsubmit=event=>{event.preventDefault();persist()};
-  window.addEventListener('trip-date-changed',event=>{date=event.detail;render()});
+  window.addEventListener('trip-date-changed',event=>{date=event.detail;byId('cashWallet').open=false;render()});
   window.addEventListener('journey-updated',event=>{render(event.detail);if(byId('cashWallet').open)fillCashForm()});
   window.addEventListener('storage',event=>{if(!event.key||event.key==='kansai-journey-v2')render()});
   render();

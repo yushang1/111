@@ -1,4 +1,4 @@
-import {cleanExpenses,setupExpenses,cleanCashWallet} from './expenses.mjs?v=daily-totals-20261202';
+import {cleanExpenses,setupExpenses,cleanCashWallet} from './expenses.mjs?v=trip-wallet-20261202';
 import {SUNTORY_PLACE_ID, SUNTORY_TRIP_BOOKING, bookingPlaceId} from './suntory-guide.mjs?v=trip-entry-20261201';
 
 const KEY='kansai-journey-v2';
