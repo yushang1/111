@@ -47,7 +47,7 @@
         <details class="map-settings"><summary>地图图例与范围</summary><div id="mapLegend" class="map-legend" aria-label="地图分类图例"></div>
         <div class="map-options"><label><input id="viewportFilter" type="checkbox" disabled> 只看地图范围内</label><select id="radius" aria-label="附近直线范围"><option value="0">全部参考点</option><option value="2">直线 2 公里内</option><option value="5">直线 5 公里内</option><option value="10">直线 10 公里内</option></select></div>
         <p id="coordinateCoverage" class="status-line"></p><p class="status-line">定位或输入已收录的车站后，可按直线距离筛选。</p></details></div><div class="nearby-results">
-        <div class="list-meta"><span id="nearbyCount">载入中…</span><button type="button" id="nearbyWeekly" class="chip" aria-pressed="false">本期新增</button></div>
+        <div class="list-meta"><span id="nearbyCount">载入中…</span></div>
         <div id="nearbyList" class="card-list" aria-live="polite"></div>
         <button id="nearbyMore" class="more-btn" hidden>查看更多地点</button></div></div>
       </section>
@@ -58,9 +58,9 @@
         <div class="saved-tools">
           <div id="savedScopes" class="scope-switch" role="group" aria-label="快速筛选收藏">
             <button data-scope="all" aria-pressed="true">全部</button>
+            <button data-scope="want" aria-pressed="false">★ 特别想去</button>
             <button data-scope="visit" aria-pressed="false">游览点</button>
             <button data-scope="advance" aria-pressed="false">提前安排</button>
-            <button data-scope="weekly" aria-pressed="false">本期新增</button>
           </div>
           <button class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="savedFilters">筛选</button>
         </div>
@@ -77,7 +77,7 @@
           <details class="privacy-card" id="weeklyNotesCurrent">
             <summary><strong>本期笔记 · 11 月 16–22 日</strong> <span>11 月 26 日整理</span></summary>
             <p>两次收藏快照中有 35 篇标题涉及关西，实际收藏日期未知。两篇已有正文摘要，其余待补读。</p>
-            <p><strong>京都一人食：</strong>高岛屋的無碍山房和三嶋亭、四条乌丸两家立饮店及永观堂对面的荞麦面。<strong>奈良：</strong>唐招提寺和春日大社旁的鹿苑可作日游备选。7 处地址已核对，可用「本期新增」筛选。</p>
+            <p><strong>京都一人食：</strong>高岛屋的無碍山房和三嶋亭、四条乌丸两家立饮店及永观堂对面的荞麦面。<strong>奈良：</strong>唐招提寺和春日大社旁的鹿苑可作日游备选。这期核对了 7 处地址。</p>
             <p>关西机场来回、咖啡合集和大阪餐厅名单目前只有标题线索。</p>
             <ul class="weekly-notes">
               <li><span>餐饮</span> <a href="https://www.xiaohongshu.com/explore/6afbd118000000002500b8d2" target="_blank" rel="noopener noreferrer">京都一人食 吃了🔟家店 ↗</a></li>
@@ -156,11 +156,12 @@
 
       <section id="transitView" class="view" aria-labelledby="transitTitle">
         <div class="section-head"><h2 id="transitTitle">乘车助手</h2></div>
-        <p class="travel-lead">查一段路，看懂怎么坐。</p>
-        <div class="wallet-card" style="margin:12px 0">
-          <h3>三得利京都啤酒工厂</h3>
-          <p class="travel-lead">往返路线、接驳巴士、现场照片与备用交通。</p>
-          <button type="button" class="wallet-action" data-open-suntory>查看乘车攻略 →</button>
+        <nav id="transitDateNav" class="itinerary-date-nav" aria-label="按日期查看乘车路线" hidden></nav>
+        <div id="transitDay" class="wallet-card" style="margin:0 0 12px" hidden>
+          <h3 id="transitDayTitle"></h3>
+          <div id="transitDayRoutes" class="wallet-actions"></div>
+          <button type="button" class="wallet-action" data-open-suntory hidden>三得利接驳与现场照片</button>
+          <a id="transitDayDetails" class="wallet-action">当天交通详情 →</a>
         </div>
         <div class="travel-guide-layout">
           <div class="journey route-panel">
@@ -458,7 +459,8 @@
             <details class="wallet-card itinerary-day" open>
               <summary><time datetime="2026-12-14">12月14日（周一）</time>｜大阪特色体验</summary>
               <div class="day-brief">
-                <p><strong>约 18:40 前到南海难波站</strong>。先回酒店取行李，再搭空港急行，目标 <strong>19:40 左右</strong> 到 OMO 临空城。</p>
+                <p><strong>约 18:40 前到南海难波站</strong>。先回难波多美迎本馆取行李，再从南海难波搭空港急行，目标 <strong>19:40 左右</strong> 到 OMO 临空城。</p>
+                <div class="wallet-actions" id="tripHotelChange"></div>
                 <div class="wallet-actions"><a class="wallet-action" href="#day-route-14">大阪到临空城</a><a class="wallet-action" href="#toyoGuide">剧场攻略</a></div>
               </div>
               <ul>
@@ -640,10 +642,10 @@
   </dialog>
   <dialog id="stationPhraseDialog" class="wallet-editor" aria-label="向工作人员出示的日文卡片"><div id="stationPhraseContent" class="station-fullscreen"></div></dialog>
   <input id="restoreInput" type="file" accept="application/json" hidden>
-  <script type="module" src="app.js?v=trip-entry-20261201"></script>
+  <script type="module" src="app.js?v=stars-20261201"></script>
   <script type="module" src="celebrity-events.mjs?v=20261129"></script>
   <script type="module" src="shopping-quests.mjs?v=p3-20261201"></script>
-  <script type="module" src="transit-guide.js?v=itinerary-day-20261201"></script>
+  <script type="module" src="transit-guide.js?v=day-routes-20261201"></script>
 </body>
 </html>
 

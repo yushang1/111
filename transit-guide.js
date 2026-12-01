@@ -45,12 +45,17 @@ pickerSearch.addEventListener('input',renderPicker);
 useDevice.onclick=()=>selectPlace('');
 picker.querySelector('#closeRoutePicker').onclick=()=>picker.close();
 function updateDestination(){const target=document.querySelector('#phraseDestination');if(target){target.hidden=!to.value.trim();target.innerHTML='<span>我要去这里 · 同时出示地图目的地</span><strong>'+esc(to.value.trim())+'</strong>'}}
+function routeURL(origin,destination,mode='transit'){
+  const params=new URLSearchParams({api:'1',destination:mapQuery(destination),travelmode:mode});
+  if(origin)params.set('origin',mapQuery(origin));
+  return 'https://www.google.com/maps/dir/?'+params;
+}
 function updateRoute(){
   const origin=from.value.trim(),destination=to.value.trim(),explicit=origin&&origin!=='当前位置',same=explicit&&mapQuery(origin)===mapQuery(destination);
   swap.disabled=!explicit||!destination||destination==='当前位置'||same;
   const message=!destination?'先选一个终点':destination==='当前位置'?'终点请填写车站或地点':same?'请选择不同的起点和终点':'';
   if(message){link.removeAttribute('href');link.setAttribute('aria-disabled','true');link.textContent=message}
-  else{const params=new URLSearchParams({api:'1',destination:mapQuery(destination),travelmode:'transit'});if(explicit)params.set('origin',mapQuery(origin));link.href='https://www.google.com/maps/dir/?'+params;link.removeAttribute('aria-disabled');link.textContent=explicit?'在 Google 地图查路线 ↗':'用 Google 地图从当前位置出发 ↗'}
+  else{link.href=routeURL(explicit?origin:'',destination);link.removeAttribute('aria-disabled');link.textContent=explicit?'在 Google 地图查路线 ↗':'用 Google 地图从当前位置出发 ↗'}
   root.querySelector('#routeContext').textContent=/奈良/.test(destination)?'近铁奈良和 JR 奈良是不同车站，选地点时留意。':/大阪|梅田|难波/.test(destination)?'大阪、梅田、新大阪和各公司的难波站，名称接近但位置不同。':'可以输入车站、酒店，或直接选择收藏里的地点。';
   updateDestination();
 }
@@ -70,10 +75,71 @@ from.addEventListener('input',updateRoute);to.addEventListener('input',updateRou
 swap.onclick=()=>{[from.value,to.value]=[to.value,from.value];updateRoute()};
 const hotelButton=root.querySelector('#routeHotel');
 let hotelAddress='';
-function updateHotel(data){const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date());const hotels=getJourneyStays(data).filter(x=>(x.address||x.routeName)&&(!x.checkout||x.checkout>now)).sort((a,b)=>a.checkin.localeCompare(b.checkin));const item=hotels.find(x=>x.checkin<=now&&(!x.checkout||now<x.checkout))||hotels[0];hotelAddress=item?.address||item?.routeName||'';hotelButton.hidden=!hotelAddress;hotelButton.textContent=item&&item.checkin<=now?'回酒店':'去已记的酒店'}
+let stays=getJourneyStays();
+let selectedDate='';
 hotelButton.onclick=()=>{from.value='';to.value=hotelAddress;updateRoute()};
-window.addEventListener('journey-updated',event=>updateHotel(event.detail));
-updateHotel();
+const routeDays={
+  '2026-12-10':{title:'关西机场 → 京都梅小路',legs:[
+    ['关西机场 → 京都站','关西机场站（JR／南海）','京都站（JR）'],
+    ['京都站 → 梅小路京都西','京都站（JR）','梅小路京都西駅 京都']]},
+  '2026-12-11':{title:'京都东山往返',legs:[
+    ['梅小路京都西 → 五条坂','梅小路京都西駅 京都','五条坂 バス停 京都市東山区'],
+    ['祇园 → 梅小路京都西','祇園 バス停 京都市東山区','梅小路京都西駅 京都']]},
+  '2026-12-12':{title:'伏见稻荷 → 三得利 → 东寺',legs:[
+    ['梅小路京都西 → 稻荷','梅小路京都西駅 京都','稲荷駅 JR 京都'],
+    ['稻荷 → 长冈京接驳站','稲荷駅 JR 京都','JR長岡京駅 西口 京都府'],
+    ['长冈京 → 东寺','JR長岡京駅 京都府','東寺 京都市南区']]},
+  '2026-12-13':{title:'京都 → 奈良 → 大阪',legs:[
+    ['近铁京都 → 近铁奈良','近鉄京都駅 京都','近铁奈良站'],
+    ['近铁奈良 → 近铁日本桥','近铁奈良站','近鉄日本橋駅 大阪']]},
+  '2026-12-14':{title:'难波取行李 → 临空城入住',legs:[
+    ['南海难波 → 临空城','南海难波站','りんくうタウン駅 大阪府']]},
+  '2026-12-15':{title:'临空城 → 关西机场',legs:[
+    ['临空城 → 关西机场','りんくうタウン駅 大阪府','关西机场站（JR／南海）']]}
+};
+const dayCard=root.querySelector('#transitDay');
+const dayDetails=root.querySelector('#transitDayDetails');
+function routeLink([label,origin,destination,mode]){
+  const action=document.createElement('a');
+  action.className='wallet-action';
+  action.textContent=label+' ↗';
+  action.href=routeURL(origin,destination,mode);
+  action.target='_blank';
+  action.rel='noopener noreferrer';
+  return action;
+}
+function renderTransitDay(panel){
+  selectedDate=panel.querySelector('time').dateTime;
+  const day=routeDays[selectedDate];
+  const leaving=stays.find(stay=>stay.checkout===selectedDate);
+  const staying=stays.find(stay=>stay.checkin&&stay.checkin<=selectedDate&&(!stay.checkout||selectedDate<stay.checkout));
+  const hotel=staying||leaving;
+  hotelAddress=hotel?.address||hotel?.routeName||hotel?.name||'';
+  const changeHotel=selectedDate==='2026-12-14';
+  hotelButton.hidden=!hotelAddress||changeHotel;
+  hotelButton.textContent=hotel===leaving?'回酒店取行李':'去当天酒店';
+  dayCard.hidden=!day;
+  if(!day)return;
+  const legs=[...day.legs];
+  if(changeHotel){
+    const hotelLegs=[];
+    if(leaving){
+      const pickup=['取行李 · '+leaving.name,'',leaving.address||leaving.routeName||leaving.name];
+      legs.unshift(pickup);
+      hotelLegs.push(pickup);
+    }
+    if(staying){
+      const arrival=['临空城站步行入住 · '+staying.name,'りんくうタウン駅 大阪府',staying.address||staying.routeName||staying.name,'walking'];
+      legs.push(arrival);
+      hotelLegs.push(arrival);
+    }
+    document.getElementById('tripHotelChange').replaceChildren(...hotelLegs.map(routeLink));
+  }
+  root.querySelector('#transitDayTitle').textContent=day.title;
+  root.querySelector('#transitDayRoutes').replaceChildren(...legs.map(routeLink));
+  dayCard.querySelector('[data-open-suntory]').hidden=selectedDate!=='2026-12-12';
+  dayDetails.href='#'+panel.querySelector('[data-day-route]').id;
+}
 const replyPairs={stop:[['停まります','停这一站'],['停まりません','不停这一站']],ticket:[['必要です','还要另买'],['不要です','不用另买']]};
 document.addEventListener('click',event=>{
   const button=event.target.closest('#transitView [data-phrase], #suntoryDialog [data-phrase], #p2Phrases [data-phrase], #harukaAirportGuide [data-phrase]');if(!button)return;
@@ -115,42 +181,57 @@ const dayPanels=[...document.querySelectorAll('#itinerarySection .itinerary-day'
 const japanCalendar=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'});
 let today=japanCalendar.format(new Date());
 const dayButtons=new Map();
+const transitNav=document.getElementById('transitDateNav');
 function selectDay(panel){
-  for(const [day,button] of dayButtons){
+  for(const [day,buttons] of dayButtons){
     day.hidden=day!==panel;
-    button.setAttribute('aria-pressed',String(day===panel));
+    for(const button of buttons)button.setAttribute('aria-pressed',String(day===panel));
   }
   panel.open=true;
+  renderTransitDay(panel);
 }
 for(const panel of dayPanels){
-  const time=panel.querySelector('summary time');
-  const date=time.dateTime;
+  const date=panel.querySelector('summary time').dateTime;
   panel.id='trip-day-'+date;
-  const button=document.createElement('button');
-  button.type='button';
-  button.dataset.date=date;
-  button.textContent=date.slice(5).replace('-','/');
-  button.setAttribute('aria-label',panel.querySelector('summary').textContent);
-  button.setAttribute('aria-controls',panel.id);
-  button.addEventListener('click',()=>{
-    const top=dateNav.getBoundingClientRect().top;
-    selectDay(panel);
-    if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
-    if(top<=1)dateNav.parentElement.scrollIntoView({block:'start'});
+  const buttons=[dateNav,transitNav].map(nav=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.dataset.date=date;
+    button.textContent=date.slice(5).replace('-','/');
+    button.setAttribute('aria-label',panel.querySelector('summary').textContent);
+    button.setAttribute('aria-controls',nav===dateNav?panel.id:dayCard.id);
+    button.addEventListener('click',()=>{
+      const top=nav.getBoundingClientRect().top;
+      selectDay(panel);
+      if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+      if(top<=1)nav.parentElement.scrollIntoView({block:'start'});
+    });
+    nav.append(button);
+    return button;
   });
-  dateNav.append(button);
-  dayButtons.set(panel,button);
+  dayButtons.set(panel,buttons);
 }
 function selectCalendarDay(){
-  for(const button of dayButtons.values()){
-    if(button.dataset.date===today)button.setAttribute('aria-current','date');
-    else button.removeAttribute('aria-current');
+  for(const buttons of dayButtons.values()){
+    for(const button of buttons){
+      if(button.dataset.date===today)button.setAttribute('aria-current','date');
+      else button.removeAttribute('aria-current');
+    }
   }
-  const panel=dayPanels.find(day=>dayButtons.get(day).dataset.date>=today)||dayPanels.at(-1);
+  const panel=dayPanels.find(day=>day.querySelector('time').dateTime>=today)||dayPanels.at(-1);
   selectDay(panel);
 }
 selectCalendarDay();
-dateNav.hidden=false;
+dateNav.hidden=transitNav.hidden=false;
+window.addEventListener('journey-updated',event=>{
+  stays=getJourneyStays(event.detail);
+  const panel=dayPanels.find(day=>day.querySelector('time').dateTime===selectedDate);
+  if(panel)renderTransitDay(panel);
+});
+dayDetails.addEventListener('click',()=>{
+  document.querySelector('.bottom-nav [data-view="tripView"]').click();
+  openTripAnchor(dayDetails.hash)?.scrollIntoView({block:'start'});
+});
 document.addEventListener('visibilitychange',()=>{
   const date=japanCalendar.format(new Date());
   if(document.visibilityState==='visible'&&date!==today){
