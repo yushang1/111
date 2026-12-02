@@ -103,6 +103,9 @@ export function japanClock(now = new Date()) {
   const iso = new Date(now.getTime() + 9 * 3600000).toISOString();
   return {date:iso.slice(0,10), time:iso.slice(11,16)};
 }
+export function hasMealHours(id) {
+  return schedules.has(id);
+}
 export function mealStatus(id, date, time) {
   const schedule = schedules.get(id);
   if (!schedule) return {open:false, text:'时段待核'};

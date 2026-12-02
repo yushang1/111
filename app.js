@@ -1,4 +1,4 @@
-import {japanClock,mealStatus} from './meal-hours.mjs';
+import {japanClock,mealStatus,hasMealHours} from './meal-hours.mjs?v=meal-area-v2';
 import {setupMealPicker} from './meal-picker.mjs';
 import {showTripPane} from './trip-panes.mjs';
 import {ATTRACTION_VISITS, ADDITIONAL_ATTRACTIONS, renderAttractionVisit, renderBookingHowTo, visitLabel} from './attraction-visits.mjs?v=20261201';
@@ -153,7 +153,7 @@ const $=selector=>document.querySelector(selector);
 const esc=value=>String(value??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function readLocal(key,fallback={}){try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}}
 function writeLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{alert('浏览器无法保存本机数据，请使用备份功能保留内容。');return false}}
-const state={data:null,marks:readLocal('kansai-marks'),nearbyCity:'京都',nearbyCategory:'全部',nearbyLimit:12,savedLimit:24,savedScope:'all',position:null,map:null,mapBounds:null,selectedId:null};
+const state={data:null,marks:readLocal('kansai-marks'),nearbyCity:'京都',nearbyCategory:'全部',nearbyLimit:12,savedLimit:24,savedScope:'all',position:null,positionCity:null,map:null,mapBounds:null,selectedId:null};
 
 let savedMeals, nearbyMeals;
 const isDining = place => ['吃饭','咖啡'].includes(place.category);
@@ -209,7 +209,13 @@ function setup(){
   bind();renderNearby();renderSaved();renderJourney();startMap();
 }
 function bind(){
-  $('#nearbyCity').addEventListener('change',event=>{state.nearbyCity=event.target.value;$('#areaQuery').value='';state.nearbyLimit=12;state.mapBounds=null;$('#viewportFilter').checked=false;renderNearby(true)});
+  $('#nearbyCity').addEventListener('change',event=>{state.nearbyCity=event.target.value;
+    $('#areaQuery').value='';
+    $('#radius').value='0';
+    state.nearbyLimit=12;
+    state.mapBounds=null;
+    $('#viewportFilter').checked=false;
+    renderNearby(true)});
   $('#areaQuery').addEventListener('input',()=>{const anchor=selectedAnchor();if(anchor){state.nearbyCity=anchor.city;$('#nearbyCity').value=anchor.city}state.nearbyLimit=12;renderNearby(true)});
   $('#nearbyCategories').addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;state.nearbyCategory=button.dataset.category;updateNearbyFoodTypes();state.nearbyLimit=12;document.querySelectorAll('#nearbyCategories button').forEach(x=>{x.classList.toggle('active',x===button);x.setAttribute('aria-pressed',String(x===button))});renderNearby(true)});
   $('#nearbyFoodType').addEventListener('change',()=>{state.nearbyLimit=12;renderNearby(true)});
@@ -262,7 +268,11 @@ function nearbyBase(){
   return orderedPlaces(state.data.browsePlaces.filter(place=>fitsMeal(place,mealQuery)&&matchesFoodType(place,$('#nearbyFoodType').value)&&(anchor?place.city===anchor.city:state.nearbyCity==='all'||place.city===state.nearbyCity)&&(state.nearbyCategory==='全部'||place.category===state.nearbyCategory)&&(!query||(anchor?hasCoordinate(place)&&(!Number($('#radius').value)||distanceKm(anchor.coordinate,place.coordinate)<=Number($('#radius').value)):`${place.name} ${place.japaneseName} ${place.region} ${attractionVisit(place)?.aliases||''}`.toLowerCase().includes(query)))),referencePosition());
 }
 function selectedAnchor(){const query=$('#areaQuery').value.trim().toLowerCase();return state.data.anchors?.find(anchor=>anchor.aliases.some(alias=>alias.toLowerCase()===query))}
-function referencePosition(){return selectedAnchor()?.coordinate||state.position}
+function referencePosition(){
+  const anchor=selectedAnchor();
+  if(anchor)return anchor.coordinate;
+  return state.nearbyCity==='all'||state.nearbyCity===state.positionCity ? state.position : null;
+}
 function filteredNearby(base=nearbyBase()){
   const radius=Number($('#radius').value),bounds=$('#viewportFilter').checked?state.mapBounds:null;
   return base.filter(place=>{
@@ -274,16 +284,22 @@ function filteredNearby(base=nearbyBase()){
 function renderNearby(fit=false){
   const mealQuery=$('#nearbyMeal').hidden?null:nearbyMeals.read();
   const base=nearbyBase();
-  $('#radius').disabled=!referencePosition();
+  const point=referencePosition();
+  $('#radius').disabled=!point;
+  if(!point)$('#radius').value='0';
+  if(state.position){
+    $('#locationStatus').textContent=selectedAnchor() ? '按所选车站或街区计算直线距离。' :
+      point ? '已定位，按当前位置计算直线距离。' : '正在浏览'+state.nearbyCity+'。输入当地车站或街区可按距离筛选。';
+  }
   const items=filteredNearby(base);let shown=items.slice(0,state.nearbyLimit);
   const selected=items.find(p=>p.id===state.selectedId);if(selected&&!shown.includes(selected))shown=[selected,...shown.slice(0,-1)];
-  $('#nearbyCount').textContent=`${selectedAnchor()?selectedAnchor().name+(Number($('#radius').value)?'直线 '+Number($('#radius').value)+' 公里内：':'全部参考点：'):state.position?'按距你的位置排序 · ':'正在浏览'+(state.nearbyCity==='all'?'关西':state.nearbyCity)+' · '}${items.length} 个地点`;
+  $('#nearbyCount').textContent=`${selectedAnchor()?selectedAnchor().name+(Number($('#radius').value)?'直线 '+Number($('#radius').value)+' 公里内：':'全部参考点：'):point?'按距你的位置排序 · ':'正在浏览'+(state.nearbyCity==='all'?'关西':state.nearbyCity)+' · '}${items.length} 个地点`;
   $('#nearbyList').innerHTML=shown.length?shown.map(place=>placeCard(place,mealQuery)).join(''):'<div class="privacy-card">当前范围没有匹配地点。可扩大范围或手动选择城市；无坐标的地点仍在全部收藏中。</div>';
   $('#nearbyMore').hidden=shown.length>=items.length;
   const area=$('#areaQuery').value.trim()||(state.nearbyCity==='all'?'关西':state.nearbyCity);
   $('#areaMapLink').href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(area+' 日本')}`;
   // Use the full city/category selection for map points; viewport filtering affects cards only.
-  const radius=Number($('#radius').value),point=referencePosition();
+  const radius=Number($('#radius').value);
   const mapped=base.filter(p=>hasCoordinate(p)&&(!radius||!point||distanceKm(point,p.coordinate)<=radius));
   const unlocated=base.filter(p=>!hasCoordinate(p)).length;
   $('#mapHint').textContent=mapped.length?`${mapped.length} 个地点可在地图查看${unlocated?' · '+unlocated+' 个位置待核':''}，点数字放大`:'这组收藏的位置仍待核对，请在下方查看';
@@ -299,9 +315,9 @@ function matchesScope(place,scope){
   if(scope==='want')return state.marks[place.id]==='want';
   return true;
 }
-function filteredSaved(mealQuery){
+function filteredSaved(){
   const query=$('#savedSearch').value.trim().toLowerCase(),city=$('#savedCity').value,cat=$('#savedCategory').value,mark=$('#savedState').value,foodStatus=$('#savedFoodBooking').value;
-  return state.data.browsePlaces.filter(place=>matchesScope(place,state.savedScope)&&matchesScope(place,$('#savedPlan').value)&&fitsMeal(place,mealQuery)&&matchesFoodFilter(place,foodStatus)&&matchesFoodType(place,$('#savedFoodType').value)&&(city==='all'||place.city===city)&&(cat==='all'||place.category===cat)&&(!query||`${place.city} ${place.name} ${place.googleListRecord?.name||''} ${place.japaneseName} ${place.region} ${place.note} ${place.sourceLabel} ${(tagsByPlace.get(place.id)||[]).join(' ')} ${attractionVisit(place)?.aliases||''}`.toLowerCase().includes(query))&&(mark==='all'||(mark==='unvisited'?state.marks[place.id]!=='visited':state.marks[place.id]===mark)));
+  return state.data.browsePlaces.filter(place=>matchesScope(place,state.savedScope)&&matchesScope(place,$('#savedPlan').value)&&matchesFoodFilter(place,foodStatus)&&matchesFoodType(place,$('#savedFoodType').value)&&(city==='all'||place.city===city)&&(cat==='all'||place.category===cat)&&(!query||`${place.city} ${place.name} ${place.googleListRecord?.name||''} ${place.japaneseName} ${place.region} ${place.note} ${place.sourceLabel} ${(tagsByPlace.get(place.id)||[]).join(' ')} ${attractionVisit(place)?.aliases||''}`.toLowerCase().includes(query))&&(mark==='all'||(mark==='unvisited'?state.marks[place.id]!=='visited':state.marks[place.id]===mark)));
 }
 function renderSaved(){
   const mealMode=state.savedScope==='meal';
@@ -321,7 +337,21 @@ function renderSaved(){
     button.setAttribute('aria-pressed',String(button.dataset.scope===state.savedScope));
   }
   const empty=state.savedScope==='want'&&selected.length===0&&!$('#savedSearch').value?'还没有特别想去的地点，点地点卡上的 ★ 即可加入。':'没有找到符合条件的地点。可以换个关键词，或清除筛选。';
-  const items=filteredSaved(mealQuery),shown=items.slice(0,state.savedLimit);$('#savedCount').textContent=`${mealQuery?.filter ? '按常规时段匹配 ' + items.length + ' 家' : '找到 ' + items.length + ' 个地点'}`;$('#savedList').innerHTML=shown.length?shown.map(place=>placeCard(place,mealQuery)).join(''):`<div class="privacy-card">${empty}</div>`;$('#savedMore').hidden=shown.length>=items.length}
+  const candidates=filteredSaved();
+  const items=candidates.filter(place=>fitsMeal(place,mealQuery));
+  const shown=items.slice(0,state.savedLimit);
+  const unknown=mealQuery?.filter && mealQuery.time
+    ? candidates.filter(place=>isDining(place) && !hasMealHours(place.id)) : [];
+  const panel=$('#unknownHours');
+  panel.hidden=!unknown.length;
+  if(panel.hidden)panel.open=false;
+  panel.querySelector('summary').textContent='另有 '+unknown.length+' 家营业时间待核';
+  panel.querySelector('.card-list').innerHTML=unknown.map(place=>placeCard(place,mealQuery)).join('');
+  $('#savedCount').textContent=mealQuery?.filter ? '按常规时段可去 '+items.length+' 家' : '找到 '+items.length+' 个地点';
+  $('#savedList').innerHTML=shown.length ? shown.map(place=>placeCard(place,mealQuery)).join('') :
+    unknown.length ? '' : '<div class="privacy-card">'+empty+'</div>';
+  $('#savedMore').hidden=shown.length>=items.length;
+}
 function distanceLabel(place){
   if(!hasCoordinate(place))return place.addressCheckedAt?'地址已核对 · 坐标待补':'坐标 / 分店待核';
   const point=referencePosition();if(!point)return '有公开参考坐标';
@@ -380,7 +410,7 @@ async function startMap(){
   const button=$('#loadMapBtn');button.disabled=true;$('#mapFallback').hidden=false;$('#mapStatus').textContent='正在打开地图…';
   try{
     state.map=await createFreeMap($('#tripMap'),{onSelect:selectPlace,onBounds:bounds=>{state.mapBounds=bounds;if($('#viewportFilter').checked)renderNearby()}});
-    $('#mapFallback').hidden=true;$('#viewportFilter').disabled=false;renderNearby(true);renderSaved();if(state.position)state.map.locate(state.position);
+    $('#mapFallback').hidden=true;$('#viewportFilter').disabled=false;renderNearby(true);renderSaved();if(referencePosition()===state.position && state.position)state.map.locate(state.position);
   }catch{mapFailure('地图暂时没能载入，可以重试；收藏列表和 Google 导航仍可使用。')}
 }
 function locate(){
@@ -389,7 +419,9 @@ function locate(){
   navigator.geolocation.getCurrentPosition(position=>{
     state.position={lat:position.coords.latitude,lng:position.coords.longitude};
     const closest=orderedPlaces(state.data.browsePlaces.filter(hasCoordinate),state.position)[0];
-    if(closest&&distanceKm(state.position,closest.coordinate)<80){state.nearbyCity=closest.city;$('#nearbyCity').value=closest.city}else{state.nearbyCity='all';$('#nearbyCity').value='all'}
+    state.positionCity=closest&&distanceKm(state.position,closest.coordinate)<80 ? closest.city : null;
+    state.nearbyCity=state.positionCity || 'all';
+    $('#nearbyCity').value=state.nearbyCity;
     $('#areaQuery').value='';state.nearbyLimit=12;state.map?.locate(state.position);
     line.textContent='已定位。按参考坐标计算直线距离；无坐标地点排在后面，位置仅用于本次会话。';renderNearby();renderSaved();
   },error=>{line.textContent=error.code===1?'定位被拒绝。手动选城市、街区或车站仍可浏览。':'暂时无法取得位置，请手动选区域。'},{enableHighAccuracy:false,timeout:8000,maximumAge:300000});
