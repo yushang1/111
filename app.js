@@ -153,7 +153,16 @@ const $=selector=>document.querySelector(selector);
 const esc=value=>String(value??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function readLocal(key,fallback={}){try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}}
 function writeLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{alert('浏览器无法保存本机数据，请使用备份功能保留内容。');return false}}
-const state={data:null,marks:readLocal('kansai-marks'),nearbyCity:'京都',nearbyCategory:'全部',nearbyLimit:12,savedLimit:24,savedScope:'all',position:null,positionCity:null,map:null,mapBounds:null,selectedId:null};
+function normalizeMarks(value){
+  const marks={};
+  for(const [id,entry] of Object.entries(value || {})){
+    const saved=Array.isArray(entry) ? entry : [entry];
+    const flags=['want','visited'].filter(flag=>saved.includes(flag));
+    if(flags.length)marks[id]=flags;
+  }
+  return marks;
+}
+const state={data:null,marks:normalizeMarks(readLocal('kansai-marks')),nearbyCity:'京都',nearbyCategory:'全部',nearbyLimit:12,savedLimit:24,savedScope:'all',position:null,positionCity:null,map:null,mapBounds:null,selectedId:null};
 
 let savedMeals, nearbyMeals;
 const isDining = place => ['吃饭','咖啡'].includes(place.category);
@@ -312,12 +321,12 @@ function matchesScope(place,scope){
     const visit=attractionVisit(place);
     return visit?(visit.advance||['reserve','recommended'].includes(visit.status)):['reserve','blocked'].includes(ticketFor(place)?.status);
   }
-  if(scope==='want')return state.marks[place.id]==='want';
+  if(scope==='want')return state.marks[place.id]?.includes('want');
   return true;
 }
 function filteredSaved(){
   const query=$('#savedSearch').value.trim().toLowerCase(),city=$('#savedCity').value,cat=$('#savedCategory').value,mark=$('#savedState').value,foodStatus=$('#savedFoodBooking').value;
-  return state.data.browsePlaces.filter(place=>matchesScope(place,state.savedScope)&&matchesScope(place,$('#savedPlan').value)&&matchesFoodFilter(place,foodStatus)&&matchesFoodType(place,$('#savedFoodType').value)&&(city==='all'||place.city===city)&&(cat==='all'||place.category===cat)&&(!query||`${place.city} ${place.name} ${place.googleListRecord?.name||''} ${place.japaneseName} ${place.region} ${place.note} ${place.sourceLabel} ${(tagsByPlace.get(place.id)||[]).join(' ')} ${attractionVisit(place)?.aliases||''}`.toLowerCase().includes(query))&&(mark==='all'||(mark==='unvisited'?state.marks[place.id]!=='visited':state.marks[place.id]===mark)));
+  return state.data.browsePlaces.filter(place=>matchesScope(place,state.savedScope)&&matchesScope(place,$('#savedPlan').value)&&matchesFoodFilter(place,foodStatus)&&matchesFoodType(place,$('#savedFoodType').value)&&(city==='all'||place.city===city)&&(cat==='all'||place.category===cat)&&(!query||`${place.city} ${place.name} ${place.googleListRecord?.name||''} ${place.japaneseName} ${place.region} ${place.note} ${place.sourceLabel} ${(tagsByPlace.get(place.id)||[]).join(' ')} ${attractionVisit(place)?.aliases||''}`.toLowerCase().includes(query))&&(mark==='all'||(mark==='visited')===Boolean(state.marks[place.id]?.includes('visited'))));
 }
 function renderSaved(){
   const mealMode=state.savedScope==='meal';
@@ -359,7 +368,7 @@ function distanceLabel(place){
   return distance<1?`直线约 ${Math.round(distance*1000/50)*50} 米`:`直线约 ${distance.toFixed(1)} 公里`;
 }
 const cardSummaries={"WIFE & HUSBAND":"店内咖啡与野餐分开预约；详情可查看最新规则与入口。","太阳之塔":"作者出发前想去，本篇未确认实际到访；开放及预约待核。","出町桝形商店街":"评论者建议与下鸭神社、河合神社及京都御苑连走。","河合神社":"作者喜欢鸭川附近的神社，另一篇评论者推荐与下鸭神社连走。","吉象カレー":"原帖提及京都站附近的咖喱店，地址匹配记录可在详情查看。","建仁寺":"作者实际游览并推荐，可与永观堂按兴趣二选一。","京都 いとおかし":"作者称当时需预约、分量大；现行规则待核。","京の焼肉処 弘 京都駅前店":"作者推荐牛舌和生牛肉，曾未预约入座；现行安排待核。","日之出乌冬面":"作者提及哲学之道附近的乌冬店；实体和营业状态待核。","三年坂":"清水寺至八坂神社间的街区路线。","焼肉 肉どうし 京都西院店":"原帖提及京都西院店；营业时间待核。","下鸭神社":"作者推荐从糺之森慢走入神社；另一篇评论者建议与河合神社连走。","COYOTE the ordinary shop":"作者提及素食吐司与咖啡；地点及开放安排待核。","Kurasu Kyoto Stand":"作者提及水龙头咖啡与手冲；地点及开放安排待核。","すしてつ 先斗町店":"作者提醒在门口白板写名字；当前规则待确认。","やきとり大吉 三条店":"原帖列出三条店，地址匹配记录可在详情查看。","中村藤吉本店":"宇治本店：作者记录等待约四小时，觉得甜品偏甜；不同于平等院店。","Saizeriya":"和歌山市的条目，具体分店与地址待确认。","Prince Smart Inn 大阪淀屋桥":"历史清单已有褒贬备注。","贵志站":"猫猫电车路线地点；此前地图提示无法添加。"};
-function placeCard(place,mealQuery){const mark=state.marks[place.id];return `<article class="place-card ${state.selectedId===place.id?'is-selected':''}" data-id="${place.id}"><div class="place-top"><div><h3><button class="place-title" data-action="detail">${esc(place.name)}</button></h3><div class="place-sub">${esc([place.city, place.region===place.city?'':place.region, place.category,...(tagsByPlace.get(place.id)||[])].filter(Boolean).join(' · '))}</div></div></div><p class="place-note">${esc(practicalCardNote(place))}</p>${mealLine(place,mealQuery)}${ticketSummary(place)}${foodSummary(place)}<div class="distance">${distanceLabel(place)}</div><div class="card-actions">${state.map&&hasCoordinate(place)?'<button class="detail-btn" data-action="focus">地图定位</button>':''}<a class="map-btn" href="${esc(ticketMapSearch(place))}">Google 地图 ↗</a><div class="state-buttons"><button class="state-btn ${mark==='want'?'active':''}" data-action="mark" data-mark="want" aria-label="特别想去" aria-pressed="${mark==='want'}">★</button><button class="state-btn ${mark==='visited'?'active':''}" data-action="mark" data-mark="visited" aria-label="去过" aria-pressed="${mark==='visited'}">✓</button></div></div></article>`}
+function placeCard(place,mealQuery){const flags=state.marks[place.id] || [];return `<article class="place-card ${state.selectedId===place.id?'is-selected':''}" data-id="${place.id}"><div class="place-top"><div><h3><button class="place-title" data-action="detail">${esc(place.name)}</button></h3><div class="place-sub">${esc([place.city, place.region===place.city?'':place.region, place.category,...(tagsByPlace.get(place.id)||[])].filter(Boolean).join(' · '))}</div></div></div><p class="place-note">${esc(practicalCardNote(place))}</p>${mealLine(place,mealQuery)}${ticketSummary(place)}${foodSummary(place)}<div class="distance">${distanceLabel(place)}</div><div class="card-actions">${state.map&&hasCoordinate(place)?'<button class="detail-btn" data-action="focus">地图定位</button>':''}<a class="map-btn" href="${esc(ticketMapSearch(place))}">Google 地图 ↗</a><div class="state-buttons"><button class="state-btn ${flags.includes('want')?'active':''}" data-action="mark" data-mark="want" aria-label="特别想去" aria-pressed="${flags.includes('want')}">★</button><button class="state-btn ${flags.includes('visited')?'active':''}" data-action="mark" data-mark="visited" aria-label="去过" aria-pressed="${flags.includes('visited')}">✓</button></div></div></article>`}
 function handleCardAction(event){
   const button=event.target.closest('[data-action]');if(!button)return;
   const place=state.data.places.find(p=>p.id===button.closest('[data-id]')?.dataset.id);if(!place)return;
@@ -372,7 +381,17 @@ function handleCardAction(event){
     state.nearbyCategory='全部';updateNearbyFoodTypes();document.querySelectorAll('#nearbyCategories button').forEach(b=>{const active=b.dataset.category==='全部';b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
     showView('nearbyView');state.selectedId=place.id;renderNearby();state.map.focus(place);$('#tripMap').scrollIntoView({block:'center',behavior:'smooth'});
   }
-  if(action==='mark'){const next=button.dataset.mark;if(state.marks[place.id]===next)delete state.marks[place.id];else state.marks[place.id]=next;writeLocal('kansai-marks',state.marks);renderNearby();renderSaved()}
+  if(action==='mark'){
+    const next=button.dataset.mark;
+    const marks=normalizeMarks(readLocal('kansai-marks'));
+    const flags=new Set(marks[place.id]);
+    if(flags.has(next))flags.delete(next);else flags.add(next);
+    if(flags.size)marks[place.id]=[...flags];else delete marks[place.id];
+    if(!writeLocal('kansai-marks',marks))return;
+    state.marks=marks;
+    renderNearby();
+    renderSaved();
+  }
 }
 function selectPlace(id){
   state.selectedId=id;
@@ -451,15 +470,16 @@ function showBackup(){
   $('#detailContent').innerHTML='<div class="detail-inner backup-sheet"><div class="eyebrow">本机数据</div><h2>备份与恢复</h2><p class="intro">导出包含地点标记、航班、住宿、预约、准备事项、旅行账本、现金设置和之前填写的记录。恢复会替换本机现有记录。旧版备份没有账本时，会保留本机支出。</p><button id="exportBackup" class="primary-btn">导出 JSON 备份</button><button id="importBackup">从备份恢复</button><button id="closeBackup">取消</button></div>';
   $('#detailDialog').showModal();$('#closeBackup').onclick=()=>$('#detailDialog').close();$('#importBackup').onclick=()=>$('#restoreInput').click();$('#exportBackup').onclick=exportBackup;
 }
-function exportBackup(){const payload={schema:2,exportedAt:new Date().toISOString(),marks:state.marks,trip:readLocal('kansai-trip-card'),journey:getJourneyData()};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const anchor=document.createElement('a');anchor.href=url;anchor.download='kansai-pocket-backup.json';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function exportBackup(){const payload={schema:3,exportedAt:new Date().toISOString(),marks:state.marks,trip:readLocal('kansai-trip-card'),journey:getJourneyData()};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const anchor=document.createElement('a');anchor.href=url;anchor.download='kansai-pocket-backup.json';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function restoreBackup(event){
   const file=event.target.files[0];if(!file)return;if(file.size>1000000){alert('备份文件过大，请选择此应用导出的 JSON。');return}
   const reader=new FileReader();reader.onload=()=>{try{
-    const payload=JSON.parse(reader.result);if(![1,2].includes(payload.schema)||!payload.marks||typeof payload.marks!=='object'||Array.isArray(payload.marks))throw Error('schema');
+    const payload=JSON.parse(reader.result);if(![1,2,3].includes(payload.schema)||!payload.marks||typeof payload.marks!=='object'||Array.isArray(payload.marks))throw Error('schema');
     if(!state.data){alert('请等地点清单加载后再恢复备份。');return}
-    const marks={};for(const place of state.data.places)if(['want','visited'].includes(payload.marks[place.id]))marks[place.id]=payload.marks[place.id];
+    const incoming=normalizeMarks(payload.marks);
+    const marks={};for(const place of state.data.places)if(incoming[place.id])marks[place.id]=incoming[place.id];
     const trip={};for(const key of ['flights','hotels','bookings','prep'])if(typeof payload.trip?.[key]==='string')trip[key]=payload.trip[key].slice(0,10000);
-    if(payload.schema===2&&(!payload.journey||typeof payload.journey!=='object'))throw Error('journey');
+    if(payload.schema>=2&&(!payload.journey||typeof payload.journey!=='object'))throw Error('journey');
     const journey=sanitizeJourneyData(payload.journey);
     if(!Object.hasOwn(payload.journey||{},'cashWallet'))journey.cashWallet=getJourneyData().cashWallet;
     if(!Array.isArray(payload.journey?.expenses))journey.expenses=getJourneyData().expenses;
