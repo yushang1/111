@@ -96,6 +96,7 @@ export const FOOD_DETAILS = {
     status: 'recommended', detail: '优先从英文 TableCheck 查看1人早餐余位及所选产品。是否接待无预约客人待核实。',
   }),
   n11240048d43b: details('https://yakiniku-hiro.com/shop/ekimae.php', '晚餐17:00–23:00', {
+    last: '餐食22:00、饮品22:30。',
     booking: 'https://yoyaku.toreta.in/ekimae/', language: '日文',
     dishes: '和牛五花990日元、牛舌1,180日元、和牛肉寿司拼盘980日元（参考单品价）。',
     detail: '使用京都站前店的官方网上预约，选1人。菜单或座位类型按当日页面显示。',
@@ -124,11 +125,12 @@ export const FOOD_DETAILS = {
     booking: 'https://www.tablecheck.com/zh-CN/shops/unagi-kawato/reserve', language: '中文',
     detail: 'TableCheck 网上预约，午餐当日10:00、晚餐15:00截止。选择1人并查看当日产品规则；当日取消可能收取100%餐费。',
   }),
-  'p1b-shizuka-koen': details('https://kamameshi-shizuka.jp/free/kouen', '周日11:00开始，16:00最后点单', {
-    last: '周日16:00', closure: '通常周二休息；12月13日临时调整待核实。',
+  'p1b-shizuka-koen': details('https://kamameshi-shizuka.jp/free/kouen', '平日11:00开始，15:00最后点单；周末11:00开始，16:00最后点单', {
+    last: '平日15:00；周末16:00', closure: '通常周二休息；12月13日临时调整待核实。',
     status: 'walkin', label: '堂食现场排队', detail: '堂食现场等位。外带可预订，具体渠道以门店页说明为准。',
   }),
-  'p1b-hiraso-nara': details('https://hiraso.jp/shop/shop-nara/', '午餐11:30开始；晚餐17:00开始', {
+  'p1b-hiraso-nara': details('https://hiraso.jp/shop/shop-nara/', '午餐11:30开始；14:30–17:00仅供应柿叶寿司拼盘；晚餐17:00开始', {
+    closure: '周一休息。',
     last: '午餐14:30；晚餐20:00。', status: 'walkin', label: '单人午餐预约受限',
     detail: '单人午餐不接受预约，直接到店等位。晚餐单人预约规则待核实。',
     dishes: '柿叶寿司拼盘1,650日元（参考单品价）。',

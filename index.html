@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="app.css?v=food-20261115">
+  <link rel="stylesheet" href="app.css?v=meal-time-20261202">
   <link rel="stylesheet" href="map.css">
   <link rel="stylesheet" href="travel-guide.css?v=trip-panes-20261202">
   <link rel="stylesheet" href="maplibre-gl.css">
@@ -37,6 +37,7 @@
         </div>
         <div id="nearbyCategories" class="chips" aria-label="地点分类"></div>
         <label id="nearbyFoodField" class="wallet-field" hidden><span>想吃什么</span><select id="nearbyFoodType"></select></label>
+        <div id="nearbyMeal" class="meal-picker" hidden></div>
         <div class="nearby-layout"><div class="map-pane"><div class="map-card" aria-label="收藏地图">
           <div id="tripMap" aria-label="收藏互动地图"></div>
           <div class="map-copy" id="mapFallback">
@@ -60,20 +61,20 @@
           <div id="savedScopes" class="scope-switch" role="group" aria-label="快速筛选收藏">
             <button data-scope="all" aria-pressed="true">全部</button>
             <button data-scope="want" aria-pressed="false">★ 特别想去</button>
-            <button data-scope="visit" aria-pressed="false">游览点</button>
-            <button data-scope="advance" aria-pressed="false">提前安排</button>
+            <button data-scope="meal" aria-pressed="false">找吃的</button>
           </div>
           <button class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="savedFilters">筛选</button>
         </div>
+        <div id="savedMeal" class="meal-picker" hidden></div>
         <div class="filter-grid" id="savedFilters" hidden>
-          <select id="savedCity" aria-label="城市筛选"></select>
-          <select id="savedCategory" aria-label="分类筛选"></select>
-          <select id="savedState" aria-label="状态筛选">
-            <option value="all">全部状态</option><option value="want">特别想去</option><option value="visited">去过</option><option value="unmarked">未标记</option>
-          </select>
-          <select id="savedFoodType" aria-label="餐饮类型"></select>
-          <select id="savedFoodBooking" aria-label="餐饮预约筛选"><option value="all">全部餐饮预约</option><option value="reserve">需预约</option><option value="recommended">建议预约</option><option value="optional">可预约</option><option value="online">可网上预约</option><option value="walkin">直接到店／现场排队</option><option value="queue">当日领号</option><option value="check">预约待核实</option></select>
-          <select id="savedOrigin" aria-label="来源筛选"><option value="all">全部资料</option><option value="google">历史清单已核对</option><option value="saved">后续已有保存记录</option><option value="supplemental">待确认候选</option></select>
+          <label class="filter-field"><span>城市</span><select id="savedCity" aria-label="城市筛选"></select></label>
+          <label class="filter-field"><span>地点分类</span><select id="savedCategory" aria-label="分类筛选"></select></label>
+          <label class="filter-field"><span>到访记录</span><select id="savedState" aria-label="状态筛选">
+            <option value="all">全部状态</option><option value="visited">去过</option><option value="unvisited">未去过</option>
+          </select></label>
+          <label class="filter-field"><span>想吃什么</span><select id="savedFoodType" aria-label="餐饮类型"></select></label>
+          <label class="filter-field"><span>预约方式</span><select id="savedFoodBooking" aria-label="餐饮预约筛选"><option value="all">全部餐饮预约</option><option value="reserve">需预约</option><option value="recommended">建议预约</option><option value="optional">可预约</option><option value="online">可网上预约</option><option value="walkin">直接到店／现场排队</option><option value="queue">当日领号</option><option value="check">预约待核实</option></select></label>
+          <label class="filter-field"><span>行程偏好</span><select id="savedPlan" aria-label="行程偏好"><option value="all">全部地点</option><option value="visit">游览点</option><option value="advance">需提前安排</option></select></label>
         </div>
         <div class="list-meta saved-meta"><span id="savedCount" role="status">载入中…</span><button id="clearFilters" class="text-btn" hidden>清除筛选</button><details id="sourceArchive" class="source-archive"><summary>笔记与来源</summary>
           <details class="privacy-card" id="weeklyNotesCurrent">
@@ -684,10 +685,9 @@
     </form>
   </dialog>
   <input id="restoreInput" type="file" accept="application/json" hidden>
-  <script type="module" src="app.js?v=trip-panes-20261202"></script>
+  <script type="module" src="app.js?v=meal-time-20261202"></script>
   <script type="module" src="celebrity-events.mjs?v=20261129"></script>
   <script type="module" src="shopping-quests.mjs?v=trip-panes-20261202"></script>
   <script type="module" src="transit-guide.js?v=trip-panes-20261202"></script>
 </body>
 </html>
-
