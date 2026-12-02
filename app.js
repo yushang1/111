@@ -314,6 +314,7 @@ function showDetail(place,focusTickets=false,focusFood=false){
   if(bookingShortcut)bookingShortcut.onclick=()=>{
     $('#detailDialog').close();
     showView('tripView');
+    $('#bookingSection').closest('.trip-folder').open=true;
     $('#bookingSection').scrollIntoView();
   };
   if(focusFood) requestAnimationFrame(()=>document.querySelector('.food-info')?.focus());

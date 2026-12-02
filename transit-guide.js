@@ -240,7 +240,7 @@ document.addEventListener('visibilitychange',()=>{
     selectCalendarDay();
   }
 });
-const tripAnchors=['#p2Tax','#naraTraffic','#toyoGuide','#harukaAirportGuide',
+const tripAnchors=['#celebrityEventsTitle','#p2Tax','#naraTraffic','#toyoGuide','#harukaAirportGuide',
   ...dayPanels.map(panel=>'#'+panel.querySelector('[data-day-route]').id)];
 function openTripAnchor(hash){
   if(!tripAnchors.includes(hash))return;

@@ -34,7 +34,7 @@ function renderProducts(products = []) {
 function openShoppingCard(hash) {
   if (!hash.startsWith('#shop-')) return;
   const card = document.getElementById(hash.slice(1));
-  if (card) card.open = true;
+  for(let details=card;details;details=details.parentElement?.closest('details'))details.open=true;
   return card;
 }
 

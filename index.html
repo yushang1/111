@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="app.css?v=food-20261115">
   <link rel="stylesheet" href="map.css">
-  <link rel="stylesheet" href="travel-guide.css?v=daily-totals-20261202">
+  <link rel="stylesheet" href="travel-guide.css?v=compact-trip-20261202">
   <link rel="stylesheet" href="maplibre-gl.css">
   <title>关西口袋收藏</title>
 </head>
@@ -204,14 +204,6 @@
           <div class="wallet-section-head"><h3 id="itineraryTitle">六天五晚行程</h3></div>
           <p class="wallet-dates">2026年12月10日—15日 · 日本当地时间</p>
           <nav id="itineraryDateNav" class="itinerary-date-nav" aria-label="按日期查看行程" hidden></nav>
-          <section id="expenseLedger" aria-label="旅行记账">
-            <div class="expense-top"><div><strong id="expenseSummary" aria-live="polite">当天支出</strong><small id="expenseTotal"></small></div><button id="expenseAdd" type="button" class="wallet-action">＋ 记一笔</button></div>
-            <p id="cashCarry" class="wallet-muted" hidden></p>
-            <p id="cashDetail" class="wallet-muted" hidden></p>
-
-            <details><summary id="expenseListTitle">当天明细</summary><p id="expenseBreakdown" class="wallet-muted"></p><ul id="expenseList"></ul></details>
-            <table class="ledger-days"><caption>六天支出汇总 · 所有付款方式</caption><thead><tr><th scope="col">日期</th><th scope="col">当天支出</th><th scope="col">截至当天累计</th></tr></thead><tbody id="expenseDays"></tbody></table>
-          </section>
           <div class="wallet-grid itinerary-days">
             <details class="wallet-card itinerary-day" open>
               <summary><time datetime="2026-12-10">12月10日（周四）</time>｜京都初见</summary>
@@ -517,9 +509,43 @@
 <p class="wallet-note"><a href="https://hoshinoresorts.com/en/hotels/omokansaiairport/activities/13776/" target="_blank" rel="noopener noreferrer">OMO 接驳说明 ↗</a> · <a href="https://www.premiumoutlets.co.jp/chs/rinku/" target="_blank" rel="noopener noreferrer">临空城奥莱 ↗</a> · <a href="https://www.kansai-airport.or.jp/en/" target="_blank" rel="noopener noreferrer">关西机场 ↗</a></p></div></details>
             </details>
           </div>
+          <section id="expenseLedger" aria-label="旅行记账">
+            <div class="expense-top"><div><strong id="expenseSummary" aria-live="polite">当天支出</strong><small id="expenseTotal"></small></div><button id="expenseAdd" type="button" class="wallet-action">＋ 记一笔</button></div>
+            <p id="cashCarry" class="wallet-muted" hidden></p>
+            <p id="cashDetail" class="wallet-muted" hidden></p>
+
+            <details><summary id="expenseListTitle">当天明细</summary><p id="expenseBreakdown" class="wallet-muted"></p><ul id="expenseList"></ul></details>
+            <details class="ledger-overview"><summary>六天支出汇总</summary><table class="ledger-days" aria-label="六天支出汇总"><thead><tr><th scope="col">日期</th><th scope="col">当天支出</th><th scope="col">截至当天累计</th></tr></thead><tbody id="expenseDays"></tbody></table></details>
+          </section>
         </section>
-        <nav class="wallet-shortcuts" aria-label="出行资料"><button type="button" data-jump="flightSection">往返航班</button><button type="button" data-jump="staySection">住宿</button><button type="button" data-jump="bookingSection">预约</button><button type="button" data-jump="p2Prep">交通与应急</button><button type="button" data-jump="prepSection">准备事项</button><button type="button" data-jump="sideQuestSection">明星活动</button><button type="button" data-jump="shoppingQuestSection">购物寻宝</button></nav>
-        <section id="p2Prep" class="wallet-section" aria-labelledby="p2PrepTitle">
+        <details class="trip-folder" name="trip-reference"><summary>航班、住宿与预约</summary>
+<section id="flightSection" class="wallet-section" aria-labelledby="flightTitle"><div class="wallet-section-head"><h3 id="flightTitle">往返航班</h3><button type="button" data-add="flights">＋ 添加</button></div><div id="flightCards" class="wallet-grid"></div></section>
+        <section id="staySection" class="wallet-section" aria-labelledby="stayTitle">
+          <div class="wallet-section-head"><h3 id="stayTitle">住宿</h3><button type="button" data-add="stays">＋ 添加</button></div>
+          <div id="stayCards" class="wallet-grid"></div>
+          <details class="wallet-storage-note">
+            <summary>本期住宿参考：大阪与奈良</summary>
+            <p><strong>大阪站一带：</strong><a href="https://www.hearton.co.jp/access/nishi-umeda" target="_blank" rel="noopener noreferrer">哈顿西梅田</a>靠近 JR 大阪站西口，原帖作者亲住，提到房间偏小。</p>
+            <p><strong>淀屋桥、北滨等：</strong>新帖把 Prince Smart Inn 大阪淀屋桥、淀屋桥京阪及相铁 FRESA INN 北滨列为候选，网页原有卡片可查。另有相铁淀屋桥、FORZA 北滨、东横 INN 大阪难波、Granbell Osaka 等选房线索，不等于入住推荐；订房前核对分店地址。</p>
+            <p><strong>奈良：</strong><a href="https://dormy-hotels.com/dormyinn/hotels/nono_nara/" target="_blank" rel="noopener noreferrer">御宿野乃奈良</a>是原帖作者亲住过的备选，作者喜欢浴场和早餐。</p>
+            <p>以上是比较资料，不是本机预订。具体日期的房态、含税总价、独立浴室和取消条件以订房页为准。</p>
+          </details>
+        </section>
+        <section id="bookingSection" class="wallet-section" aria-labelledby="bookingTitle">
+          <div class="wallet-section-head"><h3 id="bookingTitle">预约与已购车票</h3><button type="button" data-add="bookings">＋ 添加预约</button></div>
+          <div class="wallet-grid">
+            <div id="bookingCards"></div>
+            <article class="wallet-card">
+              <div class="wallet-card-top"><span class="wallet-kicker">已购 · 待使用／兑换</span></div>
+              <h4>HARUKA 关西机场 → 京都</h4>
+              <p class="wallet-dates">12月10日 · 关西机场 T1 落地后</p>
+              <div class="wallet-actions"><a class="wallet-action" href="#harukaAirportGuide">查看机场换票指引</a></div>
+            </article>
+          </div>
+        </section>
+</details>
+<details class="trip-folder" name="trip-reference"><summary>交通、日语与出发准备</summary>
+<section id="p2Prep" class="wallet-section" aria-labelledby="p2PrepTitle">
           <div class="wallet-section-head"><h3 id="p2PrepTitle">交通与出行准备</h3></div>
           <details class="wallet-storage-note"><summary>航班、酒店和交通卡</summary>
             <ul>
@@ -576,49 +602,27 @@
           </details>
           <details class="wallet-storage-note"><summary>延误、行李满柜、断网与紧急情况</summary><ul><li><strong>CA857晚点</strong>　依票券规则改乘后续HARUKA；若停运/末班错过，找JR窗口查询替代路线或住宿，取消晚间活动。</li><li><strong>HARUKA换票/二维码异常</strong>　找JR人工窗口出示真实购票凭证及护照；无网络时先用机场Wi-Fi，动态票不能仅靠截图保证有效。</li><li><strong>ICOCA余额不足/进出站异常</strong>　充值或找站务员，不连续乱刷。</li><li><strong>京都巴士拥挤</strong>　改铁路+步行或必要时短途打车。</li><li><strong>三得利接驳错过</strong>　长冈京站打车，优先14:35预约。</li><li><strong>奈良柜满</strong>　查附近柜/人工点，先确认取件时间；不要把箱子无看管留在车站。</li><li><strong>马拉松无法横穿</strong>　县厅东地下通道或现场指定绕行，留30–60分钟，按工作人员指挥。</li><li><strong>13日剧场赶不上</strong>　不压缩奈良，切换14日第二场候选；14日最先取消灯光节。</li><li><strong>14日到OMO晚</strong>　保留酒店入住，取消非必要购物，不影响翌日航班。</li><li><strong>断网</strong>　提前保存酒店日文地址、订单、站名、官方地图及离线网页；必要时向工作人员出示日语卡；离线Google地图不承诺实时公交路线。</li><li><strong>退税VJW失败</strong>　T1四楼终端办理。</li><li><strong>退税抽查</strong>　先出示商品完成验货，再托运行李。</li><li><strong>退税排队太久</strong>　优先航班和值机截止；必要时放弃退款，不为了退税误机。</li><li><strong>紧急情况</strong>　日本警察110、救护/消防119；日本游客热线（中文等，24小时）050-3816-2787；出发前可保存领馆联系方式。</li></ul><p class="wallet-note"><a href="https://www.japan.travel/en/plan/hotline/" target="_blank" rel="noopener noreferrer">JNTO 游客热线 ↗</a></p></details>
         </section>
-        <section id="sideQuestSection" class="wallet-section" aria-labelledby="sideQuestTitle">
-          <div class="wallet-section-head"><h3 id="sideQuestTitle">支线任务</h3></div>
-          <h4 id="celebrityEventsTitle">明星活动</h4>
+        <section id="prepSection" class="wallet-section" aria-labelledby="prepTitle"><div class="wallet-section-head"><h3 id="prepTitle">准备事项 <span id="prepCount"></span></h3></div><div id="journeyTasks"></div><form id="journeyTaskForm" class="wallet-task-form"><label class="sr-only" for="newJourneyTask">新增准备事项</label><input id="newJourneyTask" placeholder="记一件出发前要办的事" maxlength="300" required><button type="submit">添加</button></form></section>
+</details>
+<details class="trip-folder" name="trip-reference"><summary>购物清单</summary>
+<section id="shoppingQuestSection" class="wallet-section" aria-labelledby="shoppingQuestTitle">
+            <h4 id="shoppingQuestTitle">购物寻宝</h4>
+            <p class="wallet-dates">奥莱保留 12/15 的 90 分钟购物窗口；TRIAL 入住后按余量。标价、线上参考和个人目标价分开，实体库存及促销以现场为准。</p>
+            <p id="shoppingQuestStatus" class="wallet-muted" role="status">正在加载购物地点…</p>
+            <div id="shoppingQuestList"></div>
+          </section>
+</details>
+<details class="trip-folder" name="trip-reference"><summary>可选活动</summary>
+<section id="sideQuestSection" aria-labelledby="celebrityEventsTitle"><h4 id="celebrityEventsTitle">明星活动</h4>
           <p class="wallet-dates">行程可选 · 时间均为日本当地时间（JST）</p>
           <div class="celebrity-event-filter">
             <label for="celebrityEventDate">日期</label>
             <select id="celebrityEventDate" disabled><option value="">全部日期</option></select>
             <span id="celebrityEventStatus" class="wallet-muted" role="status">正在加载活动…</span>
           </div>
-          <div id="celebrityEventList" class="wallet-grid itinerary-days" aria-labelledby="celebrityEventsTitle"></div>
-          <section id="shoppingQuestSection" class="wallet-section" aria-labelledby="shoppingQuestTitle">
-            <h4 id="shoppingQuestTitle">购物寻宝</h4>
-            <p class="wallet-dates">奥莱保留 12/15 的 90 分钟购物窗口；TRIAL 入住后按余量。标价、线上参考和个人目标价分开，实体库存及促销以现场为准。</p>
-            <p id="shoppingQuestStatus" class="wallet-muted" role="status">正在加载购物地点…</p>
-            <div id="shoppingQuestList"></div>
-          </section>
-        </section>
-        <section id="flightSection" class="wallet-section" aria-labelledby="flightTitle"><div class="wallet-section-head"><h3 id="flightTitle">往返航班</h3><button type="button" data-add="flights">＋ 添加</button></div><div id="flightCards" class="wallet-grid"></div></section>
-        <section id="staySection" class="wallet-section" aria-labelledby="stayTitle">
-          <div class="wallet-section-head"><h3 id="stayTitle">住宿</h3><button type="button" data-add="stays">＋ 添加</button></div>
-          <div id="stayCards" class="wallet-grid"></div>
-          <details class="wallet-storage-note">
-            <summary>本期住宿参考：大阪与奈良</summary>
-            <p><strong>大阪站一带：</strong><a href="https://www.hearton.co.jp/access/nishi-umeda" target="_blank" rel="noopener noreferrer">哈顿西梅田</a>靠近 JR 大阪站西口，原帖作者亲住，提到房间偏小。</p>
-            <p><strong>淀屋桥、北滨等：</strong>新帖把 Prince Smart Inn 大阪淀屋桥、淀屋桥京阪及相铁 FRESA INN 北滨列为候选，网页原有卡片可查。另有相铁淀屋桥、FORZA 北滨、东横 INN 大阪难波、Granbell Osaka 等选房线索，不等于入住推荐；订房前核对分店地址。</p>
-            <p><strong>奈良：</strong><a href="https://dormy-hotels.com/dormyinn/hotels/nono_nara/" target="_blank" rel="noopener noreferrer">御宿野乃奈良</a>是原帖作者亲住过的备选，作者喜欢浴场和早餐。</p>
-            <p>以上是比较资料，不是本机预订。具体日期的房态、含税总价、独立浴室和取消条件以订房页为准。</p>
-          </details>
-        </section>
-        <section id="bookingSection" class="wallet-section" aria-labelledby="bookingTitle">
-          <div class="wallet-section-head"><h3 id="bookingTitle">预约与已购车票</h3><button type="button" data-add="bookings">＋ 添加预约</button></div>
-          <div class="wallet-grid">
-            <div id="bookingCards"></div>
-            <article class="wallet-card">
-              <div class="wallet-card-top"><span class="wallet-kicker">已购 · 待使用／兑换</span></div>
-              <h4>HARUKA 关西机场 → 京都</h4>
-              <p class="wallet-dates">12月10日 · 关西机场 T1 落地后</p>
-              <div class="wallet-actions"><a class="wallet-action" href="#harukaAirportGuide">查看机场换票指引</a></div>
-            </article>
-          </div>
-        </section>
-        <section id="prepSection" class="wallet-section" aria-labelledby="prepTitle"><div class="wallet-section-head"><h3 id="prepTitle">准备事项 <span id="prepCount"></span></h3></div><div id="journeyTasks"></div><form id="journeyTaskForm" class="wallet-task-form"><label class="sr-only" for="newJourneyTask">新增准备事项</label><input id="newJourneyTask" placeholder="记一件出发前要办的事" maxlength="300" required><button type="submit">添加</button></form></section>
-        <details id="legacyTrip" class="wallet-storage-note" hidden><summary>之前填写的记录</summary><div id="legacyRecords"></div></details>
+          <div id="celebrityEventList" class="wallet-grid itinerary-days" aria-labelledby="celebrityEventsTitle"></div></section>
+</details>
+<details id="legacyTrip" class="wallet-storage-note" hidden><summary>之前填写的记录</summary><div id="legacyRecords"></div></details>
         <p id="tripSaveStatus" role="status" class="status-line"></p>
         <textarea id="copyFallback" rows="3" readonly hidden aria-label="复制内容"></textarea>
         <details class="wallet-storage-note"><summary>保存、换手机与离线查看</summary><p>个人资料仅保存在当前浏览器。换设备前，可通过右上角「备份」导出，之后在新设备打开同一网站恢复。清理浏览器数据会删除本机记录。</p><p>首次联网载入后，可离线打开已缓存的资料与文字指引。实时路线、外部图片和确认链接需要网络。</p><p>手机浏览器菜单可将网站添加到主屏幕。</p></details>
@@ -670,10 +674,10 @@
     </form>
   </dialog>
   <input id="restoreInput" type="file" accept="application/json" hidden>
-  <script type="module" src="app.js?v=trip-wallet-20261202"></script>
+  <script type="module" src="app.js?v=compact-trip-20261202"></script>
   <script type="module" src="celebrity-events.mjs?v=20261129"></script>
-  <script type="module" src="shopping-quests.mjs?v=p3-20261201"></script>
-  <script type="module" src="transit-guide.js?v=trip-wallet-20261202"></script>
+  <script type="module" src="shopping-quests.mjs?v=compact-20261201"></script>
+  <script type="module" src="transit-guide.js?v=compact-trip-20261202"></script>
 </body>
 </html>
 

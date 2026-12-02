@@ -196,3 +196,9 @@
 .ledger-days td,.ledger-days th {text-align:right;padding:5px 4px;border-bottom:1px solid var(--line)}
 .ledger-days th:first-child {text-align:left;white-space:nowrap}
 .ledger-days .ledger-selected {background:var(--paper);font-weight:650}
+
+#tripView .trip-folder {border-bottom:1px solid var(--line);padding:0 4px}
+.trip-folder > summary {cursor:pointer;padding:14px 2px;font-weight:650}
+.trip-folder > .wallet-section {margin:0 0 12px}
+#expenseLedger {margin-top:12px}
+.ledger-overview > summary {font-size:13px;cursor:pointer;color:var(--muted);padding:6px 0}
