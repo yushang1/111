@@ -202,3 +202,8 @@
 .trip-folder > .wallet-section {margin:0 0 12px}
 #expenseLedger {margin-top:12px}
 .ledger-overview > summary {font-size:13px;cursor:pointer;color:var(--muted);padding:6px 0}
+
+.trip-switch {display:inline-flex;gap:2px;padding:3px;background:#e9efed;border-radius:12px}
+.trip-switch button {min-height:38px;padding:6px 12px;border:0;border-radius:9px;background:transparent;color:#334947;font:inherit;font-weight:600;cursor:pointer}
+.trip-switch button[aria-pressed="true"] {background:#174943;color:white}
+#tripResources[hidden],#tripPlan[hidden] {display:none}

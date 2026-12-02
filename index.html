@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="app.css?v=food-20261115">
   <link rel="stylesheet" href="map.css">
-  <link rel="stylesheet" href="travel-guide.css?v=compact-trip-20261202">
+  <link rel="stylesheet" href="travel-guide.css?v=trip-panes-20261202">
   <link rel="stylesheet" href="maplibre-gl.css">
   <title>关西口袋收藏</title>
 </head>
@@ -192,7 +192,11 @@
         </div>
       </section>
       <section id="tripView" class="view active" aria-labelledby="tripTitle">
-        <div class="section-head"><h2 id="tripTitle">出行</h2><button id="tripBackup" class="outline-btn">备份</button></div>
+        <div class="section-head"><h2 id="tripTitle">出行</h2><div class="trip-switch" role="group" aria-label="出行内容">
+          <button type="button" aria-controls="tripPlan" aria-pressed="true">每日行程</button>
+          <button type="button" aria-controls="tripResources" aria-pressed="false">旅行资料</button>
+        </div></div>
+        <div id="tripPlan">
         <details id="cashWallet"><summary id="cashSummary">旅行钱包 · 设置起始现金</summary>
               <form id="cashForm">
                 <label class="wallet-field"><span>出发时带的日元现金（整趟填一次）</span><input name="opening" inputmode="numeric" maxlength="9" required placeholder="输入实际金额"></label>
@@ -301,6 +305,8 @@
               <details class="itinerary-options">
                 <summary>可选支线</summary>
                 <ul>
+                  <li>走到祇园，可以进<a href="https://www.kenninji.jp/access/" target="_blank" rel="noopener noreferrer">建仁寺</a>看法堂天井的双龙图。雨天可改去<a href="https://www.kanjimuseum.kyoto/kikakutenji/detail/kotoshinokanji-ten-2026.html" target="_blank" rel="noopener noreferrer">汉字博物馆</a>看历年「今年的汉字」。</li>
+                  <li>想坐观景电车可用半天换掉祇园下午：从出町柳坐<a href="https://eizandensha.co.jp/information/kirara/" target="_blank" rel="noopener noreferrer">叡山电车「きらら」</a>往鞍马。<a href="https://eizandensha.co.jp/event/detail2972/" target="_blank" rel="noopener noreferrer">红叶隧道点灯</a>本季至 12/6。</li>
                   <li><strong>晚间</strong> 浜崎真緒到店活动及专场合影会。<a href="#celebrityEventsTitle">查看明星活动资料</a>。</li>
                 <li><a href="#shop-pokemon-center-kyoto">京都宝可梦中心</a>、<a href="#shop-chiikawa-land-kyoto">Chiikawa Land</a>、<a href="#shop-nintendo-kyoto">Nintendo KYOTO</a>。东山行程有余量再选。</li><li><a href="#shop-ippodo-kyoto">一保堂抹茶</a>、<a href="#shop-itoya-kyoto">伊东屋文具</a>，按经过的街区取舍。</li></ul>
               </details>
@@ -518,7 +524,9 @@
             <details class="ledger-overview"><summary>六天支出汇总</summary><table class="ledger-days" aria-label="六天支出汇总"><thead><tr><th scope="col">日期</th><th scope="col">当天支出</th><th scope="col">截至当天累计</th></tr></thead><tbody id="expenseDays"></tbody></table></details>
           </section>
         </section>
-        <details class="trip-folder" name="trip-reference"><summary>航班、住宿与预约</summary>
+        </div>
+        <div id="tripResources" hidden>
+        <details class="trip-folder" name="trip-reference"><summary>机酒与预约</summary>
 <section id="flightSection" class="wallet-section" aria-labelledby="flightTitle"><div class="wallet-section-head"><h3 id="flightTitle">往返航班</h3><button type="button" data-add="flights">＋ 添加</button></div><div id="flightCards" class="wallet-grid"></div></section>
         <section id="staySection" class="wallet-section" aria-labelledby="stayTitle">
           <div class="wallet-section-head"><h3 id="stayTitle">住宿</h3><button type="button" data-add="stays">＋ 添加</button></div>
@@ -544,7 +552,7 @@
           </div>
         </section>
 </details>
-<details class="trip-folder" name="trip-reference"><summary>交通、日语与出发准备</summary>
+<details class="trip-folder" name="trip-reference"><summary>交通、日语与行前准备</summary>
 <section id="p2Prep" class="wallet-section" aria-labelledby="p2PrepTitle">
           <div class="wallet-section-head"><h3 id="p2PrepTitle">交通与出行准备</h3></div>
           <details class="wallet-storage-note"><summary>航班、酒店和交通卡</summary>
@@ -623,9 +631,11 @@
           <div id="celebrityEventList" class="wallet-grid itinerary-days" aria-labelledby="celebrityEventsTitle"></div></section>
 </details>
 <details id="legacyTrip" class="wallet-storage-note" hidden><summary>之前填写的记录</summary><div id="legacyRecords"></div></details>
+        <details class="wallet-storage-note"><summary>保存、换手机与离线查看</summary><p>个人资料仅保存在当前浏览器。换设备前，可通过下方「备份」导出，之后在新设备打开同一网站恢复。清理浏览器数据会删除本机记录。</p><p>首次联网载入后，可离线打开已缓存的资料与文字指引。实时路线、外部图片和确认链接需要网络。</p><p>手机浏览器菜单可将网站添加到主屏幕。</p><button id="tripBackup" class="outline-btn">备份</button></details>
+        </div>
         <p id="tripSaveStatus" role="status" class="status-line"></p>
         <textarea id="copyFallback" rows="3" readonly hidden aria-label="复制内容"></textarea>
-        <details class="wallet-storage-note"><summary>保存、换手机与离线查看</summary><p>个人资料仅保存在当前浏览器。换设备前，可通过右上角「备份」导出，之后在新设备打开同一网站恢复。清理浏览器数据会删除本机记录。</p><p>首次联网载入后，可离线打开已缓存的资料与文字指引。实时路线、外部图片和确认链接需要网络。</p><p>手机浏览器菜单可将网站添加到主屏幕。</p></details>
+
       </section>
     </main>
 
@@ -674,10 +684,10 @@
     </form>
   </dialog>
   <input id="restoreInput" type="file" accept="application/json" hidden>
-  <script type="module" src="app.js?v=compact-trip-20261202"></script>
+  <script type="module" src="app.js?v=trip-panes-20261202"></script>
   <script type="module" src="celebrity-events.mjs?v=20261129"></script>
-  <script type="module" src="shopping-quests.mjs?v=compact-20261201"></script>
-  <script type="module" src="transit-guide.js?v=compact-trip-20261202"></script>
+  <script type="module" src="shopping-quests.mjs?v=trip-panes-20261202"></script>
+  <script type="module" src="transit-guide.js?v=trip-panes-20261202"></script>
 </body>
 </html>
 

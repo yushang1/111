@@ -1,3 +1,4 @@
+import {showTripPane} from './trip-panes.mjs';
 import {ATTRACTION_VISITS, renderAttractionVisit} from './attraction-visits.mjs?v=20261201';
 
 const list = document.querySelector('#shoppingQuestList');
@@ -34,6 +35,7 @@ function renderProducts(products = []) {
 function openShoppingCard(hash) {
   if (!hash.startsWith('#shop-')) return;
   const card = document.getElementById(hash.slice(1));
+  showTripPane(card);
   for(let details=card;details;details=details.parentElement?.closest('details'))details.open=true;
   return card;
 }
@@ -93,3 +95,5 @@ async function loadShoppingPlaces() {
 }
 
 loadShoppingPlaces();
+
+window.addEventListener('hashchange', () => openShoppingCard(location.hash)?.scrollIntoView());

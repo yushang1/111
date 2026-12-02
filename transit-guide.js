@@ -1,3 +1,4 @@
+import {showTripPane} from './trip-panes.mjs';
 import {getJourneyStays} from './journey.js?v=trip-wallet-20261202';
 
 const root=document.querySelector('#transitView');
@@ -245,6 +246,7 @@ const tripAnchors=['#celebrityEventsTitle','#p2Tax','#naraTraffic','#toyoGuide',
 function openTripAnchor(hash){
   if(!tripAnchors.includes(hash))return;
   const target=document.getElementById(hash.slice(1));
+  showTripPane(target);
   const day=target?.closest('.itinerary-day');
   if(day)selectDay(day);
   for(let details=target?.closest('details');details;details=details.parentElement?.closest('details'))details.open=true;

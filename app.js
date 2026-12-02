@@ -1,3 +1,4 @@
+import {showTripPane} from './trip-panes.mjs';
 import {ATTRACTION_VISITS, ADDITIONAL_ATTRACTIONS, renderAttractionVisit, renderBookingHowTo, visitLabel} from './attraction-visits.mjs?v=20261201';
 import {FOOD_BOOKINGS, FOOD_DETAILS, ADDITIONAL_FOOD_PLACES} from './food-booking.mjs?v=p2-20261201';
 import {setupJourney,renderJourney,getJourneyData,sanitizeJourneyData,getTripSuntoryBooking} from './journey.js?v=trip-wallet-20261202';
@@ -314,6 +315,7 @@ function showDetail(place,focusTickets=false,focusFood=false){
   if(bookingShortcut)bookingShortcut.onclick=()=>{
     $('#detailDialog').close();
     showView('tripView');
+    showTripPane($('#bookingSection'));
     $('#bookingSection').closest('.trip-folder').open=true;
     $('#bookingSection').scrollIntoView();
   };
