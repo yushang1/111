@@ -207,3 +207,23 @@
 .trip-switch button {min-height:38px;padding:6px 12px;border:0;border-radius:9px;background:transparent;color:#334947;font:inherit;font-weight:600;cursor:pointer}
 .trip-switch button[aria-pressed="true"] {background:#174943;color:white}
 #tripResources[hidden],#tripPlan[hidden] {display:none}
+
+/* Compact comparisons and daily departure times. */
+.trip-compare {width:100%;border-collapse:collapse;table-layout:fixed;color:var(--ink);margin:.65rem 0 1rem;font-size:.94rem;font-variant-numeric:tabular-nums}
+.trip-compare th,.trip-compare td {padding:.6rem .35rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere;line-height:1.45}
+.trip-compare thead th {color:var(--ink-2);font-size:.82rem}
+.trip-compare small {font-weight:400}
+.refund-track {display:block;height:5px;margin:.35rem 0 0;border-radius:6px;background:#dfebe8;max-width:7rem}
+.refund-track i {display:block;height:100%;background:#267268;border-radius:inherit}
+.trip-line {list-style:none;margin:.55rem 0;padding:0}
+.trip-line li {position:relative;display:grid;grid-template-columns:minmax(6.4rem,auto) 1fr;align-items:baseline;gap:.55rem;padding:.28rem 0 .4rem 1rem;line-height:1.5}
+.trip-line li::before {content:"";position:absolute;top:.85rem;left:.15rem;width:7px;height:7px;border-radius:50%;background:#267268}
+.trip-line li:not(:last-child)::after {content:"";position:absolute;left:calc(.15rem + 3px);top:calc(.85rem + 7px);bottom:-.85rem;border-left:1px solid #8bb3a9}
+.trip-line b {font-variant-numeric:tabular-nums;color:var(--ink)}
+.trip-extra {margin:.35rem 0;border-top:1px solid var(--line)}
+.trip-extra > summary {cursor:pointer;padding:.65rem .1rem;font-weight:600}
+#transitDayRoutes {display:grid;gap:0;justify-content:stretch}
+#transitDayRoutes > a {position:relative;justify-self:start;margin:0 0 0 .3rem;padding:.52rem 0 .52rem 1.1rem;border:0;border-radius:0;background:transparent;text-align:left}
+#transitDayRoutes > a::before {content:"";position:absolute;left:0;top:50%;width:7px;height:7px;border-radius:50%;background:#267268}
+#transitDayRoutes > a:not(:last-child)::after {content:"";position:absolute;left:3px;top:calc(50% + 7px);height:calc(100% - 7px);border-left:1px solid #8bb3a9}
+@media(max-width:420px){.trip-line li{grid-template-columns:6rem minmax(0,1fr)}.trip-compare th,.trip-compare td{padding:.5rem .24rem}}
