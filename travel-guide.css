@@ -227,3 +227,9 @@
 #transitDayRoutes > a::before {content:"";position:absolute;left:0;top:50%;width:7px;height:7px;border-radius:50%;background:#267268}
 #transitDayRoutes > a:not(:last-child)::after {content:"";position:absolute;left:3px;top:calc(50% + 7px);height:calc(100% - 7px);border-left:1px solid #8bb3a9}
 @media(max-width:420px){.trip-line li{grid-template-columns:6rem minmax(0,1fr)}.trip-compare th,.trip-compare td{padding:.5rem .24rem}}
+
+#dayReturnBar:not([hidden]) {position:sticky;top:0;z-index:5;background:var(--paper);padding:4px 0}
+#dayReturnLink {display:inline-flex;align-items:center;min-height:40px}
+#tripView:has(#dayReturnBar:not([hidden])) .itinerary-date-nav {top:48px}
+#tripView:has(#dayReturnBar:not([hidden])) [id] {scroll-margin-top:55px}
+#tripView:has(#dayReturnBar:not([hidden])) #itinerarySection [id] {scroll-margin-top:115px}

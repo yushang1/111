@@ -111,6 +111,13 @@ function foodDetails(place){
     <p class="food-checked">${food.revised?`资料更新 ${esc(food.revised)} · ${esc(food.verified||'参考资料，未逐项复核')}`:food.checked?`预约资料核对 ${esc(food.checked)} · ${esc(food.sourceLabel||'门店资料')}`:'尚未核查门店营业与预约细节。'}</p>
   </section>`;
 }
+function preferWalkIn(places){
+  const walkIn=[],other=[];
+  for(const place of places){
+    (foodFor(place)?.status==='walkin'?walkIn:other).push(place);
+  }
+  return walkIn.concat(other);
+}
 function matchesFoodFilter(place,filter){
   if(filter==='all')return true;
   const food=foodFor(place);
@@ -300,9 +307,10 @@ function renderNearby(fit=false){
     $('#locationStatus').textContent=selectedAnchor() ? '按所选车站或街区计算直线距离。' :
       point ? '已定位，按当前位置计算直线距离。' : '正在浏览'+state.nearbyCity+'。输入当地车站或街区可按距离筛选。';
   }
-  const items=filteredNearby(base);let shown=items.slice(0,state.nearbyLimit);
+  const nearby=filteredNearby(base);
+  const items=mealQuery?preferWalkIn(nearby):nearby;let shown=items.slice(0,state.nearbyLimit);
   const selected=items.find(p=>p.id===state.selectedId);if(selected&&!shown.includes(selected))shown=[selected,...shown.slice(0,-1)];
-  $('#nearbyCount').textContent=`${selectedAnchor()?selectedAnchor().name+(Number($('#radius').value)?'直线 '+Number($('#radius').value)+' 公里内：':'全部参考点：'):point?'按距你的位置排序 · ':'正在浏览'+(state.nearbyCity==='all'?'关西':state.nearbyCity)+' · '}${items.length} 个地点`;
+  $('#nearbyCount').textContent=`${selectedAnchor()?selectedAnchor().name+(Number($('#radius').value)?'直线 '+Number($('#radius').value)+' 公里内：':'全部参考点：'):point?(mealQuery?'同类按距离 · ':'按距你的位置排序 · '):'正在浏览'+(state.nearbyCity==='all'?'关西':state.nearbyCity)+' · '}${items.length} 个地点${mealQuery?' · 直接到店优先':''}`;
   $('#nearbyList').innerHTML=shown.length?shown.map(place=>placeCard(place,mealQuery)).join(''):'<div class="privacy-card">当前范围没有匹配地点。可扩大范围或手动选择城市；无坐标的地点仍在全部收藏中。</div>';
   $('#nearbyMore').hidden=shown.length>=items.length;
   const area=$('#areaQuery').value.trim()||(state.nearbyCity==='all'?'关西':state.nearbyCity);
@@ -347,7 +355,8 @@ function renderSaved(){
   }
   const empty=state.savedScope==='want'&&selected.length===0&&!$('#savedSearch').value?'还没有特别想去的地点，点地点卡上的 ★ 即可加入。':'没有找到符合条件的地点。可以换个关键词，或清除筛选。';
   const candidates=filteredSaved();
-  const items=candidates.filter(place=>fitsMeal(place,mealQuery));
+  const available=candidates.filter(place=>fitsMeal(place,mealQuery));
+  const items=foodFilters?preferWalkIn(available):available;
   const shown=items.slice(0,state.savedLimit);
   const unknown=mealQuery?.filter && mealQuery.time
     ? candidates.filter(place=>isDining(place) && !hasMealHours(place.id)) : [];
@@ -356,7 +365,7 @@ function renderSaved(){
   if(panel.hidden)panel.open=false;
   panel.querySelector('summary').textContent='另有 '+unknown.length+' 家营业时间待核';
   panel.querySelector('.card-list').innerHTML=unknown.map(place=>placeCard(place,mealQuery)).join('');
-  $('#savedCount').textContent=mealQuery?.filter ? '按常规时段可去 '+items.length+' 家' : '找到 '+items.length+' 个地点';
+  $('#savedCount').textContent=(mealQuery?.filter ? '按常规时段可去 '+items.length+' 家' : '找到 '+items.length+' 个地点')+(foodFilters?' · 直接到店优先':'');
   $('#savedList').innerHTML=shown.length ? shown.map(place=>placeCard(place,mealQuery)).join('') :
     unknown.length ? '' : '<div class="privacy-card">'+empty+'</div>';
   $('#savedMore').hidden=shown.length>=items.length;

@@ -245,7 +245,7 @@ document.addEventListener('visibilitychange',()=>{
     selectCalendarDay();
   }
 });
-const tripAnchors=['#storeTax','#celebrityEventsTitle','#p2Tax','#naraTraffic','#toyoGuide','#harukaAirportGuide',
+const tripAnchors=[...dayPanels.map(panel=>'#'+panel.id),'#storeTax','#celebrityEventsTitle','#p2Tax','#naraTraffic','#toyoGuide','#harukaAirportGuide',
   ...dayPanels.map(panel=>'#'+panel.querySelector('[data-day-route]').id)];
 function openTripAnchor(hash){
   if(!tripAnchors.includes(hash))return;
@@ -256,10 +256,60 @@ function openTripAnchor(hash){
   for(let details=target?.closest('details');details;details=details.parentElement?.closest('details'))details.open=true;
   return target;
 }
-document.querySelectorAll(tripAnchors.map(hash=>`a[href="${hash}"]`).join(',')).forEach(link=>{
-  link.addEventListener('click',()=>openTripAnchor(link.hash));
+const returnBar=document.querySelector('#dayReturnBar');
+const returnLink=document.querySelector('#dayReturnLink');
+function guideOrigin(){
+  return dayPanels.find(day=>day.id===history.state?.originDay);
+}
+function updateReturnLink(){
+  const day=guideOrigin();
+  returnBar.hidden=!day;
+  if(!day)return;
+  returnLink.href='#'+day.id;
+  returnLink.textContent='← 返回 '+day.querySelector('time').dateTime.slice(5).replace('-','/')+' 行程';
+}
+function showTripAnchor(){
+  updateReturnLink();
+  openTripAnchor(location.hash)?.scrollIntoView({block:'start'});
+}
+document.addEventListener('click',event=>{
+  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const link=event.target.closest('a[href^="#"]');
+  if(!link)return;
+  const hash=link.hash;
+  if(link===returnLink){
+    event.preventDefault();
+    history.replaceState(null,'',hash);
+    showTripAnchor();
+    document.querySelector(hash+' > summary')?.focus({preventScroll:true});
+    return;
+  }
+  if(!tripAnchors.includes(hash)&&!hash.startsWith('#shop-'))return;
+  const origin=guideOrigin()||link.closest('#itinerarySection .itinerary-day');
+  if(!origin)return;
+  event.preventDefault();
+  if(!guideOrigin())history.replaceState(null,'','#'+origin.id);
+  if(location.hash!==hash)history.pushState({originDay:origin.id},'',hash);
+  // Shopping cards and trip guides share the same fragment navigation.
+  window.dispatchEvent(new Event('hashchange'));
+},true);
+document.addEventListener('click',event=>{
+  const switcher=event.target.closest('.trip-switch button,#itineraryDateNav button,#transitDateNav button');
+  if(!switcher)return;
+  const origin=switcher.getAttribute('aria-controls')==='tripResources'
+    ? guideOrigin()||dayPanels.find(day=>!day.hidden) : null;
+  history.replaceState(origin?{originDay:origin.id}:null,'',location.pathname+location.search);
+  updateReturnLink();
 });
-function showTripAnchor(){openTripAnchor(location.hash)?.scrollIntoView({block:'start'})}
+const suntoryDialog=document.querySelector('#suntoryDialog');
+document.addEventListener('click',event=>{
+  if(!event.target.closest('[data-open-suntory]'))return;
+  const fromDay=event.target.closest('#itinerarySection .itinerary-day');
+  suntoryDialog.querySelector('form button').textContent=fromDay
+    ? '返回 '+fromDay.querySelector('time').dateTime.slice(5).replace('-','/')+' 行程':'关闭';
+},true);
+suntoryDialog.addEventListener('close',()=>{suntoryDialog.querySelector('form button').textContent='关闭'});
 window.addEventListener('hashchange',showTripAnchor);
+updateReturnLink();
 if(tripAnchors.includes(location.hash))requestAnimationFrame(showTripAnchor);
 selectTab('tickets');updateRoute();
