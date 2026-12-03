@@ -268,7 +268,15 @@ function updateReturnLink(){
   returnLink.href='#'+day.id;
   returnLink.textContent='← 返回 '+day.querySelector('time').dateTime.slice(5).replace('-','/')+' 行程';
 }
+const kyotoGuideAnchors=['#kyotoBusGuide','#kyotoBikeGuide'];
 function showTripAnchor(){
+  if(kyotoGuideAnchors.includes(location.hash)){
+    const target=document.getElementById(location.hash.slice(1));
+    if(!root.classList.contains('active'))document.querySelector('.bottom-nav [data-view="transitView"]').click();
+    target.open=true;
+    target.scrollIntoView({block:'start'});
+    return;
+  }
   updateReturnLink();
   openTripAnchor(location.hash)?.scrollIntoView({block:'start'});
 }
@@ -311,5 +319,10 @@ document.addEventListener('click',event=>{
 suntoryDialog.addEventListener('close',()=>{suntoryDialog.querySelector('form button').textContent='关闭'});
 window.addEventListener('hashchange',showTripAnchor);
 updateReturnLink();
-if(tripAnchors.includes(location.hash))requestAnimationFrame(showTripAnchor);
+if(tripAnchors.includes(location.hash)||kyotoGuideAnchors.includes(location.hash))requestAnimationFrame(showTripAnchor);
+for(const hash of kyotoGuideAnchors){
+  root.querySelector(`a[href="${hash}"]`).addEventListener('click',()=>{
+    document.getElementById(hash.slice(1)).open=true;
+  });
+}
 selectTab('tickets');updateRoute();

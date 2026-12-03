@@ -163,6 +163,64 @@
 
       <section id="transitView" class="view" aria-labelledby="transitTitle">
         <div class="section-head"><h2 id="transitTitle">乘车助手</h2></div>
+        <div class="wallet-actions" aria-label="京都交通速查">
+          <a class="wallet-action" href="#kyotoBusGuide">京都公交怎么坐 ↓</a>
+          <a class="wallet-action" href="#kyotoBikeGuide">京都租自行车 ↓</a>
+        </div>
+        <div class="itinerary-days">
+          <details id="kyotoBusGuide" class="wallet-card itinerary-day">
+            <summary>京都公交｜206 路去清水寺</summary>
+            <div class="toyo-guide-content">
+              <p><strong>12/11 从京都站出发</strong>　北侧乌丸口 → 找往「清水寺・祇園」的 206 路 → 五条坂下车，再步行上坡。回程看车头是否写「京都駅」。</p>
+              <ol class="trip-line">
+                <li><b>站牌</b><span>对上 <strong>206＋清水寺・祇園</strong>。等车时看现场站位和车头方向。</span></li>
+                <li><b>上车</b><span>走中后门。206 这段是均一票价，上车直接往里走。</span></li>
+                <li><b>按铃</b><span>看到车内屏幕写「次は 五条坂」，按扶手边的停车按钮。等车停稳再往前走。</span></li>
+                <li><b>下车</b><span>司机旁的读卡器刷 <strong>ICOCA 一次 · ¥230</strong>，听到提示音后从前门下车。也可用日元现金。</span></li>
+              </ol>
+              <div class="wallet-actions">
+                <button type="button" class="wallet-action" data-phrase="このバスは五条坂に停まりますか？" data-phrase-place="五条坂" data-answer="stop">出示日语：这车到五条坂吗？</button>
+                <button type="button" class="wallet-action" data-phrase="ICOCAの残高が足りません。現金で払えますか？" data-phrase-place="">出示日语：余额不够，可以付现金吗？</button>
+                <a class="wallet-action" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kyoto+Station&amp;destination=Gojozaka+Bus+Stop+Kyoto&amp;travelmode=transit" target="_blank" rel="noopener">查京都站 → 五条坂 ↗</a>
+              </div>
+              <details class="trip-extra">
+                <summary>换了别的公交，刷几次？</summary>
+                <table class="trip-compare"><thead><tr><th scope="col">京都市巴士</th><th scope="col">ICOCA 怎么刷</th></tr></thead><tbody>
+                  <tr><th scope="row">均一票价<br><small>如 206 的这一段</small></th><td>中后门上，前门下。下车刷一次。</td></tr>
+                  <tr><th scope="row">按路程计价</th><td>中后门上车刷，前门下车再刷。</td></tr>
+                  <tr><th scope="row">观光特急 EX100／101</th><td>前门上车先刷，后门下。成人 ¥500。</td></tr>
+                </tbody></table>
+                <p>上车先认「入口／出口」。换乘其他公司的巴士，按车门和读卡器提示操作。余额不足时可向司机说明，用日元现金补差额。</p>
+              </details>
+              <div class="wallet-actions">
+                <a href="https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/menu061" target="_blank" rel="noopener">京都站官方站位 ↗</a>
+                <a href="https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/bus/howtoride_bus_4_1.html" target="_blank" rel="noopener">看按铃和刷卡实图 ↗</a>
+              </div>
+            </div>
+          </details>
+          <details id="kyotoBikeGuide" class="wallet-card itinerary-day">
+            <summary>京都租自行车｜梅小路出发</summary>
+            <div class="toyo-guide-content">
+              <table class="trip-compare"><thead><tr><th scope="col">哪里租</th><th scope="col">车型和日租</th></tr></thead><tbody>
+                <tr><th scope="row">梅小路就近<br><small>Hotel Emion 京都 3F 前台</small></th><td>梅小路京都西站走连廊约 2 分钟，09:00–18:00。标准电助力 <strong>¥2,700</strong>，原点归还。</td></tr>
+                <tr><th scope="row">京都站省一点<br><small>KCTP 京都站店</small></th><td>北侧乌丸中央口步行约 3 分钟，09:00–18:00。普通三速 <strong>¥1,400</strong>，小轮电助力 <strong>¥2,000</strong>。店面列有现金、交通 IC 卡及支付宝。</td></tr>
+              </tbody></table>
+              <p><strong>怎么租</strong>　选门店和车型，去柜台问当天有无空车，也可先用官网预约。取车时确认付款、头盔和最晚还车时间。</p>
+              <ol class="trip-line">
+                <li><b>短骑候选</b><span>梅小路 → 七条大桥 → 鸭川沿岸骑一段 → 原点还车。留 <strong>1.5–2 小时</strong>（含停下来拍照）。</span></li>
+                <li><b>怎么安排</b><span>12/11 清水寺、二三年坂照原路线走；有余量再骑。12/12 下午有三得利预约。</span></li>
+              </ol>
+              <p class="wallet-note">靠左骑，行人多就下车推。停在指定自行车停车点。</p>
+              <div class="wallet-actions">
+                <a class="wallet-action" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Emion+Kyoto" target="_blank" rel="noopener">梅小路取车点 ↗</a>
+                <a class="wallet-action" href="https://kctp.net/rental/booking" target="_blank" rel="noopener">KCTP 查车并预约 ↗</a>
+                <a href="https://kctp.net/rental/access" target="_blank" rel="noopener">门店位置 ↗</a>
+                <a href="https://kctp.net/rental/price" target="_blank" rel="noopener">车型价格 ↗</a>
+                <a href="https://kyoto.travel/en/getting-around/bike" target="_blank" rel="noopener">京都骑车和停车规则 ↗</a>
+              </div>
+            </div>
+          </details>
+        </div>
         <nav id="transitDateNav" class="itinerary-date-nav" aria-label="按日期查看乘车路线" hidden></nav>
         <div id="transitDay" class="wallet-card" style="margin:0 0 12px" hidden>
           <h3 id="transitDayTitle"></h3>
@@ -713,6 +771,6 @@
   <script type="module" src="app.js?v=guide-return-20261203"></script>
   <script type="module" src="celebrity-events.mjs?v=20261129"></script>
   <script type="module" src="shopping-quests.mjs?v=trip-panes-20261202"></script>
-  <script type="module" src="transit-guide.js?v=guide-return-20261203"></script>
+  <script type="module" src="transit-guide.js?v=kyoto-bus-bike-20261203"></script>
 </body>
 </html>
