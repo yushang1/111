@@ -163,66 +163,6 @@
 
       <section id="transitView" class="view" aria-labelledby="transitTitle">
         <div class="section-head"><h2 id="transitTitle">乘车助手</h2></div>
-        <div class="wallet-actions" aria-label="京都交通速查">
-          <a class="wallet-action" href="#kyotoBusGuide">京都公交怎么坐 ↓</a>
-          <a class="wallet-action" href="#kyotoBikeGuide">京都租自行车 ↓</a>
-        </div>
-        <div class="itinerary-days">
-          <details id="kyotoBusGuide" class="wallet-card itinerary-day">
-            <summary>京都公交｜206 路去清水寺</summary>
-            <div class="toyo-guide-content">
-              <p><strong>12/11 从京都站出发</strong>　北侧乌丸口 → 找往「清水寺・祇園」的 206 路 → 五条坂下车，再步行上坡。回程看车头是否写「京都駅」。</p>
-              <ol class="trip-line">
-                <li><b>站牌</b><span>对上 <strong>206＋清水寺・祇園</strong>。等车时看现场站位和车头方向。</span></li>
-                <li><b>上车</b><span>走中后门。206 这段是均一票价，上车直接往里走。</span></li>
-                <li><b>按铃</b><span>看到车内屏幕写「次は 五条坂」，按扶手边的停车按钮。等车停稳再往前走。</span></li>
-                <li><b>下车</b><span>司机旁的读卡器刷 <strong>ICOCA 一次 · ¥230</strong>，听到提示音后从前门下车。也可用日元现金。</span></li>
-              </ol>
-              <div class="wallet-actions">
-                <button type="button" class="wallet-action" data-phrase="このバスは五条坂に停まりますか？" data-phrase-place="五条坂" data-answer="stop">出示日语：这车到五条坂吗？</button>
-                <button type="button" class="wallet-action" data-phrase="ICOCAの残高が足りません。現金で払えますか？" data-phrase-place="">出示日语：余额不够，可以付现金吗？</button>
-                <a class="wallet-action" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kyoto+Station&amp;destination=Gojozaka+Bus+Stop+Kyoto&amp;travelmode=transit" target="_blank" rel="noopener">查京都站 → 五条坂 ↗</a>
-              </div>
-              <details class="trip-extra">
-                <summary>换了别的公交，刷几次？</summary>
-                <table class="trip-compare"><thead><tr><th scope="col">京都市巴士</th><th scope="col">ICOCA 怎么刷</th></tr></thead><tbody>
-                  <tr><th scope="row">均一票价<br><small>如 206 的这一段</small></th><td>中后门上，前门下。下车刷一次。</td></tr>
-                  <tr><th scope="row">按路程计价</th><td>中后门上车刷，前门下车再刷。</td></tr>
-                  <tr><th scope="row">观光特急 EX100／101</th><td>前门上车先刷，后门下。成人 ¥500。</td></tr>
-                </tbody></table>
-                <p>上车先认「入口／出口」。换乘其他公司的巴士，按车门和读卡器提示操作。余额不足时可向司机说明，用日元现金补差额。</p>
-              </details>
-              <div class="wallet-actions">
-                <a href="https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/menu061" target="_blank" rel="noopener">京都站官方站位 ↗</a>
-                <a href="https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/bus/howtoride_bus_4_1.html" target="_blank" rel="noopener">看按铃和刷卡实图 ↗</a>
-              </div>
-            </div>
-          </details>
-          <details id="kyotoBikeGuide" class="wallet-card itinerary-day">
-            <summary>京都租自行车｜首选 ¥1,000 起，现场付现金</summary>
-            <div class="toyo-guide-content">
-              <p><strong>想骑鸭川 1–2 小时，就选普通三速「シティサイクルC」。</strong></p>
-              <ol class="trip-line">
-                <li><b>去哪里</b><span><strong>レンタサイクルin京都 京都駅南店</strong>。京都站八条东口步行约 2 分钟，地址是京都市南区東九条西山王町1-4。</span></li>
-                <li><b>怎么订</b><span>确定要骑再订。用下方官方表单，最晚提前两天，车型选「シティサイクルC」，填 <strong>1 台、1 日</strong>和取车时间，等确认邮件。表单要填手机号。想当天再决定，可以到店问余车。</span></li>
-                <li><b>怎么付</b><span><strong>¥1,000 起，取车时只收日元现金。</strong> 带身份证明，店方会留复印件。营业和还车时间 09:00–18:00，回原店还。</span></li>
-                <li><b>怎么骑</b><span>京都站南店 → 七条大桥 → 沿鸭川骑一段 → 原店还车。含拍照留 <strong>1.5–2 小时</strong>。清水寺逛完只剩半小时就沿河走走。</span></li>
-              </ol>
-              <div class="wallet-actions">
-                <a class="wallet-action" href="https://kyoto-rent-a-bike.jp/resavation.html" target="_blank" rel="noopener">订京都站南店普通三速 ↗</a>
-                <a class="wallet-action" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%B5%E3%82%A4%E3%82%AF%E3%83%ABin%E4%BA%AC%E9%83%BD+%E4%BA%AC%E9%83%BD%E9%A7%85%E5%8D%97%E5%BA%97" target="_blank" rel="noopener">导航到取车店 ↗</a>
-                <button type="button" class="wallet-action" data-phrase="予約していません。シティサイクルCを1台借りられますか？" data-phrase-place="">给店员看：有普通车可租吗？</button>
-              </div>
-              <details class="trip-extra">
-                <summary>没车时的备选和预约注意事项</summary>
-                <p><strong>KCTP 京都站北口店</strong>　烏丸中央口步行约 3 分钟。普通三速 ¥1,400，小轮电助力 ¥2,000，门店可用现金、ICOCA 或支付宝。去前台问当日余车，或在 <a href="https://kctp.net/rental/booking" target="_blank" rel="noopener">KCTP 官网预约</a>选「京都駅サイクルターミナル」。</p>
-                <p><strong>梅小路就近</strong>　Hotel Emion 京都 3 楼前台，标准电助力 ¥2,700／天，原店还车。适合确实想租电助力玩半天以上时再考虑。</p>
-                <p>京都站南店的预约在前一天和当天取消通常收全额，雨天另有电话通知规则。时间拿不准就到店问余车。<a href="https://kyoto-rent-a-bike.jp/faq.html" target="_blank" rel="noopener">店方规则</a></p>
-              </details>
-              <p class="wallet-note">靠左骑，行人多就下车推。把车停在指定停车点。</p>
-            </div>
-          </details>
-        </div>
         <nav id="transitDateNav" class="itinerary-date-nav" aria-label="按日期查看乘车路线" hidden></nav>
         <div id="transitDay" class="wallet-card" style="margin:0 0 12px" hidden>
           <h3 id="transitDayTitle"></h3>
@@ -255,6 +195,65 @@
             <div id="stationNotes" class="guide-panel" role="tabpanel" aria-labelledby="guide-tickets"></div>
           </div>
         </div>
+        <section class="wallet-section" aria-labelledby="kyotoTransitTitle">
+          <div class="wallet-section-head"><h3 id="kyotoTransitTitle">京都交通攻略</h3></div>
+          <div class="itinerary-days">
+          <details id="kyotoBusGuide" class="wallet-card itinerary-day">
+            <summary>京都公交｜206 路去清水寺</summary>
+            <div class="toyo-guide-content">
+              <p><strong>12/11 从京都站出发</strong>　北侧乌丸口 → 找往「清水寺・祇園」的 206 路 → 五条坂下车，再步行上坡。回程看车头是否写「京都駅」。</p>
+              <ol class="trip-line">
+                <li><b>站牌</b><span>对上 <strong>206＋清水寺・祇園</strong>。等车时看现场站位和车头方向。</span></li>
+                <li><b>上车</b><span>走中后门。206 这段是均一票价，上车直接往里走。</span></li>
+                <li><b>按铃</b><span>看到车内屏幕写「次は 五条坂」，按扶手边的停车按钮。等车停稳再往前走。</span></li>
+                <li><b>下车</b><span>司机旁的读卡器刷 <strong>ICOCA 一次 · ¥230</strong>，听到提示音后从前门下车。也可用日元现金。</span></li>
+              </ol>
+              <div class="wallet-actions">
+                <button type="button" class="wallet-action" data-phrase="このバスは五条坂に停まりますか？" data-phrase-place="五条坂" data-answer="stop">出示日语：这车到五条坂吗？</button>
+                <button type="button" class="wallet-action" data-phrase="ICOCAの残高が足りません。現金で払えますか？" data-phrase-place="">出示日语：余额不够，可以付现金吗？</button>
+                <a class="wallet-action" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kyoto+Station&amp;destination=Gojozaka+Bus+Stop+Kyoto&amp;travelmode=transit" target="_blank" rel="noopener">查京都站 → 五条坂 ↗</a>
+              </div>
+              <details class="trip-extra">
+                <summary>换了别的公交，刷几次？</summary>
+                <table class="trip-compare"><thead><tr><th scope="col">京都市巴士</th><th scope="col">ICOCA 怎么刷</th></tr></thead><tbody>
+                  <tr><th scope="row">均一票价<br><small>如 206 的这一段</small></th><td>中后门上，前门下。下车刷一次。</td></tr>
+                  <tr><th scope="row">按路程计价</th><td>中后门上车刷，前门下车再刷。</td></tr>
+                  <tr><th scope="row">观光特急 EX100／101</th><td>前门上车先刷，后门下。成人 ¥500。</td></tr>
+                </tbody></table>
+                <p>上车先认「入口／出口」。换乘其他公司的巴士，按车门和读卡器提示操作。余额不足时可向司机说明，用日元现金补差额。</p>
+              </details>
+              <div class="wallet-actions">
+                <a href="https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/menu061" target="_blank" rel="noopener">京都站官方站位 ↗</a>
+                <a href="https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/bus/howtoride_bus_4_1.html" target="_blank" rel="noopener">看按铃和刷卡实图 ↗</a>
+              </div>
+            </div>
+          </details>
+          <details id="kyotoBikeGuide" class="wallet-card itinerary-day">
+            <summary>京都租自行车｜4 个方案</summary>
+            <div class="toyo-guide-content">
+              <table class="trip-compare">
+                <thead><tr><th scope="col">门店与车型</th><th scope="col">当日价格 · 怎么付</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><a href="#bikeOption1">1. 京都站南店</a><br><small>八条东口 · 普通三速</small></th><td><strong>¥1,000 起</strong> · 到店现金<br>预约网页实测打不开，现场问车。</td></tr>
+                  <tr><th scope="row"><a href="#bikeOption2">2. ECO TRIP 本店</a><br><small>八条西口 · 普通三速</small></th><td><strong>¥1,200</strong> · 到店现金／支付宝／信用卡<br>实测到填写联系人。</td></tr>
+                  <tr><th scope="row"><a href="#bikeOption3">3. 风音</a><br><small>七条堀川 · 七速车</small></th><td><strong>¥1,300</strong> · 取车时付<br>日文表单可打开，店方未列收款方式。</td></tr>
+                  <tr><th scope="row"><a href="#bikeOption4">4. KCTP 京都站北口</a><br><small>乌丸中央口 · 五速车</small></th><td><strong>¥1,500</strong> · 到店现金／ICOCA／支付宝<br>实测表单选 1 台显示 ¥1,500。</td></tr>
+                </tbody>
+              </table>
+              <ol class="trip-line">
+                <li id="bikeOption1"><b>1. 南店</b><span><strong>レンタサイクルin京都 京都駅南店</strong>，八条东口约 2 分钟，東九条西山王町1-4。09:00–18:00。问「シティサイクルC」有没有余车，带身份证明，店方会留复印件。也可电话问 <a href="tel:+818042382299">+81 80-4238-2299</a>。</span></li>
+                <li id="bikeOption2"><b>2. ECO TRIP</b><span>八条西口约 2 分钟，東九条室町58。<a href="https://reserve.kyotoecotrip.com/en/booking" rel="noopener">打开英文表单</a> → 选日期和取车时间、1 天、原店归还 → <strong>B-Type (City Cycle)</strong> 选 1 台 → 填联系人、邮箱和带国家码的手机号 → 确认。17:00（日本时间）前可订次日。实测 12/11 14:00 走到确认前，含税 ¥1,200，18:00 原店还。</span></li>
+                <li id="bikeOption3"><b>3. 风音</b><span>七条堀川附近，七条油小路北入る米屋町163。<a href="https://fuune.jp/reservation/" rel="noopener">打开日文表单</a>，提前两天。车型选「⑤ シティクロスバイク7段変速」填 1 台。表单含假名、邮箱、电话和地址，取车时出示带照片的证件。日间 ¥1,300，按店方约定时间还车。需要确认付款方式可问 <a href="tel:+81753547070">+81 75-354-7070</a>。</span></li>
+                <li id="bikeOption4"><b>4. KCTP</b><span>京都站北侧乌丸中央口，東油小路町552-13。<a href="https://kctp.net/en/rental/booking" rel="noopener">打开英文表单</a>，提前两天。取还车都选 <strong>Kyoto Station Cycle Terminal-KCT-</strong>，1 天，<strong>City bike - 5-speed</strong> 填 1 台。要填地址和手机号，等店方回邮。当天也可问余车，18:00 前还。</span></li>
+              </ol>
+              <div class="wallet-actions">
+                <button type="button" class="wallet-action" data-phrase="予約していません。普通の自転車を1台借りられますか？" data-phrase-place="">给店员看：有普通车可租吗？</button>
+              </div>
+              <p class="wallet-note">网页实测止于提交前，余车以店方确认或现场为准。可以先留 1.5–2 小时，从取车店到七条大桥，沿鸭川骑一段再回店。</p>
+            </div>
+          </details>
+          </div>
+        </section>
       </section>
       <section id="tripView" class="view active" aria-labelledby="tripTitle">
         <div class="section-head"><h2 id="tripTitle">出行</h2><div class="trip-switch" role="group" aria-label="出行内容">
