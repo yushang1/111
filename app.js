@@ -193,6 +193,43 @@ function updateNearbyFoodTypes(){
   setupSelect(select,Object.keys(foodGroups).filter(tag=>tags.has(tag)),'全部餐饮类型');
   $('#nearbyMeal').hidden=$('#nearbyFoodField').hidden=!['吃饭','咖啡'].includes(state.nearbyCategory);
 }
+function setNearbyCategory(category){
+  state.nearbyCategory=category;
+  state.nearbyLimit=12;
+  updateNearbyFoodTypes();
+  for(const button of $('#nearbyCategories').querySelectorAll('button')){
+    const active=button.dataset.category===category;
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-pressed',String(active));
+  }
+  $('#nearbyMapToggle').hidden=$('#nearbyMeal').hidden;
+  showNearbyMap($('#nearbyMeal').hidden);
+}
+function showNearbyMap(open){
+  $('#nearbyMapPane').hidden=!open;
+  $('#nearbyMapToggle').setAttribute('aria-expanded',String(open));
+  $('#nearbyMapToggle').textContent=open?'收起地图':'展开地图';
+  if(!open){
+    $('#viewportFilter').checked=false;
+    return;
+  }
+  state.map?.resize();
+}
+function resetNearbyArea(city){
+  state.nearbyCity=city;
+  state.nearbyLimit=12;
+  state.selectedId=null;
+  state.mapBounds=null;
+  $('#nearbyCity').value=city;
+  $('#areaQuery').value='';
+  $('#radius').value='0';
+  $('#viewportFilter').checked=false;
+}
+function centerOnPosition(){
+  if(!$('#nearbyMapPane').hidden && state.position && referencePosition()===state.position){
+    state.map?.locate(state.position);
+  }
+}
 function setup(){
   const cities=[...new Set(state.data.browsePlaces.map(p=>p.city))];
   setupSelect($('#savedFoodType'),Object.keys(foodGroups),'全部餐饮类型');
@@ -225,15 +262,29 @@ function setup(){
   bind();renderNearby();renderSaved();renderJourney();startMap();
 }
 function bind(){
-  $('#nearbyCity').addEventListener('change',event=>{state.nearbyCity=event.target.value;
-    $('#areaQuery').value='';
-    $('#radius').value='0';
-    state.nearbyLimit=12;
-    state.mapBounds=null;
-    $('#viewportFilter').checked=false;
-    renderNearby(true)});
+  $('#nearbyCity').addEventListener('change',event=>{resetNearbyArea(event.target.value);renderNearby(true);centerOnPosition()});
   $('#areaQuery').addEventListener('input',()=>{const anchor=selectedAnchor();if(anchor){state.nearbyCity=anchor.city;$('#nearbyCity').value=anchor.city}state.nearbyLimit=12;renderNearby(true)});
-  $('#nearbyCategories').addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;state.nearbyCategory=button.dataset.category;updateNearbyFoodTypes();state.nearbyLimit=12;document.querySelectorAll('#nearbyCategories button').forEach(x=>{x.classList.toggle('active',x===button);x.setAttribute('aria-pressed',String(x===button))});renderNearby(true)});
+  $('#nearbyCategories').addEventListener('click',event=>{
+    const button=event.target.closest('button[data-category]');
+    if(!button)return;
+    setNearbyCategory(button.dataset.category);
+    renderNearby(true);
+    centerOnPosition();
+  });
+  $('#nearbyMapToggle').addEventListener('click',()=>{
+    showNearbyMap($('#nearbyMapPane').hidden);
+    renderNearby(true);
+    centerOnPosition();
+  });
+  $('#itinerarySection').addEventListener('click',event=>{
+    const button=event.target.closest('[data-nearby-meal]');
+    if(!button)return;
+    resetNearbyArea(button.dataset.nearbyMeal);
+    setNearbyCategory('吃饭');
+    const date=button.dataset.mealDate;
+    nearbyMeals.select(date,japanClock().date===date?'now':date.endsWith('-10')?'18:00':'11:00');
+    showView('nearbyView');
+  });
   $('#nearbyFoodType').addEventListener('change',()=>{state.nearbyLimit=12;renderNearby(true)});
   $('#radius').addEventListener('change',()=>{state.nearbyLimit=12;renderNearby(true)});
   $('#viewportFilter').addEventListener('change',()=>{state.nearbyLimit=12;renderNearby()});
@@ -305,7 +356,7 @@ function renderNearby(fit=false){
   if(!point)$('#radius').value='0';
   if(state.position){
     $('#locationStatus').textContent=selectedAnchor() ? '按所选车站或街区计算直线距离。' :
-      point ? '已定位，按当前位置计算直线距离。' : '正在浏览'+state.nearbyCity+'。输入当地车站或街区可按距离筛选。';
+      point ? '已定位'+(state.positionCity?'到'+state.positionCity:'')+'，按当前位置计算直线距离。' : '正在浏览'+state.nearbyCity+'。输入当地车站或街区可按距离筛选。';
   }
   const nearby=filteredNearby(base);
   const items=mealQuery?preferWalkIn(nearby):nearby;let shown=items.slice(0,state.nearbyLimit);
@@ -320,7 +371,7 @@ function renderNearby(fit=false){
   const mapped=base.filter(p=>hasCoordinate(p)&&(!radius||!point||distanceKm(point,p.coordinate)<=radius));
   const unlocated=base.filter(p=>!hasCoordinate(p)).length;
   $('#mapHint').textContent=mapped.length?`${mapped.length} 个地点可在地图查看${unlocated?' · '+unlocated+' 个位置待核':''}，点数字放大`:'这组收藏的位置仍待核对，请在下方查看';
-  state.map?.update(mapped,{fit,selectedId:state.selectedId});
+  state.map?.update(mapped,{fit:fit&&!$('#nearbyMapPane').hidden,selectedId:state.selectedId});
 }
 function matchesScope(place,scope){
   if(scope==='meal')return isDining(place);
@@ -387,7 +438,7 @@ function handleCardAction(event){
   if(action==='food'){showDetail(place,false,true)}
   if(action==='focus'){
     state.nearbyCity=place.city;$('#nearbyCity').value=place.city;$('#areaQuery').value='';$('#radius').value='0';$('#viewportFilter').checked=false;
-    state.nearbyCategory='全部';updateNearbyFoodTypes();document.querySelectorAll('#nearbyCategories button').forEach(b=>{const active=b.dataset.category==='全部';b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+    setNearbyCategory('全部');
     showView('nearbyView');state.selectedId=place.id;renderNearby();state.map.focus(place);$('#tripMap').scrollIntoView({block:'center',behavior:'smooth'});
   }
   if(action==='mark'){
@@ -438,7 +489,7 @@ async function startMap(){
   const button=$('#loadMapBtn');button.disabled=true;$('#mapFallback').hidden=false;$('#mapStatus').textContent='正在打开地图…';
   try{
     state.map=await createFreeMap($('#tripMap'),{onSelect:selectPlace,onBounds:bounds=>{state.mapBounds=bounds;if($('#viewportFilter').checked)renderNearby()}});
-    $('#mapFallback').hidden=true;$('#viewportFilter').disabled=false;renderNearby(true);renderSaved();if(referencePosition()===state.position && state.position)state.map.locate(state.position);
+    $('#mapFallback').hidden=true;$('#viewportFilter').disabled=false;renderNearby(true);renderSaved();centerOnPosition();
   }catch{mapFailure('地图暂时没能载入，可以重试；收藏列表和 Google 导航仍可使用。')}
 }
 function locate(){
@@ -448,10 +499,10 @@ function locate(){
     state.position={lat:position.coords.latitude,lng:position.coords.longitude};
     const closest=orderedPlaces(state.data.browsePlaces.filter(hasCoordinate),state.position)[0];
     state.positionCity=closest&&distanceKm(state.position,closest.coordinate)<80 ? closest.city : null;
-    state.nearbyCity=state.positionCity || 'all';
-    $('#nearbyCity').value=state.nearbyCity;
-    $('#areaQuery').value='';state.nearbyLimit=12;state.map?.locate(state.position);
-    line.textContent='已定位。按参考坐标计算直线距离；无坐标地点排在后面，位置仅用于本次会话。';renderNearby();renderSaved();
+    resetNearbyArea(state.positionCity || 'all');
+    renderNearby();
+    renderSaved();
+    centerOnPosition();
   },error=>{line.textContent=error.code===1?'定位被拒绝。手动选城市、街区或车站仍可浏览。':'暂时无法取得位置，请手动选区域。'},{enableHighAccuracy:false,timeout:8000,maximumAge:300000});
 }
 function restoreTrip(){renderJourney()}

@@ -33,5 +33,5 @@ export function setupMealPicker(root, onChange, initial) {
   }
   root.addEventListener('change', () => { refresh(); onChange(); });
   refresh();
-  return {read,refresh,reset() {period.value=initial;date.value='today';time.value='11:00';refresh();}};
+  return {read,refresh,select(day, value) {date.value=day;period.value=value;refresh();},reset() {period.value=initial;date.value='today';time.value='11:00';refresh();}};
 }

@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="app.css?v=meal-time-20261202">
+  <link rel="stylesheet" href="app.css?v=nearby-20261204">
   <link rel="stylesheet" href="map.css">
   <link rel="stylesheet" href="travel-guide.css?v=guide-return-20261203">
   <link rel="stylesheet" href="maplibre-gl.css">
@@ -30,7 +30,7 @@
           <div><h2 id="nearbyTitle">附近</h2></div>
           <button id="locateBtn" class="locate-btn">⌖ 定位</button>
         </div>
-        <p id="locationStatus" class="status-line">选城市浏览，或定位查看身边的收藏。</p>
+        <p id="locationStatus" class="status-line" role="status">选城市浏览，或定位查看身边的收藏。</p>
         <div class="selector-row">
           <label class="select-wrap"><span>区域</span><select id="nearbyCity"></select></label>
           <label class="search-wrap"><span class="sr-only">手动输入街区或车站</span><input id="areaQuery" type="search" placeholder="街区 / 车站，如：梅田"></label>
@@ -38,7 +38,8 @@
         <div id="nearbyCategories" class="chips" aria-label="地点分类"></div>
         <label id="nearbyFoodField" class="wallet-field" hidden><span>想吃什么</span><select id="nearbyFoodType"></select></label>
         <div id="nearbyMeal" class="meal-picker" hidden></div>
-        <div class="nearby-layout"><div class="map-pane"><div class="map-card" aria-label="收藏地图">
+        <div class="nearby-map-actions"><button id="nearbyMapToggle" type="button" class="outline-btn" aria-controls="nearbyMapPane" aria-expanded="true" hidden>收起地图</button></div>
+        <div class="nearby-layout"><div id="nearbyMapPane" class="map-pane"><div class="map-card" aria-label="收藏地图">
           <div id="tripMap" aria-label="收藏互动地图"></div>
           <div class="map-copy" id="mapFallback">
             <p id="mapStatus" role="status">正在打开地图…</p>
@@ -309,7 +310,7 @@
               <summary><time datetime="2026-12-10">12月10日（周四）</time>｜京都初见</summary>
               <div class="day-brief">
                 <ol class="trip-line"><li><b>15:00</b><span>抵达关西机场 T1 · CA857</span></li><li><b>入境后</b><span>取行李，乘 HARUKA 到京都站</span></li><li><b>住宿</b><span>梅小路京都西站 → 京都梅小路酒店</span></li></ol>
-                <div class="wallet-actions"><a class="wallet-action" href="#day-route-10">机场到酒店</a><a class="wallet-action" href="#harukaAirportGuide">HARUKA 换票</a></div>
+                <div class="wallet-actions"><a class="wallet-action" href="#day-route-10">机场到酒店</a><a class="wallet-action" href="#harukaAirportGuide">HARUKA 换票</a><button class="wallet-action" type="button" data-nearby-meal="京都" data-meal-date="2026-12-10">找京都附近吃的</button></div>
               </div>
               <ul>
                 <li><span class="itinerary-status reserved">已预订</span> 入住京都梅小路皇家花园酒店，13日退房。</li>
@@ -319,10 +320,17 @@
               <details class="itinerary-options p2-card" id="day-route-10" data-day-route><summary>交通｜关西机场 → 京都梅小路</summary><div class="toyo-guide-content"><ol class="trip-line"><li><b>关西机场站</b><span>JR HARUKA → 京都站</span></li><li><b>京都站</b><span>JR 嵯峨野线普通 → 梅小路京都西站</span></li></ol><a class="wallet-action" href="#harukaAirportGuide">看 HARUKA 换票步骤</a><details class="trip-extra"><summary>换乘细节、备选与出处</summary><p><strong>15:00 T1 落地</strong>。16:00–17:00 预留入境、取行李及启用或换票时间，按实际出关调整。T1 二楼连通 <span lang="ja">関西空港駅</span>，走 JR 入口。</p>
 <p><span lang="ja">JR特急 はるか（京都方面） → 京都駅</span>。17点左右仅参考，通常约75–90分钟；选出关后实际能搭的车。</p>
 <p><span lang="ja">JR嵯峨野線 普通（嵯峨嵐山・亀岡・園部方面） → 梅小路京都西駅</span>，确认停站，酒店出站约1分钟。18:30–19:30 入住为目标。HARUKA 票是否涵盖后段、是否要出闸另刷 ICOCA，看所买商品。</p>
-<p><strong>HARUKA 淘宝已购买，待使用／兑换。</strong> 票券类型待确认。先在淘宝订单里核对12月10日有效区间、是否包含基本车费和特急费、取票或启用办法、指定席及误车规则。带护照原件，备好订单和电子凭证。</p>
+<p><strong>HARUKA 淘宝已购 · 到关西机场换纸票。</strong> 提前打开兑换凭证，核对有效区间、指定席和误车规则。随身带护照原件。</p>
 <details class="suntory-details" id="harukaAirportGuide">
-  <summary>关西机场 T1 → JR 售票机｜实景路线与换票</summary>
-  <p><strong>先看淘宝凭证。</strong> 写着 <strong>WEST QR</strong> 的票跳到下方电子票说明。写着须换纸票且支持 JR 售票机领取的，按绿色售票机流程走。凭证看不懂或机器无法处理时，带护照和原始凭证找 JR 绿色窗口。</p>
+  <summary>关西机场 T1 → JR 售票机｜纸票换领</summary>
+  <ol class="trip-line">
+    <li><b>T1 到达</b><span>上二楼，走连通天桥到関西空港駅</span></li>
+    <li><b>到站后</b><span>跟 <strong>蓝色 JR</strong> 标识，找带 <strong>PASSPORT</strong> 标识的绿色售票机</span></li>
+    <li><b>换纸票</b><span>拿出淘宝兑换凭证和护照原件，按屏幕提示操作</span></li>
+  </ol>
+  <p>如机器识别不了凭证或护照，带上两样去 JR 绿色窗口「みどりの窓口」。</p>
+  <button class="wallet-action" type="button" data-phrase="HARUKAのチケットを引き換えたいのですが、どこに行けばいいですか？" data-phrase-place="">向工作人员出示：HARUKA 在哪里换票？</button>
+  <details class="trip-extra"><summary>看车站实景图和机上操作</summary>
   <p class="wallet-note">路线文字可离线查看。每步的照片来自 JR 西日本，原图在官方站点打开，需联网。<a href="https://www.westjr.co.jp/travel-information/sc/train-usage-guide/howto/guide/" target="_blank" rel="noopener noreferrer">JR 西日本完整实景指南 ↗</a></p>
   <ol class="suntory-photos haruka-photos">
     <li class="suntory-photo">
@@ -376,12 +384,13 @@
     <li>领齐纸票。若尚未分配座席且票种支持预约，再按票券规则办理指定席。车次和座席已印在票上时按票乘车。</li>
   </ol>
   <p class="wallet-note"><a href="https://www.westjr.co.jp/travel-information/sc/train-usage-guide/howto/ticket-vending-machine/" target="_blank" rel="noopener noreferrer">JR 官方售票机截图 ↗</a>　打开后找「换领从旅行社购买的电子车票」。</p>
-  <h4>如果订单是 WEST QR｜手机直接进站</h4>
+  </details>
+  <details class="trip-extra"><summary>备用｜WEST QR 手机进站</summary>
   <p>按凭证链接登记，乘车当天在 WEST QR 页面联网启用车票，用页面显示的乘车二维码扫 JR 闸机。无需换纸票，截图不能代替动态码。指定席也在 WEST QR 页面按票种规则办理。</p>
   <div class="wallet-actions">
     <a class="wallet-action" href="https://www.westjr.co.jp/global/en/ticket/westqr/haruka/" target="_blank" rel="noopener noreferrer">JR 官方 WEST QR 指南 ↗</a>
-    <button class="wallet-action" type="button" data-phrase="HARUKAのチケットを引き換えたいのですが、どこに行けばいいですか？" data-phrase-place="">向工作人员出示：HARUKA 在哪里换票？</button>
   </div>
+  </details>
 </details>
 <p class="wallet-note"><a href="https://www.westjr.co.jp/travel-information/sc/tickets-passes/oneway/haruka/" target="_blank" rel="noopener noreferrer">JR 中文票券说明 ↗</a> · <a href="https://www.royalparkhotels.co.jp/the/kyotoumekoji/about/access/" target="_blank" rel="noopener noreferrer">京都梅小路酒店交通 ↗</a></p></details></div></details>
             </details>
@@ -389,7 +398,7 @@
               <summary><time datetime="2026-12-11">12月11日（周五）</time>｜经典京都</summary>
               <div class="day-brief">
                 <ol class="trip-line"><li><b>上午</b><span>清水寺 → 三年坂 → 二年坂 → 八坂塔</span></li><li><b>下午</b><span>八坂神社 → 祇园 → 花见小路 → 鸭川</span></li></ol>
-                <div class="wallet-actions"><a class="wallet-action" href="#day-route-11">怎么去京都东山</a></div>
+                <div class="wallet-actions"><a class="wallet-action" href="#day-route-11">怎么去京都东山</a><button class="wallet-action" type="button" data-nearby-meal="京都" data-meal-date="2026-12-11">找京都附近吃的</button></div>
               </div>
               <ul>
                 <li>抹茶甜品和特色餐饮按附近收藏随选。</li>
@@ -412,7 +421,7 @@
               <summary><time datetime="2026-12-12">12月12日（周六）</time>｜神社、啤酒与京都夜游</summary>
               <div class="day-brief">
                 <ol class="trip-line"><li><b>约 12:45</b><span>回京都站，转车去长冈京</span></li><li><b>14:35–16:05</b><span>三得利特别试饮 · 已预约 · 现场付 ¥3,000</span></li><li><b>晚间</b><span>东寺夜间特别开放</span></li></ol>
-                <div class="wallet-actions"><button type="button" class="wallet-action" data-open-suntory>打开参观攻略</button><a class="wallet-action" href="#day-route-12">当天往返路线</a></div>
+                <div class="wallet-actions"><button type="button" class="wallet-action" data-open-suntory>打开参观攻略</button><a class="wallet-action" href="#day-route-12">当天往返路线</a><button class="wallet-action" type="button" data-nearby-meal="京都" data-meal-date="2026-12-12">找京都附近吃的</button></div>
               </div>
               <ul>
                 <li><span class="itinerary-status">计划前往</span> <strong>上午首选</strong> 伏见稻荷大社、千本鸟居、稻荷山。</li>
@@ -434,7 +443,7 @@
               <summary><time datetime="2026-12-13">12月13日（周日）</time>｜奈良自然探索</summary>
               <div class="day-brief">
                 <ol class="trip-line"><li><b>06:30–07:00</b><span>京都退房 → 近铁奈良</span></li><li><b>白天</b><span>铁路＋步行 · 留意马拉松分段管制</span></li><li><b>傍晚</b><span>取行李 → 大阪难波入住</span></li></ol>
-                <div class="wallet-actions"><a class="wallet-action" href="#day-route-13">乘车与寄存</a><a class="wallet-action" href="#naraTraffic">中文地图与绕行</a></div>
+                <div class="wallet-actions"><a class="wallet-action" href="#day-route-13">乘车与寄存</a><a class="wallet-action" href="#naraTraffic">中文地图与绕行</a><button class="wallet-action" type="button" data-nearby-meal="奈良" data-meal-date="2026-12-13">找奈良附近吃的</button></div>
               </div>
               <ul>
                 <li><span class="itinerary-status">计划前往</span> 京都退房后尽早出发，游览奈良公园看鹿、东大寺、二月堂、若草山、春日大社。</li>
@@ -446,9 +455,9 @@
               <details class="itinerary-options p2-card" id="day-route-13" data-day-route><summary>交通、寄存行李与马拉松地图</summary><div class="toyo-guide-content"><ol class="trip-line"><li><b>京都站</b><span>近铁 → 近铁奈良站 · 寄存行李</span></li><li><b>奈良游览</b><span>铁路＋步行 · 08:30–15:00 分路段管制</span></li><li><b>取行李后</b><span>近铁奈良 → 近铁日本桥 → 难波多美迎本馆</span></li></ol><a class="wallet-action" href="#naraTraffic">看马拉松中文地图</a><details class="trip-extra"><summary>换乘细节、备选与出处</summary><p><strong>06:30–07:00 退房</strong>，约07:00乘 JR 从 <span lang="ja">梅小路京都西駅</span> 到 <span lang="ja">京都駅</span>，转 <span lang="ja">近鉄京都駅</span>。优先 <span lang="ja">近鉄京都線 急行・近鉄奈良行き</span>；否则在 <span lang="ja">大和西大寺駅</span> 换 <span lang="ja">近鉄奈良線</span>。急行可刷 ICOCA，特急另购特急券。约40–50分钟、¥760为参考，目标08:00–08:30到近铁奈良。</p>
 <p><strong>首选近铁奈良站柜子</strong>。旧公示参考551格（超大49、大248、中91、小163）；马拉松日可能满且尺寸、支付均以现场为准。记录柜号、位置和操作，保留钥匙、IC卡或密码。满柜时找附近柜或人工点。站内观光案内所人工寄存参考09:00–16:00、14:00停止接收，晚于16:00取件不适用。也可提前向两家酒店确认配送、价格和签收；<a href="https://www.kkday.com/en/product/570982" target="_blank" rel="noopener noreferrer">KKday 候选 ↗</a>参考10点前交、16点前到，可订及实际送达待核。</p>
 <div id="naraTraffic" class="p2-anchor"><h4>12月13日奈良马拉松｜先看市区图</h4><p>约08:30–15:00 分路段管制。东大寺境内也有赛事路线。跑者经过时勿横穿；往东大寺或春日大社，优先看 <span lang="ja">県庁東交差点</span> 地下通道和北侧人行道，跟现场标志走。回站多留30–60分钟，各路段解除时间不同。尽量步行。若草山09:00–17:00、¥150，常规登山季最后一天；当天临时变化待核。</p><div class="suntory-photos">
-    <figure class="suntory-photo"><a href="nara-maps/nara_city_zh.png" target="_blank" rel="noopener"><img src="nara-maps/nara_city_zh.png" alt="奈良市区管制中文重点图，点开查看原图并缩放" loading="lazy"></a><figcaption>奈良市区重点｜点开原图后可缩放</figcaption></figure>
-    <figure class="suntory-photo"><a href="nara-maps/nara_full_zh.png" target="_blank" rel="noopener"><img src="nara-maps/nara_full_zh.png" alt="奈良马拉松全图中文重点标注，点开查看原图并缩放" loading="lazy"></a><figcaption>全图重点｜点开原图后可缩放</figcaption></figure>
-  </div><p>附图是中文重点标注，非完整逐字翻译。以官方公告及现场人员为准，首次联网加载后可离线打开两张原图。</p><p class="wallet-note"><a href="https://www.nara-marathon.jp/img/trafficcontrol/2026_ura.pdf" target="_blank" rel="noopener noreferrer">官方原始 PDF（背面） ↗</a> · <a href="https://www.nara-marathon.jp/img/trafficcontrol/2026_omote.pdf" target="_blank" rel="noopener noreferrer">官方原始 PDF（正面） ↗</a> · <a href="https://www.todaiji.or.jp/news-261118/" target="_blank" rel="noopener noreferrer">东大寺公告 ↗</a> · <a href="https://www.narakotsu.co.jp/news/general/35116/" target="_blank" rel="noopener noreferrer">临时循环巴士 ↗</a> · <a href="https://www.narakotsu.co.jp/news/general/35105/" target="_blank" rel="noopener noreferrer">常规公交调整 ↗</a></p></div>
+    <figure class="suntory-photo"><a href="nara-maps/nara_city_zh.png" target="_blank" rel="noopener"><img src="nara-maps/nara_city_preview.jpg" alt="奈良市区管制中文重点图，点开查看原图并缩放" loading="lazy"></a><figcaption>奈良市区重点｜点开原图后可缩放</figcaption></figure>
+    <figure class="suntory-photo"><a href="nara-maps/nara_full_zh.png" target="_blank" rel="noopener"><img src="nara-maps/nara_full_preview.jpg" alt="奈良马拉松全图中文重点标注，点开查看原图并缩放" loading="lazy"></a><figcaption>全图重点｜点开原图后可缩放</figcaption></figure>
+  </div><p>附图是中文重点标注，非完整逐字翻译。以官方公告及现场人员为准，首次联网缓存后可离线查看预览和市区原图。全图高清版先联网打开一次，即可缓存。</p><p class="wallet-note"><a href="https://www.nara-marathon.jp/img/trafficcontrol/2026_ura.pdf" target="_blank" rel="noopener noreferrer">官方原始 PDF（背面） ↗</a> · <a href="https://www.nara-marathon.jp/img/trafficcontrol/2026_omote.pdf" target="_blank" rel="noopener noreferrer">官方原始 PDF（正面） ↗</a> · <a href="https://www.todaiji.or.jp/news-261118/" target="_blank" rel="noopener noreferrer">东大寺公告 ↗</a> · <a href="https://www.narakotsu.co.jp/news/general/35116/" target="_blank" rel="noopener noreferrer">临时循环巴士 ↗</a> · <a href="https://www.narakotsu.co.jp/news/general/35105/" target="_blank" rel="noopener noreferrer">常规公交调整 ↗</a></p></div>
 
 <p><span lang="ja">近鉄奈良駅 → 近鉄奈良線 快速急行／急行（大阪難波方面） → 近鉄日本橋駅</span>，确认停日本桥。多美迎 Premium 难波<strong>本馆</strong>走6号出口约5分钟，先核对订单并非別館／ANNEX。入住或寄存后再活动。</p>
 
@@ -571,7 +580,7 @@
               <div class="day-brief">
                 <ol class="trip-line"><li><b>出发前</b><span>难波多美迎本馆取行李</span></li><li><b>约 18:40 前</b><span>到南海难波站 · 空港急行</span></li><li><b>约 19:40</b><span>临空城 → OMO 入住</span></li></ol>
                 <div class="wallet-actions" id="tripHotelChange"></div>
-                <div class="wallet-actions"><a class="wallet-action" href="#day-route-14">大阪到临空城</a><a class="wallet-action" href="#toyoGuide">两家剧场与场次</a></div>
+                <div class="wallet-actions"><a class="wallet-action" href="#day-route-14">大阪到临空城</a><a class="wallet-action" href="#toyoGuide">两家剧场与场次</a><button class="wallet-action" type="button" data-nearby-meal="大阪" data-meal-date="2026-12-14">找大阪附近吃的</button></div>
               </div>
               <ul>
                 <li><span class="itinerary-status">必体验</span> THE BAR OSAKA，梅田 LINKS UMEDA 一楼的札幌黑标生啤专门店。<a href="https://www.sapporobeer.jp/beer/thebar2026/osaka/" target="_blank" rel="noopener noreferrer">官网 ↗</a></li>
@@ -639,7 +648,7 @@
           <div class="wallet-grid">
             <div id="bookingCards"></div>
             <article class="wallet-card">
-              <div class="wallet-card-top"><span class="wallet-kicker">已购 · 待使用／兑换</span></div>
+              <div class="wallet-card-top"><span class="wallet-kicker">已购 · 到机场换纸票</span></div>
               <h4>HARUKA 关西机场 → 京都</h4>
               <p class="wallet-dates">12月10日 · 关西机场 T1 落地后</p>
               <div class="wallet-actions"><a class="wallet-action" href="#harukaAirportGuide">查看机场换票指引</a></div>
@@ -800,7 +809,7 @@
     </form>
   </dialog>
   <input id="restoreInput" type="file" accept="application/json" hidden>
-  <script type="module" src="app.js?v=guide-return-20261203"></script>
+  <script type="module" src="app.js?v=nearby-20261204"></script>
   <script type="module" src="celebrity-events.mjs?v=20261129"></script>
   <script type="module" src="shopping-quests.mjs?v=trip-panes-20261202"></script>
   <script type="module" src="transit-guide.js?v=kyoto-bus-bike-20261203"></script>
