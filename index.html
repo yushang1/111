@@ -694,7 +694,43 @@
           </details>
           <details class="wallet-storage-note"><summary>延误、行李满柜、断网与紧急情况</summary><ul><li><strong>CA857晚点</strong>　依票券规则改乘后续HARUKA；若停运/末班错过，找JR窗口查询替代路线或住宿，取消晚间活动。</li><li><strong>HARUKA换票/二维码异常</strong>　找JR人工窗口出示真实购票凭证及护照；无网络时先用机场Wi-Fi，动态票不能仅靠截图保证有效。</li><li><strong>ICOCA余额不足/进出站异常</strong>　充值或找站务员，不连续乱刷。</li><li><strong>京都巴士拥挤</strong>　改铁路+步行或必要时短途打车。</li><li><strong>三得利接驳错过</strong>　长冈京站打车，优先14:35预约。</li><li><strong>奈良柜满</strong>　查附近柜/人工点，先确认取件时间；不要把箱子无看管留在车站。</li><li><strong>马拉松无法横穿</strong>　县厅东地下通道或现场指定绕行，留30–60分钟，按工作人员指挥。</li><li><strong>13日剧场赶不上</strong>　不压缩奈良，切换14日第二场候选；14日最先取消灯光节。</li><li><strong>14日到OMO晚</strong>　保留酒店入住，取消非必要购物，不影响翌日航班。</li><li><strong>断网</strong>　提前保存酒店日文地址、订单、站名、官方地图及离线网页；必要时向工作人员出示日语卡；离线Google地图不承诺实时公交路线。</li><li><strong>退税VJW失败</strong>　T1四楼终端办理。</li><li><strong>退税抽查</strong>　先出示商品完成验货，再托运行李。</li><li><strong>退税排队太久</strong>　优先航班和值机截止；必要时放弃退款，不为了退税误机。</li><li><strong>紧急情况</strong>　日本警察110、救护/消防119；日本游客热线（中文等，24小时）050-3816-2787；出发前可保存领馆联系方式。</li></ul><p class="wallet-note"><a href="https://www.japan.travel/en/plan/hotline/" target="_blank" rel="noopener noreferrer">JNTO 游客热线 ↗</a></p></details>
         </section>
-        <section id="prepSection" class="wallet-section" aria-labelledby="prepTitle"><div class="wallet-section-head"><h3 id="prepTitle">准备事项 <span id="prepCount"></span></h3></div><div id="journeyTasks"></div><form id="journeyTaskForm" class="wallet-task-form"><label class="sr-only" for="newJourneyTask">新增准备事项</label><input id="newJourneyTask" placeholder="记一件出发前要办的事" maxlength="300" required><button type="submit">添加</button></form></section>
+        <section id="prepSection" class="wallet-section" aria-labelledby="prepTitle"><div class="wallet-section-head"><h3 id="prepTitle">准备事项 <span id="prepCount"></span></h3></div><div id="journeyTasks"></div><form id="journeyTaskForm" class="wallet-task-form"><label class="sr-only" for="newJourneyTask">新增准备事项</label><input id="newJourneyTask" placeholder="记一件出发前要办的事" maxlength="300" required><button type="submit">添加</button></form>
+          <details class="wallet-card itinerary-day" id="clothingChecklist" open>
+            <summary>6 天穿衣清单</summary>
+            <div class="toyo-guide-content">
+              <h5>外层</h5>
+              <div class="wallet-task"><label><input type="checkbox" data-clothing-item="shell"><span>防风冲锋衣 × 1</span></label></div>
+              <div class="wallet-task"><label><input type="checkbox" data-clothing-item="down"><span>可拆卸或单穿轻羽绒 × 1</span></label></div>
+              <p class="wallet-note">不用再带第二件厚外套。</p>
+              <h5>换洗</h5>
+              <div class="wallet-task"><label><input type="checkbox" data-clothing-item="base"><span>打底 × 2–3</span></label></div>
+              <div class="wallet-task"><label><input type="checkbox" data-clothing-item="fleece"><span>薄抓绒 × 1</span></label></div>
+              <div class="wallet-task"><label><input type="checkbox" data-clothing-item="pants"><span>长裤 × 2（穿 1 带 1）</span></label></div>
+              <div class="wallet-task"><label><input type="checkbox" data-clothing-item="underwear"><span>已买的一次性内裤 × 6 + 备用 1</span></label></div>
+              <div class="wallet-task"><label><input type="checkbox" data-clothing-item="socks"><span>已买的袜子 × 6 双 + 备用 1 双</span></label></div>
+              <h5>小件</h5>
+              <div class="wallet-task"><label><input type="checkbox" data-clothing-item="gloves"><span>薄手套 × 1 双</span></label></div>
+              <div class="wallet-task"><label><input type="checkbox" data-clothing-item="shoes"><span>走熟的鞋 × 1 双</span></label></div>
+              <div class="wallet-task"><label><input type="checkbox" data-clothing-item="umbrella"><span>折叠伞 × 1（仅临近预报有雨时）</span></label></div>
+              <p><strong>怎么穿</strong>：早出发去奈良／晚上看夜景，冲锋衣＋羽绒；白天走热了或骑车出汗，就脱掉羽绒，留外壳挡风。</p>
+              <p class="wallet-note"><strong>12/8–9 再复核</strong>：按最新天气预报决定是否加厚打底、带折叠伞。远期天气尚未确定。</p>
+            </div>
+          </details>
+          <script>
+          (() => {
+            const card = document.getElementById('clothingChecklist');
+            const key = 'kansai-clothing-checklist-v1';
+            const items = Array.from(card.querySelectorAll('[data-clothing-item]'));
+            let saved = {};
+            try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch {}
+            items.forEach(item => { item.checked = saved[item.dataset.clothingItem] === true; });
+            card.addEventListener('change', event => {
+              if (!items.includes(event.target)) return;
+              try { localStorage.setItem(key, JSON.stringify(Object.fromEntries(items.map(item => [item.dataset.clothingItem, item.checked])))); } catch {}
+            });
+          })();
+          </script>
+</section>
 </details>
 <details class="trip-folder" name="trip-reference"><summary>购物清单</summary>
 <section id="shoppingQuestSection" class="wallet-section" aria-labelledby="shoppingQuestTitle">
