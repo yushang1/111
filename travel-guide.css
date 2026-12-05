@@ -208,6 +208,24 @@
 .trip-switch button[aria-pressed="true"] {background:#174943;color:white}
 #tripResources[hidden],#tripPlan[hidden] {display:none}
 
+#departurePrep {
+  margin:0 0 12px;padding:14px 16px;border:1px solid #bfd6ca;
+  border-radius:14px;background:#edf4ed;color:var(--ink);
+}
+#departurePrep h3 {margin:0;font-size:1.18rem}
+#departurePrep p,#offlineKit p {margin:.4rem 0 .65rem;line-height:1.5}
+#departurePrep p {font-size:.94rem;color:var(--ink-2)}
+#departurePrep .wallet-actions,#offlineKit .wallet-actions {margin:0;gap:8px;flex-wrap:wrap}
+#departurePrep .wallet-action,#offlineKit .wallet-action,#offlineCheck {
+  display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;
+}
+[data-clothing-progress] {font-variant-numeric:tabular-nums;white-space:nowrap}
+#departurePrep [data-clothing-progress] {margin-left:.4rem}
+.packing-count {margin-left:.4rem;font-size:.875rem;font-weight:400;color:var(--ink-2)}
+#offlineKit .offline-content {padding:0 0 14px}
+#offlineKit .wallet-note {font-size:.875rem;color:var(--ink-2)}
+#offlineKit #offlineStatus {font-size:1rem}
+
 /* Compact comparisons and daily departure times. */
 .trip-compare {width:100%;border-collapse:collapse;table-layout:fixed;color:var(--ink);margin:.65rem 0 1rem;font-size:.94rem;font-variant-numeric:tabular-nums}
 .trip-compare th,.trip-compare td {padding:.6rem .35rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere;line-height:1.45}

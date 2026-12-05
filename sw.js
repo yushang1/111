@@ -1,21 +1,82 @@
-const CACHE='kansai-pocket-v66-nearby';
-const ASSETS=['./','index.html','app.css','map.css','transit.js','transit-guide.js','journey.js','expenses.mjs','travel-guide.css','app.js','food-booking.mjs','geo.mjs','free-map.mjs','maplibre-gl.js','maplibre-gl.css','icon.svg','icon-192.png','icon-512.png','manifest.webmanifest','places.json','suntory-guide.mjs','suntory-photos/west.jpg','suntory-photos/shuttle.jpg','suntory-photos/factory.jpg','suntory-photos/hankyu.jpg','suntory-photos/umekoji-entrance.jpg','suntory-photos/umekoji-gates.jpg','suntory-photos/umekoji-platform.jpg','suntory-photos/kyoto-transfer.jpg','suntory-photos/kyoto-departures.jpg','suntory-photos/kyoto-christmas.jpg','suntory-photos/toji-night.jpg'];
-ASSETS.push('meal-hours.mjs','meal-picker.mjs','trip-panes.mjs','celebrity-events.mjs','celebrity-events.json','shopping-quests.mjs','shopping-places.json','attraction-visits.mjs','nara-maps/nara_city_preview.jpg','nara-maps/nara_full_preview.jpg','nara-maps/nara_city_zh.png');
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('kansai-pocket-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+const CACHE='kansai-pocket-v67-departure';
+const CORE=[
+  './','index.html','app.css','map.css','travel-guide.css','app.js','journey.js','transit-guide.js',
+  'expenses.mjs','suntory-guide.mjs','trip-panes.mjs','offline-kit.mjs','geo.mjs','free-map.mjs',
+  'meal-hours.mjs','meal-picker.mjs','food-booking.mjs','attraction-visits.mjs','places.json',
+  'celebrity-events.mjs','celebrity-events.json','shopping-quests.mjs','shopping-places.json',
+  'maplibre-gl.css','manifest.webmanifest','icon.svg'
+];
+const NARA_CITY=['nara-maps/nara_city_preview.jpg','nara-maps/nara_city_zh.png'];
+const OTHER=[
+  'transit.js','icon-192.png','icon-512.png','maplibre-gl.js','nara-maps/nara_full_preview.jpg',
+  ...['west','shuttle','factory','hankyu','umekoji-entrance','umekoji-gates','umekoji-platform',
+    'kyoto-transfer','kyoto-departures','kyoto-christmas','toji-night'].map(name=>'suntory-photos/'+name+'.jpg')
+];
+const absolute=path=>new URL(path,self.registration.scope).href;
+const fresh=path=>new Request(absolute(path),{cache:'reload'});
+
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE);
+  await cache.addAll(CORE.map(fresh));
+  // A failed map or photo can be retried without blocking the text guides.
+  await Promise.allSettled([...NARA_CITY,...OTHER].map(path=>cache.add(fresh(path))));
+  await self.skipWaiting();
+})()));
+
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  const old=(await caches.keys()).filter(name=>name.startsWith('kansai-pocket-')&&name!==CACHE);
+  // The full regional map is large and was only saved when a visitor opened it.
+  const fullMap=absolute('nara-maps/nara_full_zh.png');
+  const cache=await caches.open(CACHE);
+  for(const name of old){
+    const prior=await (await caches.open(name)).match(fullMap);
+    if(prior&&!(await cache.match(fullMap)))await cache.put(fullMap,prior);
+    await caches.delete(name);
+  }
+  await self.clients.claim();
+})()));
+
+async function inspectKit(repair){
+  const cache=await caches.open(CACHE);
+  const keys=async()=>new Set((await cache.keys()).map(request=>request.url));
+  let saved=await keys();
+  if(repair){
+    const missing=[...CORE,...NARA_CITY].filter(path=>!saved.has(absolute(path)));
+    await Promise.allSettled(missing.map(path=>cache.add(fresh(path))));
+    saved=await keys();
+  }
+  return {
+    textReady:CORE.every(path=>saved.has(absolute(path))),
+    mapReady:NARA_CITY.every(path=>saved.has(absolute(path)))
+  };
+}
+
+self.addEventListener('message',event=>{
+  if(event.data?.type!=='trip-offline-kit'||!event.ports[0])return;
+  const port=event.ports[0];
+  event.waitUntil(inspectKit(event.data.repair===true).then(
+    status=>port.postMessage(status),
+    ()=>port.postMessage({error:true})
+  ));
+});
+
 self.addEventListener('fetch',event=>{
-  const url=new URL(event.request.url);
-  if(event.request.method!=='GET'||url.origin!==self.location.origin)return;
-  event.respondWith(fetch(event.request,{cache:'no-cache'}).then(response=>{
-    if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(event.request,copy)))}return response;
+  const request=event.request,url=new URL(request.url);
+  if(request.method!=='GET'||url.origin!==self.location.origin)return;
+  event.respondWith(fetch(request,{cache:'no-cache'}).then(response=>{
+    if(response.ok){
+      const copy=response.clone();
+      event.waitUntil(caches.open(CACHE).then(cache=>cache.put(request,copy)).catch(()=>{}));
+    }
+    return response;
   }).catch(async()=>{
     const cache=await caches.open(CACHE);
-    const exact=await cache.match(event.request);
+    const exact=await cache.match(request);
     if(exact)return exact;
-    if(event.request.mode==='navigate'&&!url.pathname.endsWith('.png'))return (await cache.match('index.html'))||Response.error();
-    // Initial precaching uses unversioned asset names; the HTML uses versioned URLs.
-    const asset=new URL(event.request.url);
-    asset.search='';
-    return (await cache.match(asset.href))||new Response('Offline',{status:503});
+    url.search='';
+    if(url.href===absolute('./')||url.href===absolute('index.html')){
+      return (await cache.match(absolute('index.html')))||Response.error();
+    }
+    return (await cache.match(url.href))||new Response('Offline',{status:503});
   }));
 });

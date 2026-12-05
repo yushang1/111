@@ -3,7 +3,7 @@ import {setupMealPicker} from './meal-picker.mjs';
 import {showTripPane} from './trip-panes.mjs';
 import {ATTRACTION_VISITS, ADDITIONAL_ATTRACTIONS, renderAttractionVisit, renderBookingHowTo, visitLabel} from './attraction-visits.mjs?v=20261201';
 import {FOOD_BOOKINGS, FOOD_DETAILS, ADDITIONAL_FOOD_PLACES} from './food-booking.mjs?v=meal-time-20261202';
-import {setupJourney,renderJourney,getJourneyData,sanitizeJourneyData,getTripSuntoryBooking} from './journey.js?v=trip-wallet-20261202';
+import {setupJourney,renderJourney,getJourneyData,sanitizeJourneyData,getTripSuntoryBooking} from './journey.js?v=departure-20261205';
 import {openSuntoryGuide} from './suntory-guide.mjs?v=trip-entry-20261201';
 import {hasCoordinate,distanceKm,orderedPlaces,withinBounds} from './geo.mjs';
 import {createFreeMap,mapCategory} from './free-map.mjs';
@@ -527,7 +527,7 @@ function setupTrip(){
   }));
 }
 function showBackup(){
-  $('#detailContent').innerHTML='<div class="detail-inner backup-sheet"><div class="eyebrow">本机数据</div><h2>备份与恢复</h2><p class="intro">导出包含地点标记、航班、住宿、预约、准备事项、旅行账本、现金设置和之前填写的记录。恢复会替换本机现有记录。旧版备份没有账本时，会保留本机支出。</p><button id="exportBackup" class="primary-btn">导出 JSON 备份</button><button id="importBackup">从备份恢复</button><button id="closeBackup">取消</button></div>';
+  $('#detailContent').innerHTML='<div class="detail-inner backup-sheet"><div class="eyebrow">本机数据</div><h2>备份与恢复</h2><p class="intro">导出地点标记、机酒预约、准备事项、穿衣勾选、旅行账本和现金设置。恢复会替换对应的本机记录。旧备份缺少穿衣勾选、支出或现金设置时，会保留本机对应资料。</p><button id="exportBackup" class="primary-btn">导出 JSON 备份</button><button id="importBackup">从备份恢复</button><button id="closeBackup">取消</button></div>';
   $('#detailDialog').showModal();$('#closeBackup').onclick=()=>$('#detailDialog').close();$('#importBackup').onclick=()=>$('#restoreInput').click();$('#exportBackup').onclick=exportBackup;
 }
 function exportBackup(){const payload={schema:3,exportedAt:new Date().toISOString(),marks:state.marks,trip:readLocal('kansai-trip-card'),journey:getJourneyData()};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const anchor=document.createElement('a');anchor.href=url;anchor.download='kansai-pocket-backup.json';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
@@ -541,8 +541,10 @@ function restoreBackup(event){
     const trip={};for(const key of ['flights','hotels','bookings','prep'])if(typeof payload.trip?.[key]==='string')trip[key]=payload.trip[key].slice(0,10000);
     if(payload.schema>=2&&(!payload.journey||typeof payload.journey!=='object'))throw Error('journey');
     const journey=sanitizeJourneyData(payload.journey);
-    if(!Object.hasOwn(payload.journey||{},'cashWallet'))journey.cashWallet=getJourneyData().cashWallet;
-    if(!Array.isArray(payload.journey?.expenses))journey.expenses=getJourneyData().expenses;
+    const localJourney=getJourneyData();
+    if(!Object.hasOwn(payload.journey||{},'cashWallet'))journey.cashWallet=localJourney.cashWallet;
+    if(!Array.isArray(payload.journey?.expenses))journey.expenses=localJourney.expenses;
+    if(!payload.journey?.clothing||typeof payload.journey.clothing!=='object'||Array.isArray(payload.journey.clothing))journey.clothing=localJourney.clothing;
     if(!writeLocal('kansai-marks',marks)||!writeLocal('kansai-trip-card',trip)||!writeLocal('kansai-journey-v2',journey))return;
     state.marks=marks;restoreTrip();renderNearby();renderSaved();$('#detailDialog').close();
   }catch{alert('无法读取这个备份文件')}};reader.readAsText(file);event.target.value='';
@@ -551,4 +553,3 @@ document.querySelectorAll('.bottom-nav button').forEach(btn=>btn.addEventListene
 $('#restoreInput').addEventListener('change',restoreBackup);
 setupTrip();
 fetch('places.json?v=p1-final-20261201',{cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('data');return response.json()}).then(data=>{const places=[...data.places,...ADDITIONAL_ATTRACTIONS,...ADDITIONAL_FOOD_PLACES];const browsePlaces=places.filter(place=>place.category!=='住宿');state.data={...data,places,browsePlaces,count:browsePlaces.length,coordinateCount:browsePlaces.filter(hasCoordinate).length};setup()}).catch(()=>{$('#nearbyList').innerHTML='<div class="privacy-card">地点数据加载失败，请稍后重新打开。</div>'});
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));

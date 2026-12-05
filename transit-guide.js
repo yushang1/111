@@ -1,5 +1,5 @@
 import {showTripPane} from './trip-panes.mjs';
-import {getJourneyStays} from './journey.js?v=trip-wallet-20261202';
+import {getJourneyStays} from './journey.js?v=departure-20261205';
 
 const root=document.querySelector('#transitView');
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -184,6 +184,9 @@ document.querySelector('#stationPhraseDialog').addEventListener('click',event=>{
 const dateNav=document.getElementById('itineraryDateNav');
 const dayPanels=[...document.querySelectorAll('#itinerarySection .itinerary-day')];
 const japanCalendar=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'});
+const departureCalendar=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'});
+const firstDate=dayPanels[0].querySelector('time').dateTime;
+const departurePrep=document.getElementById('departurePrep');
 let today=japanCalendar.format(new Date());
 const dayButtons=new Map();
 const transitNav=document.getElementById('transitDateNav');
@@ -217,15 +220,17 @@ for(const panel of dayPanels){
   });
   dayButtons.set(panel,buttons);
 }
-function selectCalendarDay(){
+function selectCalendarDay(followToday=true){
   for(const buttons of dayButtons.values()){
     for(const button of buttons){
       if(button.dataset.date===today)button.setAttribute('aria-current','date');
       else button.removeAttribute('aria-current');
     }
   }
-  const panel=dayPanels.find(day=>day.querySelector('time').dateTime>=today)||dayPanels.at(-1);
-  selectDay(panel);
+  if(followToday){
+    const panel=dayPanels.find(day=>day.querySelector('time').dateTime>=today)||dayPanels.at(-1);
+    selectDay(panel);
+  }
 }
 selectCalendarDay();
 dateNav.hidden=transitNav.hidden=false;
@@ -238,27 +243,45 @@ dayDetails.addEventListener('click',()=>{
   document.querySelector('.bottom-nav [data-view="tripView"]').click();
   openTripAnchor(dayDetails.hash)?.scrollIntoView({block:'start'});
 });
-document.addEventListener('visibilitychange',()=>{
-  const date=japanCalendar.format(new Date());
-  if(document.visibilityState==='visible'&&date!==today){
-    today=date;
-    selectCalendarDay();
+function refreshTripClock(){
+  if(document.hidden)return;
+  const now=new Date();
+  const days=(Date.parse(firstDate)-Date.parse(departureCalendar.format(now)))/86400000;
+  departurePrep.hidden=days<=0;
+  if(days>0){
+    document.getElementById('departureCountdown').textContent='距出发还有 '+days+' 天';
+    document.getElementById('departureWeather').textContent=days<=2
+      ?'今天看京都、奈良和大阪的预报，再决定是否加厚打底、带伞。'
+      :'12 月 8–9 日看最新预报，再决定是否带伞。';
   }
-});
+  const date=japanCalendar.format(now);
+  if(date!==today){
+    const followToday=!location.hash&&(selectedDate===today||(today<firstDate&&selectedDate===firstDate));
+    today=date;
+    selectCalendarDay(followToday);
+  }
+}
+refreshTripClock();
+setInterval(refreshTripClock,60000);
+document.addEventListener('visibilitychange',refreshTripClock);
+window.addEventListener('pageshow',refreshTripClock);
 const tripAnchors=[...dayPanels.map(panel=>'#'+panel.id),'#storeTax','#celebrityEventsTitle','#p2Tax','#naraTraffic','#toyoGuide','#harukaAirportGuide',
+  '#departurePrep','#offlineKit','#clothingChecklist','#p2Phrases',
   ...dayPanels.map(panel=>'#'+panel.querySelector('[data-day-route]').id)];
 function openTripAnchor(hash){
   if(!tripAnchors.includes(hash))return;
-  const target=document.getElementById(hash.slice(1));
+  const target=hash==='#departurePrep'&&departurePrep.hidden?dateNav:document.getElementById(hash.slice(1));
+  if(!document.getElementById('tripView').classList.contains('active'))document.querySelector('.bottom-nav [data-view="tripView"]').click();
   showTripPane(target);
   const day=target?.closest('.itinerary-day');
-  if(day)selectDay(day);
+  if(dayButtons.has(day))selectDay(day);
   for(let details=target?.closest('details');details;details=details.parentElement?.closest('details'))details.open=true;
   return target;
 }
 const returnBar=document.querySelector('#dayReturnBar');
 const returnLink=document.querySelector('#dayReturnLink');
 function guideOrigin(){
+  if(history.state?.originDay===departurePrep.id&&!departurePrep.hidden)return departurePrep;
   return dayPanels.find(day=>day.id===history.state?.originDay);
 }
 function updateReturnLink(){
@@ -266,7 +289,7 @@ function updateReturnLink(){
   returnBar.hidden=!day;
   if(!day)return;
   returnLink.href='#'+day.id;
-  returnLink.textContent='← 返回 '+day.querySelector('time').dateTime.slice(5).replace('-','/')+' 行程';
+  returnLink.textContent=day===departurePrep?'返回行前准备':'← 返回 '+day.querySelector('time').dateTime.slice(5).replace('-','/')+' 行程';
 }
 const kyotoGuideAnchors=['#kyotoBusGuide','#kyotoBikeGuide'];
 function showTripAnchor(){
@@ -289,11 +312,11 @@ document.addEventListener('click',event=>{
     event.preventDefault();
     history.replaceState(null,'',hash);
     showTripAnchor();
-    document.querySelector(hash+' > summary')?.focus({preventScroll:true});
+    document.querySelector(hash+' > summary, '+hash+' > h3')?.focus({preventScroll:true});
     return;
   }
   if(!tripAnchors.includes(hash)&&!hash.startsWith('#shop-'))return;
-  const origin=guideOrigin()||link.closest('#itinerarySection .itinerary-day');
+  const origin=guideOrigin()||link.closest('#itinerarySection .itinerary-day, #departurePrep');
   if(!origin)return;
   event.preventDefault();
   if(!guideOrigin())history.replaceState(null,'','#'+origin.id);

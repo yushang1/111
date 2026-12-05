@@ -2,6 +2,8 @@ import {cleanExpenses,setupExpenses,cleanCashWallet} from './expenses.mjs?v=trip
 import {SUNTORY_PLACE_ID, SUNTORY_TRIP_BOOKING, bookingPlaceId} from './suntory-guide.mjs?v=trip-entry-20261201';
 
 const KEY='kansai-journey-v2';
+const clothingItems=[...document.querySelectorAll('#clothingChecklist [data-clothing-item]')];
+const requiredClothing=clothingItems.filter(input=>!input.hasAttribute('data-optional'));
 const clean=(value,max=2000)=>typeof value==='string'?value.slice(0,max):'';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fields={flights:['label','number','depDate','depTime','depPlace','depZone','arrDate','arrTime','arrPlace','arrZone','note'],stays:['name','address','checkin','checkout','confirmation','url','note'],bookings:['name','date','time','endTime','address','confirmation','url','note','status','payment']};
@@ -25,6 +27,10 @@ const uid=()=>globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().
 const load=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}};
 export function sanitizeJourneyData(raw){
   const result={schema:2,expenses:cleanExpenses(raw?.expenses),cashWallet:cleanCashWallet(raw?.cashWallet),flights:[],stays:[],bookings:[],tasks:[]};
+  result.clothing=Object.fromEntries(clothingItems.map(input=>{
+    const key=input.dataset.clothingItem;
+    return [key,raw?.clothing?.[key]===true];
+  }));
   for(const [kind,names] of Object.entries(fields)){
     if(!Array.isArray(raw?.[kind]))continue;
     result[kind]=raw[kind].filter(x=>x&&typeof x==='object').slice(0,100).map((x,i)=>{
@@ -42,7 +48,19 @@ export function sanitizeJourneyData(raw){
   if(Array.isArray(raw?.tasks))result.tasks=raw.tasks.filter(x=>x&&typeof x==='object'&&typeof x.label==='string').slice(0,100).map((x,i)=>({id:clean(x.id,100)||`task-${i}`,label:clean(x.label,300),done:x.done===true}));
   return result;
 }
-export const getJourneyData=()=>sanitizeJourneyData(load(KEY,{}));
+export function getJourneyData(){
+  const data=load(KEY,{});
+  const clothing=data.clothing??load('kansai-clothing-checklist-v1',{});
+  return sanitizeJourneyData({...data,clothing});
+}
+
+function renderClothing(clothing){
+  for(const input of clothingItems)input.checked=clothing[input.dataset.clothingItem];
+  const packed=requiredClothing.filter(input=>input.checked).length;
+  for(const counter of document.querySelectorAll('[data-clothing-progress]')){
+    counter.textContent=packed+' / '+requiredClothing.length;
+  }
+}
 function matchesPlan(kind,plan,item){
   if(plan.id===item.id)return true;
   if(kind==='flights')return plan.depDate===item.depDate&&(plan.arrTime?item.arrTime===plan.arrTime||item.number.toUpperCase().replace(/\s/g,'')===plan.number:item.depTime===plan.depTime);
@@ -85,6 +103,7 @@ function flightCard({item,saved}){return `<article class="wallet-card flight-car
 export function renderJourney(){
   if(!root())return;
   const data=getJourneyData();
+  renderClothing(data.clothing);
   document.querySelector('#flightCards').innerHTML=itineraryRecords('flights',data.flights).sort((a,b)=>a.item.depDate.localeCompare(b.item.depDate)||(a.item.depTime||'').localeCompare(b.item.depTime||'')).map(flightCard).join('');
   document.querySelector('#stayCards').innerHTML=itineraryRecords('stays',data.stays).sort((a,b)=>a.item.checkin.localeCompare(b.item.checkin)).map(stayCard).join('');
   document.querySelector('#bookingCards').innerHTML=itineraryRecords('bookings',data.bookings).sort((a,b)=>a.item.date.localeCompare(b.item.date)||(a.item.time||'').localeCompare(b.item.time||'')).map(bookingCard).join('');
@@ -128,6 +147,17 @@ async function copyText(value){try{await navigator.clipboard.writeText(value);st
 export function setupJourney(config){
   options=config;
   setupExpenses(getJourneyData,save,uid);
+  document.getElementById('clothingChecklist').addEventListener('change',event=>{
+    const input=event.target;
+    if(!clothingItems.includes(input))return;
+    const data=getJourneyData();
+    data.clothing[input.dataset.clothingItem]=input.checked;
+    if(save(data))renderClothing(data.clothing);
+    else renderClothing(getJourneyData().clothing);
+  });
+  window.addEventListener('storage',event=>{
+    if(event.key===KEY||event.key===null)renderClothing(getJourneyData().clothing);
+  });
   document.querySelector('#tripBackup').onclick=()=>options.onBackup();
   root().addEventListener('click',event=>{
     const button=event.target.closest('button');if(!button)return;

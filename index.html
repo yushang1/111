@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="app.css?v=nearby-20261204">
   <link rel="stylesheet" href="map.css">
-  <link rel="stylesheet" href="travel-guide.css?v=guide-return-20261203">
+  <link rel="stylesheet" href="travel-guide.css?v=departure-20261205">
   <link rel="stylesheet" href="maplibre-gl.css">
   <title>关西口袋收藏</title>
 </head>
@@ -265,6 +265,14 @@
         </div></div>
         <div id="dayReturnBar" hidden><a class="wallet-action" id="dayReturnLink"></a></div>
         <div id="tripPlan">
+        <section id="departurePrep" aria-labelledby="departureCountdown" hidden>
+          <h3 id="departureCountdown" tabindex="-1"></h3>
+          <p id="departureWeather">12 月 8–9 日看最新预报，再决定是否带伞。</p>
+          <div class="wallet-actions">
+            <a class="wallet-action" href="#clothingChecklist">穿衣清单 <span data-clothing-progress></span></a>
+            <a class="wallet-action" href="#offlineKit">检查离线资料</a>
+          </div>
+        </section>
         <details id="cashWallet"><summary id="cashSummary">旅行钱包 · 设置起始现金</summary>
               <form id="cashForm">
                 <label class="wallet-field"><span>出发时带的日元现金（整趟填一次）</span><input name="opening" inputmode="numeric" maxlength="9" required placeholder="输入实际金额"></label>
@@ -610,6 +618,19 @@
         </section>
         </div>
         <div id="tripResources" hidden>
+        <details id="offlineKit" class="trip-folder" name="trip-reference">
+          <summary>离线随身资料</summary>
+          <div class="offline-content">
+            <p id="offlineStatus" role="status">正在检查这台设备…</p>
+            <div class="wallet-actions">
+              <a class="wallet-action" href="#harukaAirportGuide">HARUKA 换票文字</a>
+              <a class="wallet-action" href="#p2Phrases">日语随身卡</a>
+              <a class="wallet-action" href="#naraTraffic">奈良市区中文图</a>
+            </div>
+            <p class="wallet-note">实时导航、票券和 JR 官网照片需要联网。</p>
+            <button id="offlineCheck" type="button" class="outline-btn">检查本机资料</button>
+          </div>
+        </details>
         <details class="trip-folder" name="trip-reference"><summary>机酒与预约</summary>
 <section id="flightSection" class="wallet-section" aria-labelledby="flightTitle"><div class="wallet-section-head"><h3 id="flightTitle">往返航班</h3><button type="button" data-add="flights">＋ 添加</button></div><div id="flightCards" class="wallet-grid"></div></section>
         <section id="staySection" class="wallet-section" aria-labelledby="stayTitle">
@@ -696,7 +717,7 @@
         </section>
         <section id="prepSection" class="wallet-section" aria-labelledby="prepTitle"><div class="wallet-section-head"><h3 id="prepTitle">准备事项 <span id="prepCount"></span></h3></div><div id="journeyTasks"></div><form id="journeyTaskForm" class="wallet-task-form"><label class="sr-only" for="newJourneyTask">新增准备事项</label><input id="newJourneyTask" placeholder="记一件出发前要办的事" maxlength="300" required><button type="submit">添加</button></form>
           <details class="wallet-card itinerary-day" id="clothingChecklist" open>
-            <summary>6 天穿衣清单</summary>
+            <summary>6 天穿衣清单 <span class="packing-count">必带 <span data-clothing-progress></span></span></summary>
             <div class="toyo-guide-content">
               <h5>外层</h5>
               <div class="wallet-task"><label><input type="checkbox" data-clothing-item="shell"><span>防风冲锋衣 × 1</span></label></div>
@@ -711,25 +732,11 @@
               <h5>小件</h5>
               <div class="wallet-task"><label><input type="checkbox" data-clothing-item="gloves"><span>薄手套 × 1 双</span></label></div>
               <div class="wallet-task"><label><input type="checkbox" data-clothing-item="shoes"><span>走熟的鞋 × 1 双</span></label></div>
-              <div class="wallet-task"><label><input type="checkbox" data-clothing-item="umbrella"><span>折叠伞 × 1（仅临近预报有雨时）</span></label></div>
+              <div class="wallet-task"><label><input type="checkbox" data-clothing-item="umbrella" data-optional><span>折叠伞 × 1（仅临近预报有雨时）</span></label></div>
               <p><strong>怎么穿</strong>：早出发去奈良／晚上看夜景，冲锋衣＋羽绒；白天走热了或骑车出汗，就脱掉羽绒，留外壳挡风。</p>
               <p class="wallet-note"><strong>12/8–9 再复核</strong>：按最新天气预报决定是否加厚打底、带折叠伞。远期天气尚未确定。</p>
             </div>
           </details>
-          <script>
-          (() => {
-            const card = document.getElementById('clothingChecklist');
-            const key = 'kansai-clothing-checklist-v1';
-            const items = Array.from(card.querySelectorAll('[data-clothing-item]'));
-            let saved = {};
-            try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch {}
-            items.forEach(item => { item.checked = saved[item.dataset.clothingItem] === true; });
-            card.addEventListener('change', event => {
-              if (!items.includes(event.target)) return;
-              try { localStorage.setItem(key, JSON.stringify(Object.fromEntries(items.map(item => [item.dataset.clothingItem, item.checked])))); } catch {}
-            });
-          })();
-          </script>
 </section>
 </details>
 <details class="trip-folder" name="trip-reference"><summary>购物清单</summary>
@@ -825,9 +832,10 @@
     </form>
   </dialog>
   <input id="restoreInput" type="file" accept="application/json" hidden>
-  <script type="module" src="app.js?v=nearby-20261204"></script>
+  <script type="module" src="app.js?v=departure-20261205"></script>
+  <script type="module" src="offline-kit.mjs?v=departure-20261205"></script>
   <script type="module" src="celebrity-events.mjs?v=20261129"></script>
   <script type="module" src="shopping-quests.mjs?v=trip-panes-20261202"></script>
-  <script type="module" src="transit-guide.js?v=kyoto-bus-bike-20261203"></script>
+  <script type="module" src="transit-guide.js?v=departure-20261205"></script>
 </body>
 </html>
