@@ -1,8 +1,8 @@
-import {japanClock,mealStatus,hasMealHours} from './meal-hours.mjs?v=stores-20261207';
+import {japanClock,mealStatus,hasMealHours} from './meal-hours.mjs?v=stores-route-20261207';
 import {setupMealPicker} from './meal-picker.mjs';
 import {showTripPane} from './trip-panes.mjs';
 import {ATTRACTION_VISITS, ADDITIONAL_ATTRACTIONS, renderAttractionVisit, renderBookingHowTo, visitLabel} from './attraction-visits.mjs?v=20261201';
-import {FOOD_BOOKINGS, FOOD_DETAILS, ADDITIONAL_FOOD_PLACES} from './food-booking.mjs?v=stores-20261207';
+import {FOOD_BOOKINGS, FOOD_DETAILS, ADDITIONAL_FOOD_PLACES} from './food-booking.mjs?v=stores-route-20261207';
 import {setupJourney,renderJourney,getJourneyData,sanitizeJourneyData,getTripSuntoryBooking} from './journey.js?v=departure-20261205';
 import {openSuntoryGuide} from './suntory-guide.mjs?v=trip-entry-20261201';
 import {hasCoordinate,distanceKm,orderedPlaces,withinBounds} from './geo.mjs';
@@ -61,7 +61,6 @@ function practicalCardNote(place){return place.id==='p099'?'大原三千院正�
 // TICKET_HELPERS_END
 // 餐饮预约：没有证据的条目明确标记待核实。
 const FOOD_LABELS={reserve:'需预约',recommended:'建议预约',optional:'可预约',walkin:'无需预约／直接到店',queue:'当日领取整理券',check:'预约规则待确认'};
-const phoneOnlyFood=new Set(['n2b25b87ab02a','p015']);
 function foodFor(place){
   if(!['吃饭','咖啡'].includes(place.category))return null;
   const old=FOOD_BOOKINGS[place.id];
@@ -71,9 +70,17 @@ function foodFor(place){
     food.bookingSource=old.source;
   }
   if(food.branchUnclear)return {...food,status:'check',label:'分店待确认'};
-  if(phoneOnlyFood.has(place.id))return {...food,booking:null,channel:'phone',label:place.id==='p015'?'外带仅电话预订':'仅电话预约'};
+  if(place.id==='p015')return {...food,booking:null,channel:'phone',label:'外带仅电话预订'};
   if(place.id==='p145')return {...food,label:'单人网上预约受限'};
   return food;
+}
+function applyVerifiedFoodAddress(place){
+  const food=FOOD_DETAILS[place.id];
+  if(!food?.verifiedAddress)return place;
+  const address=food.verifiedAddress;
+  const query=encodeURIComponent(place.name+' '+address);
+  return {...place,address,addressSourceUrl:food.source,addressCheckedAt:food.revised,
+    mapSearchUrl:'https://www.google.com/maps/search/?api=1&query='+query};
 }
 function foodLabel(food){
   return food.label||(food.booking&&food.status!=='check'?(food.language||'')+'网上预约':FOOD_LABELS[food.status]);
@@ -411,7 +418,7 @@ function renderSaved(){
   const items=foodFilters?preferWalkIn(available):available;
   const shown=items.slice(0,state.savedLimit);
   const unknown=mealQuery?.filter && mealQuery.time
-    ? candidates.filter(place=>isDining(place) && !hasMealHours(place.id)) : [];
+    ? candidates.filter(place=>isDining(place) && !hasMealHours(place.id,mealQuery.date)) : [];
   const panel=$('#unknownHours');
   panel.hidden=!unknown.length;
   if(panel.hidden)panel.open=false;
@@ -553,4 +560,4 @@ function restoreBackup(event){
 document.querySelectorAll('.bottom-nav button').forEach(btn=>btn.addEventListener('click',()=>showView(btn.dataset.view)));
 $('#restoreInput').addEventListener('change',restoreBackup);
 setupTrip();
-fetch('places.json?v=p1-final-20261201',{cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('data');return response.json()}).then(data=>{const places=[...data.places,...ADDITIONAL_ATTRACTIONS,...ADDITIONAL_FOOD_PLACES];const browsePlaces=places.filter(place=>place.category!=='住宿');state.data={...data,places,browsePlaces,count:browsePlaces.length,coordinateCount:browsePlaces.filter(hasCoordinate).length};setup()}).catch(()=>{$('#nearbyList').innerHTML='<div class="privacy-card">地点数据加载失败，请稍后重新打开。</div>'});
+fetch('places.json?v=p1-final-20261201',{cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('data');return response.json()}).then(data=>{const places=[...data.places.map(applyVerifiedFoodAddress),...ADDITIONAL_ATTRACTIONS,...ADDITIONAL_FOOD_PLACES];const browsePlaces=places.filter(place=>place.category!=='住宿');state.data={...data,places,browsePlaces,count:browsePlaces.length,coordinateCount:browsePlaces.filter(hasCoordinate).length};setup()}).catch(()=>{$('#nearbyList').innerHTML='<div class="privacy-card">地点数据加载失败，请稍后重新打开。</div>'});

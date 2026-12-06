@@ -6,6 +6,7 @@ const weekend = [0,6];
 const schedules = new Map();
 const temporaryClosures = new Map([
   ['p1b-izasa-todaiji', new Set(['2026-12-07', '2026-12-14', '2026-12-21'])],
+  ['p136', new Set(['2026-12-11', '2026-12-15'])],
 ]);
 function minutes(time) {
   const [hour, minute] = time.split(':').map(Number);
@@ -49,7 +50,11 @@ add('p1b-the-bar-osaka', every,slot('11:00','23:00','22:30'));
 add('nb0fee4c948da', every,slot('11:00','23:00','22:00'));
 add('p129', every,slot('08:30','22:00'));
 add('p106', every,slot('10:00','21:45'));
-add('w261116-tairikitei', every,slot('11:30','20:00'));
+add('w261116-tairikitei', every,slot('11:30','16:00'),slot('16:00','20:00','18:00'));
+add('p104', every,slot('08:00','20:00'));
+add('p015', every,slot('10:00','20:00'));
+add('n2b25b87ab02a', [1,2,4,5],slot('17:00','23:00','22:30'));
+add('n2b25b87ab02a', weekend,slot('12:00','14:30','14:00'),slot('17:00','23:00','22:30'));
 add('w261116-akiyoshi', weekdays,slot('17:00','23:00'));
 add('w261116-akiyoshi', weekend,slot('16:00','23:00'));
 add('w261116-unzen', [1,3,4,5],slot('07:00','17:00'));
@@ -104,23 +109,31 @@ add('p130', weekend,slot('11:30','24:00','23:30'));
 add('p135', every,slot('00:00','24:00'));
 add('p135', [1],slot('00:00','09:00'),slot('11:00','24:00'));
 
+// This trip's dates are covered by the shop's December bulletin.
+const tripDateSchedules = new Map([
+  ['p136', new Map(['2026-12-10','2026-12-12','2026-12-13','2026-12-14'].map(date =>
+    [date, [slot('11:00','15:00','15:00')]]
+  ))],
+]);
+
 export function japanClock(now = new Date()) {
   const iso = new Date(now.getTime() + 9 * 3600000).toISOString();
   return {date:iso.slice(0,10), time:iso.slice(11,16)};
 }
-export function hasMealHours(id) {
-  return schedules.has(id);
+export function hasMealHours(id, date) {
+  return schedules.has(id) || Boolean(tripDateSchedules.get(id)?.has(date) || temporaryClosures.get(id)?.has(date));
 }
 export function mealStatus(id, date, time) {
-  const schedule = schedules.get(id);
-  if (!schedule) return {open:false, text:'时段待核'};
   if (temporaryClosures.get(id)?.has(date)) return {open:false, text:'店方公布当日休店'};
+  const schedule = schedules.get(id);
+  const dated = tripDateSchedules.get(id)?.get(date);
+  if (!schedule && !dated) return {open:false, text:'时段待核'};
   const day = new Date(date + 'T00:00:00Z').getUTCDay();
   const minute = minutes(time);
   if (id === 'p135' && date === '2026-12-02' && minute >= 60 && minute < 420)
     return {open:false, text:'临时维护 · 07:00 开门'};
-  const today = schedule.get(day) || [];
-  const yesterday = schedule.get((day + 6) % 7) || [];
+  const today = dated ?? schedule?.get(day) ?? [];
+  const yesterday = schedule?.get((day + 6) % 7) ?? [];
   const active = today.find(w => w.opens <= minute && minute < w.until)
     || yesterday.find(w => w.until > 1440 && minute + 1440 < w.until);
   if (active) {
@@ -131,5 +144,5 @@ export function mealStatus(id, date, time) {
   const next = today.find(w => minute < w.opens);
   if (next) return {open:false,text:next.start + ' 开始营业'};
   if (today.length) return {open:false,text:'已过今日营业或点单时段'};
-  return {open:false,text:schedule.has(day) ? '常规定休' : '当天无已核实时段'};
+  return {open:false,text:schedule?.has(day) ? '常规定休' : '当天无已核实时段'};
 }
