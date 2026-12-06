@@ -4,6 +4,9 @@ const every = [0,1,2,3,4,5,6];
 const weekdays = [1,2,3,4,5];
 const weekend = [0,6];
 const schedules = new Map();
+const temporaryClosures = new Map([
+  ['p1b-izasa-todaiji', new Set(['2026-12-07', '2026-12-14', '2026-12-21'])],
+]);
 function minutes(time) {
   const [hour, minute] = time.split(':').map(Number);
   return hour * 60 + minute;
@@ -37,7 +40,9 @@ add('nfe5fab82585e', every, slot('11:00','14:30'),slot('17:30','21:00'));
 add('p1b-shizuka-koen', [1,3,4,5],slot('11:00','15:00','15:00'));
 add('p1b-shizuka-koen', weekend,slot('11:00','16:00','16:00'));
 add('p1b-hiraso-nara', [0,2,3,4,5,6],slot('11:30','14:30','14:30'),slot('14:30','17:00'),slot('17:00','20:00','20:00'));
-add('p1b-kamameshi-naraya', every,slot('11:30','16:00','15:30'));
+add('p1b-kamameshi-naraya', [0,1,2,3,4,6],slot('11:30','16:00','15:30'));
+add('p1b-kamameshi-naraya', [5]);
+add('p1b-yamato-ramen-jo', weekdays,slot('10:00','17:00'));
 add('p1b-yamato-ramen-jo', weekend,slot('10:00','18:00'));
 add('p1b-izasa-todaiji', every,slot('11:00','17:00','16:00'));
 add('p1b-the-bar-osaka', every,slot('11:00','23:00','22:30'));
@@ -109,6 +114,7 @@ export function hasMealHours(id) {
 export function mealStatus(id, date, time) {
   const schedule = schedules.get(id);
   if (!schedule) return {open:false, text:'时段待核'};
+  if (temporaryClosures.get(id)?.has(date)) return {open:false, text:'店方公布当日休店'};
   const day = new Date(date + 'T00:00:00Z').getUTCDay();
   const minute = minutes(time);
   if (id === 'p135' && date === '2026-12-02' && minute >= 60 && minute < 420)
@@ -124,5 +130,6 @@ export function mealStatus(id, date, time) {
   }
   const next = today.find(w => minute < w.opens);
   if (next) return {open:false,text:next.start + ' 开始营业'};
-  return {open:false,text:today.length ? '已过今日营业或点单时段' : '当天无已核实时段'};
+  if (today.length) return {open:false,text:'已过今日营业或点单时段'};
+  return {open:false,text:schedule.has(day) ? '常规定休' : '当天无已核实时段'};
 }

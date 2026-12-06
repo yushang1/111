@@ -1,8 +1,8 @@
-import {japanClock,mealStatus,hasMealHours} from './meal-hours.mjs?v=meal-area-v2';
+import {japanClock,mealStatus,hasMealHours} from './meal-hours.mjs?v=stores-20261207';
 import {setupMealPicker} from './meal-picker.mjs';
 import {showTripPane} from './trip-panes.mjs';
 import {ATTRACTION_VISITS, ADDITIONAL_ATTRACTIONS, renderAttractionVisit, renderBookingHowTo, visitLabel} from './attraction-visits.mjs?v=20261201';
-import {FOOD_BOOKINGS, FOOD_DETAILS, ADDITIONAL_FOOD_PLACES} from './food-booking.mjs?v=meal-time-20261202';
+import {FOOD_BOOKINGS, FOOD_DETAILS, ADDITIONAL_FOOD_PLACES} from './food-booking.mjs?v=stores-20261207';
 import {setupJourney,renderJourney,getJourneyData,sanitizeJourneyData,getTripSuntoryBooking} from './journey.js?v=departure-20261205';
 import {openSuntoryGuide} from './suntory-guide.mjs?v=trip-entry-20261201';
 import {hasCoordinate,distanceKm,orderedPlaces,withinBounds} from './geo.mjs';
@@ -183,6 +183,7 @@ function mealLine(place, query) {
   const food = foodFor(place);
   let hint = result.text;
   if (result.text === '时段待核' && food.hours) hint += ' · ' + food.hours;
+  if (result.open && food.status === 'queue') hint += ' · 须持当日整理券';
   if (result.open && /不定休|日历/.test(food.closure || '')) hint += ' · 留意临休';
   return '<p class="meal-line' + (result.open?' in-service':'') + '">' + esc(hint) + '</p>';
 }

@@ -78,45 +78,50 @@ const details = (source, hours, fields = {}) => ({
 });
 const tokichi = 'https://tokichi.jp/pages/stores';
 const yumeKaze = 'https://www.yume-kaze.com/facility/';
+const rechecked = (source, hours, fields = {}) => details(source, hours, {
+  revised: '2026-12-07', verified: '门店或场馆官方资料', ...fields,
+});
 
 export const FOOD_DETAILS = {
   nc0a7e9b37aeb: details('https://kurasu.kyoto/pages/kurasu-kyoto-stand-cafe', '08:00–18:00', {status: 'walkin', detail: '直接到店。'}),
-  nf0f9a8673f57: details('https://www.kaikado-cafe.jp/info/', '平日08:00–16:00，周末08:00–17:00', {
+  nf0f9a8673f57: rechecked('https://www.kaikado-cafe.jp/info/', '平日08:00–16:00，周末08:00–17:00', {
     last: '平日15:30；周末16:30。', channel: 'phone', status: 'walkin', verified: '门店官网核实营业及最后点单时段',
     detail: '可直接到店，繁忙时可能等位。电话预约仅供参考：075-353-5668，提前两周、1至4人，座位最多90分钟；迟到15分钟且联系不上可能取消。',
   }),
-  n584d3d5cd55f: details('https://cafe-bossche.com/about', '11:00–18:00', {
+  n584d3d5cd55f: rechecked('https://cafe-bossche.com/about', '11:00–18:00', {
     last: '17:10', payment: '资料列不接受信用卡；其他支付方式待核实。',
     booking: null, channel: 'info', detail: '周末和节假日直接到店。平日可按官网通知查看 Google 地图或 Instagram 预约方式，当前没有已核实的直达订位入口。5人以上电话咨询仅供参考。',
     menu: 'https://cafe-bossche.com/info',
   }),
-  nb54f33e76dd3: details(tokichi, '咖啡区11:00–22:00', {last: '21:00', label: '现场排队', detail: '京都站店不接受预约，现场等位。'}),
-  nd407cad91889: details('https://itookashi.co.jp/kyoto_itookashi/', '早餐及白天营业07:00–14:30', {
+  nb54f33e76dd3: rechecked(tokichi, 'JR 京都站西口对面 Eat Paradise 3F，咖啡区11:00–22:00；茶叶卖场11:00–21:00', {
+    last: '咖啡21:00', label: '现场排队', detail: '京都站店咖啡区现场等位。伊势丹地下1楼另有纯茶叶卖场。',
+  }),
+  nd407cad91889: rechecked('https://itookashi.co.jp/kyoto_itookashi/', '早餐及白天营业07:00–14:30', {
     budget: '早餐约3,000日元／人', booking: 'https://www.tablecheck.com/en/kyoto-itookashi', language: '英文',
     status: 'recommended', detail: '优先从英文 TableCheck 查看1人早餐余位及所选产品。是否接待无预约客人待核实。',
   }),
-  n11240048d43b: details('https://yakiniku-hiro.com/shop/ekimae.php', '晚餐17:00–23:00', {
+  n11240048d43b: rechecked('https://yakiniku-hiro.com/shop/ekimae.php', '晚餐17:00–23:00', {
     last: '餐食22:00、饮品22:30。',
     booking: 'https://yoyaku.toreta.in/ekimae/', language: '日文',
     dishes: '和牛五花990日元、牛舌1,180日元、和牛肉寿司拼盘980日元（参考单品价）。',
     detail: '使用京都站前店的官方网上预约，选1人。菜单或座位类型按当日页面显示。',
   }),
-  nf218614ce0c5: details('https://www.giontsujiri.co.jp/store/saryotsujiri-honten/', '10:30–20:30', {
-    last: '19:30', label: '现场排队', detail: '祇园本店不接受座位预约，现场等位。',
+  nf218614ce0c5: rechecked('https://www.giontsujiri.co.jp/store/saryotsujiri-honten/', '10:30–20:30', {
+    last: '19:30', label: '现场排队', detail: '祇园本店不接受座位预约，现场等位。定休日为不定休。',
   }),
-  'w261126-mugesanbo': details('https://www.takashimaya.co.jp/kyoto/specialtystores/restaurant/shop/20004', '11:00–20:00', {
+  'w261126-mugesanbo': rechecked('https://www.takashimaya.co.jp/kyoto/specialtystores/restaurant/shop/20004', '11:00–20:00', {
     last: '19:00', budget: '约2,000日元／人', status: 'walkin', detail: '京都高岛屋店不接受预约，直接到店。',
   }),
-  'p1b-tokichi-takashimaya': details(tokichi, '咖啡区10:30–20:00', {
+  'p1b-tokichi-takashimaya': rechecked(tokichi, '咖啡区10:30–20:00', {
     last: '19:00', closure: '依京都高岛屋S.C.［T8］营业安排。',
-    status: 'check', detail: '预约规则待核实。此卡为四条河原町的京都高岛屋S.C.店。',
+    status: 'check', detail: '预约规则待核实。四条河原町店位于高岛屋 T8 专门店3楼；同层百货区的無碍山房是另一家。',
     verified: '门店官网核实营业、最后点单及休息日规则',
   }),
-  'w261116-yukou-kawaramachi': details('https://yukou-kiyo.com/yukou-kawaramachi.html', '11:00–22:00', {
-    status: 'check', detail: '预约规则待核实。此卡仅适用于河原町店。',
+  'w261116-yukou-kawaramachi': rechecked('https://yukou-kiyo.com/yukou-kawaramachi.html', '11:00–22:00', {
+    status: 'check', closure: '不定休。', detail: '河原町店招牌写「麺屋聖 yukou」，预约方式待核。',
     dishes: '贝类高汤拉面850日元、鸭汤沾面950日元（参考单品价）。',
   }),
-  nfe5fab82585e: details('https://menyainoichi.net/news/663335b9c7a87201ab8228cf', '午餐11:00–14:30；晚餐17:30–21:00', {
+  nfe5fab82585e: rechecked('https://menyainoichi.net/news/663335b9c7a87201ab8228cf', '午餐11:00–14:30；晚餐17:30–21:00', {
     closure: '整理券限量，发完即止。无券即使在营业时段也不能入店。',
     detail: '到猪一门店现场领当天整理券；本店午餐券10:30、晚餐券16:00起发。领券后可离开，按券面的时间回店排队，迟到可能失效。返回时间是重新排队时间。官网另列猪一离店的发券时段，留意分店。',
     verified: '官网核实领券、返回及满额规则；餐段为参考',
@@ -125,42 +130,46 @@ export const FOOD_DETAILS = {
     booking: 'https://www.tablecheck.com/zh-CN/shops/unagi-kawato/reserve', language: '中文',
     detail: 'TableCheck 网上预约，午餐当日10:00、晚餐15:00截止。选择1人并查看当日产品规则；当日取消可能收取100%餐费。',
   }),
-  'p1b-shizuka-koen': details('https://kamameshi-shizuka.jp/free/kouen', '平日11:00开始，15:00最后点单；周末11:00开始，16:00最后点单', {
-    last: '平日15:00；周末16:00', closure: '通常周二休息；12月13日临时调整待核实。',
-    status: 'walkin', label: '堂食现场排队', detail: '堂食现场等位。外带可预订，具体渠道以门店页说明为准。',
+  'p1b-shizuka-koen': rechecked('https://kamameshi-shizuka.jp/free/kouen', '平日11:00起，15:00最后点单；周末及节假日11:00起，16:00最后点单', {
+    last: '平日15:00；周末及节假日16:00', closure: '常规周二休息。12月公告未将12/13列为休店日。',
+    status: 'walkin', label: '堂食现场排队', detail: '堂食到店等位。外带可电话预订，公园店 0742-27-8030。',
+    extraSources: ['https://kamameshi-shizuka.jp/info/7006086', 'https://kamameshi-shizuka.jp/free/reservation'],
   }),
-  'p1b-hiraso-nara': details('https://hiraso.jp/shop/shop-nara/', '午餐11:30开始；14:30–17:00仅供应柿叶寿司拼盘；晚餐17:00开始', {
-    closure: '周一休息。',
-    last: '午餐14:30；晚餐20:00。', status: 'walkin', label: '单人午餐预约受限',
-    detail: '单人午餐不接受预约，直接到店等位。晚餐单人预约规则待核实。',
+  'p1b-hiraso-nara': rechecked('https://hiraso.jp/shop/shop-nara/', '本馆外带10:00–20:30。堂食11:30起，14:30–17:00仅供应柿叶寿司拼盘，晚餐17:00起。', {
+    closure: '周一休息，其他日期看店方日历。',
+    last: '午餐14:30；晚餐20:00。', status: 'walkin', label: '单人午餐现场等位',
+    detail: '官网午餐预约为10人起（旅行社另有规则），单人直接到店。晚餐单人预约规则待核。',
     dishes: '柿叶寿司拼盘1,650日元（参考单品价）。',
   }),
-  'p1b-kamameshi-naraya': details(yumeKaze, '11:30–16:00', {
-    last: '15:30', status: 'check', detail: '预约方式待核实。',
+  'p1b-kamameshi-naraya': rechecked(yumeKaze, '11:30–16:00', {
+    last: '15:30', closure: '周五定休。12/13 赛事当天的临时调整待核。',
+    status: 'check', detail: '预约人数及余位待核。营业时间按园区官方店铺说明。',
   }),
-  'p1b-yamato-ramen-jo': details('https://www.yume-kaze.com/shop/yamatobeeframen-jo/', '周末10:00–18:00', {
-    closure: '不定休。', status: 'check', detail: '预约方式待核实。',
+  'p1b-yamato-ramen-jo': rechecked(yumeKaze, '平日10:00–17:00；周末及节假日10:00–18:00', {
+    closure: '不定休，时间可能随季节调整。', status: 'check', detail: '东大寺门前梦风广场，预约方式待核。',
   }),
-  'p1b-izasa-todaiji': details(yumeKaze, '堂食11:00–17:00', {
-    last: '堂食16:00', status: 'check', detail: '可现场购买柿叶寿司外带；堂食预约规则待核实。',
+  'p1b-izasa-todaiji': rechecked('https://www.izasa.co.jp/shop/todaiji-new/', '1F 外带卖场10:00–17:00；2F 堂食11:00–17:00', {
+    last: '堂食16:00', closure: '官方列12/7、12/14、12/21休息；12/13按常规。',
+    status: 'check', detail: '1F 可现场买柿叶寿司，也可由店页预订到店自取。2F 堂食预约规则待核。',
   }),
-  'p1b-the-bar-osaka': details('https://www.sapporobeer.jp/beer/thebar2026/osaka/', '11:00–23:00', {
+  'p1b-the-bar-osaka': rechecked('https://www.sapporobeer.jp/beer/thebar2026/osaka/', '11:00–23:00', {
     last: '22:30', closure: '年末年初休息。', status: 'walkin', label: '无需预约／直接到店',
-    detail: '梅田 LINKS UMEDA 一楼，札幌黑标生啤专门店。每人最多2杯为开业资料，当天供应及限杯以店方为准。',
+    detail: '梅田 LINKS UMEDA 一楼，札幌黑标（サッポロ黒ラベル）生啤专门店。每人最多2杯为开业资料，当天供应及限杯以店方为准。',
     dishes: '黑标生啤开业参考650日元／杯。', verified: '官网核实门店、时间及最后点单；价格和限杯为开业参考',
   }),
-  nb0fee4c948da: details('https://moritaya-kyoto.co.jp/restaurant/lucua/', '11:00–23:00，午餐菜单供应至16:00', {
+  nb0fee4c948da: rechecked('https://moritaya-kyoto.co.jp/restaurant/lucua/', '11:00–23:00，午餐菜单供应至16:00', {
     last: '餐食和饮品22:00', booking: 'https://autoreserve.com/en/restaurants/cKXgN5cCXJHvSRcJxhsq', language: '英文',
     detail: '官网链接到 AutoReserve 的 LUCUA1100 店，选择1人，核对是否为预约申请、套餐及平台费用。',
     verified: '门店官网核实时间及其链接的预约渠道',
   }),
-  p129: details('https://www.billsjapan.com/en/locations/osaka-station', '08:30–22:00', {
+  p129: rechecked('https://www.billsjapan.com/en/locations/osaka-station', '08:30–22:00', {
     booking: 'https://www.tablecheck.com/en/shops/bills-osaka/reserve', language: '英文',
     detail: '可直接到店，也可用大阪站店英文 TableCheck 查看1人空位。',
     verified: '门店官网核实营业和预约入口',
   }),
-  p106: details('https://tabelog.com/osaka/A2701/A270101/27012248/', '10:00–21:45', {
-    label: '现场排队', status: 'walkin', detail: '梅田新梅田食道街门店，直接现场排队。',
+  p106: rechecked('https://shinume.com/shop/%E3%81%AF%E3%81%AA%E3%81%A0%E3%81%93/', '新梅田食道街官网10:00–22:00；食べログ列至21:45', {
+    label: '现场排队', status: 'walkin', detail: '梅田新梅田食道街门店，现场排队。两处资料的关门时间有差异，网页用21:45作为较保守的截止。',
+    extraSources: ['https://tabelog.com/osaka/A2701/A270101/27012248/'],
   }),
   // 2026-12-01 整理资料。候选与来源差异保留原说明。
   "w261116-tairikitei": details("https://tairikitei.com/information/", "11:30–20:00", {closure: "无固定休息日", practical: "仅套餐网上预约；保留原预约限制"}),

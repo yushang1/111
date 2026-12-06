@@ -47,7 +47,7 @@ document.querySelector('#itinerarySection').addEventListener('click', event => {
 
 function shoppingCard(place) {
   const {id, name, japaneseName, address, region, category, officialUrl, mapSearchUrl, note, shoppingQuest} = place;
-  const {hours, dates, routeNote, adult, priority, sources, products} = shoppingQuest;
+  const {hours, dates, routeNote, adult, priority, sources, products, checkedAt} = shoppingQuest;
   const visit = ATTRACTION_VISITS[id];
   return `<details id="shop-${escape(id)}" class="wallet-card itinerary-day">
     <summary>${escape(name)} ${adult ? '<span class="itinerary-status pending">成人相关</span>' : ''}<br>
@@ -56,7 +56,7 @@ function shoppingCard(place) {
     <div class="celebrity-event-body">
       <p class="wallet-note"><strong>日文原名</strong>　<span lang="ja">${escape(japaneseName)}</span><br>
         <strong>地址</strong>　<span lang="ja">${escape(address)}</span><br>
-        ${visit ? '' : `<strong>营业时间（JST）</strong>　${escape(hours)}`}</p>
+        ${hours ? `<strong>营业时间（JST）</strong>　${escape(hours)}` : ''}</p>
       ${visit ? renderAttractionVisit(visit, escape) : ''}
       <p class="wallet-note"><strong>特色</strong>　${escape(note)}</p>
       <p class="wallet-note"><strong>日期安排</strong>　${escape(dates)}。${escape(routeNote)}</p>
@@ -67,6 +67,7 @@ function shoppingCard(place) {
         <button type="button" class="wallet-action" data-route="${escape(japaneseName + ' ' + address)}">查乘车路线 ↗</button>
       </div>
       ${renderSources(sources)}
+      ${checkedAt ? `<p class="wallet-muted">门店资料核对 ${escape(checkedAt)}</p>` : ''}
       ${renderProducts(products)}
     </div>
   </details>`;
