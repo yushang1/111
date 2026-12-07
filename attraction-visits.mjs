@@ -25,9 +25,9 @@ const ruriko = onsite('2,000日元', {
 const rail = {
   booking: 'https://ars-saganokanko.triplabo.jp/',
   status: 'recommended', price: '约880日元／成人单程', hours: '按列车时刻表，全车指定席。',
-  last: '按票面班次到站，停止检票时间待核实。',
+  last: '按票面班次到站，预留候车及检票时间。',
   closure: '运行日及临时停运以铁路官网为准。',
-  availability: '12月12日班次及余票待确认。只在选择岚山路线时考虑购买。',
+  availability: '12月12日可从官网选择班次；车票余位以座位图为准。',
   action: '通常提前一个月开售。网上选日期、方向及指定席，也可到现场尝试购买当日余票。',
   evidence: reference,
   sources: [source('https://www.sagano-kanko.co.jp/', '铁路官网及订票入口')],
@@ -337,6 +337,51 @@ for (const [id, fields] of Object.entries(currentVisits)) {
   ATTRACTION_VISITS[id] = {...prior, ...fields, sources: [...(fields.sources || []), ...(prior?.sources || [])]};
 }
 
+// 出发前复核。实时余票和当日运营以各自官方入口为准。
+const departureReview = {
+  "p093": {url: "https://sankan.kunaicho.go.jp/order/index.html", fields: {"hours":"京都御苑是公共区域；京都御所另有参观时段。","note":"京都御所不需提出参观申请。京都仙洞御所、桂离宫和修学院离宫走宫内厅各自申请入口，当日剩余名额也由宫内厅公开。"}},
+  "nd472879c15aa": {url: "https://hakuryuen.com/plan/event/post-394/", fields: {"availability":"官网确认12月10日为秋季开放最后一天，11–15日已过会期；10日具体可选时段看园方预约日历。"}},
+  "p082": {url: "https://www.kiyomizudera.or.jp/news/open-hour.php", fields: {"price":"500日元","hours":"12月普通参观 06:00–18:00","last":null,"availability":"12月11日按普通参观安排；秋季夜间开放已经结束。","evidence":"寺方核实开放时段；票价参考京都市观光资料"}},
+  "p085": {url: "https://www.yasaka-jinja.or.jp/sanpai/", fields: {"availability":null,"closure":null}},
+  "p081": {url: "https://inari.jp/grace/gokito/", fields: {"hours":"普通参拜昼夜均可；祈祷受理 08:30–16:30。","availability":"12月12日上午可按普通参拜安排。祈祷、御守和普通参拜时段各有区别。"}},
+  "p010": {url: "https://www.shokoku-ji.jp/ginkakuji/access/", fields: {"hours":"12月–2月 09:00–16:30","price":"1,000日元（2026年4月1日起）","last":"冬季16:30；16:50前下山。","action":"现场购票。"}},
+  "p070": {url: "https://www.nanzenji.or.jp/about_rinzaishu/visit", fields: {"price":"境内免费／收费区500–600日元","hours":"冬季收费区域 08:40–16:30","last":"16:10受理截止","action":"三门与方丈庭园各600日元，南禅院500日元，均按分区现场购票。"}},
+  "p020": {url: "https://tofukuji.jp/guide/", fields: {"hours":"12月普通参观09:00–16:00","last":"15:30（冬季受理截止）","price":"分区各600日元／联票1,000日元","action":"通天桥和开山堂一张票，本坊庭园另一张；12月6日后按普通区间购买联票。","evidence":"京都市旅游资料核对冬季时段与普通票价"}},
+  "p086": {url: "https://www.heianjingu.or.jp/news_list/time/", fields: {"hours":"冬季境内06:00–17:00；神苑08:30起。","last":"神苑16:30停止受理","price":"境内免费／神苑600日元","action":"普通参拜直接去。神苑可现场购票。"}},
+  "nee22f530aa02": {url: "https://www.shimogamo-jinja.or.jp/prayers/question", fields: {"hours":"本殿普通参拜06:30–17:00","last":"17:00闭门"}},
+  "p097": {url: "https://kifunejinja.jp/info/", fields: {"hours":"本宫冬季06:00–18:00","last":"18:00闭门"}},
+  "p089": {url: "https://www.higashihonganji.or.jp/worship/access/", fields: {"hours":"冬季06:20–16:30","last":"16:30闭门"}},
+  "p090": {url: "https://www.hongwanji.kyoto/visit/", fields: {"hours":"05:30–17:00","last":"17:00闭门"}},
+  "p088": {url: "https://www.kyoto-tower.jp/fee/", fields: {"hours":"10:00–21:00","last":"20:30","price":"1,000日元","payment":"当日券现场支付；付款品牌看窗口说明。"}},
+  "p035": {url: "https://www.kyotorailwaymuseum.jp/about/info/", fields: {"hours":"10:00–17:00","last":"16:30","price":"1,500日元","closure":"12月通常周三休馆，另有12/1、3、8、31休馆。","availability":"12月10–15日未列为休馆日。","action":"普通门票可以网购或现场购票；蒸汽列车、模拟器另购。"}},
+  "p029": {url: "https://osaka-info.jp/special/dc/event/detail12/", fields: {"hours":"境内06:00–17:00；一般服务09:00–16:50。","last":"境内17:00闭门","evidence":"大阪官方旅游资料核对开门与服务时段"}},
+  "p062": {url: "https://yamatoji.nara-kankou.or.jp/01shaji/01jinja/01north_area/himurojinja/", fields: {"hours":"11月–3月06:30–17:30","last":"17:30闭门","evidence":"奈良县旅游资料核对冬季时段"}},
+  "w261126-toshodaiji": {url: "https://www.toshodaiji.jp/haikan.html", fields: {"price":"1,000日元","hours":"08:30–17:00","last":"16:30","availability":"可按公布的常规参观安排选择；马拉松当天乘车注意改线。","action":"普通参观现场购票；特别展另计。"}},
+  "w261126-rokuen": {url: "https://narashikanko.or.jp/spot/detail_10088.html", fields: {"availability":"12月13日在常规公开日期内。协会未公布当天单独开放安排，可路过看入口公告。","action":"常规公开免费，可自愿捐赠；主要想看野生小鹿就去奈良公园。","evidence":"奈良市观光协会核对常规公开规则"}},
+  "p125": {url: "https://www.skybldg.co.jp/observatory/information/", fields: {"price":"2,000日元","hours":"09:30–22:30","last":"22:00","action":"可以通过官网买电子票或现场买票；从展望台专用入口上楼。"}},
+  "p124": {url: "https://www.hepfive.jp/ferriswheel", fields: {"status":"onsite","hours":"11:00–23:00","last":"22:45，繁忙时或提前","price":"1,000日元","closure":"官方列12/31及1/1随商场休息。临时停运见官网。","availability":"12月14日按常规列为可选项目。","action":"到7F观览车柜台购票。"}},
+  "p007": {url: "https://www.kaiyukan.com/info/ticket/kaiyukan/", fields: {"price":"12月14日参考2,800日元","hours":"12月14日 10:30–20:00（公开日历参考）","last":"参考19:00，按当日日历","availability":"候选项目。想上午去，选覆盖上午的指定时段票；余票以购票页显示为准。","evidence":"官方日历及浮动票票务规则，日期数值对照公开日历整理"}},
+  "p060": {url: "https://www.todaiji.or.jp/news-261118/", fields: {"last":"博物馆冬季最晚16:30；大佛殿17:00闭门，提前入场。","availability":"寺方已公告12月13日赛事线路经过境内；管制时随现场指引通行。公告未列整体停观。"}},
+  "p1-nigatsudo": {url: "https://www.todaiji.or.jp/news-261118/", fields: {"availability":"12月13日东大寺境内有10公里赛事路线，按现场开口及通行标志走。"}},
+  "p064": {url: "https://narashikanko.or.jp/spot/detail_10108.html", fields: {"last":null,"availability":"12月13日为常规登山季最后一天，09:00–17:00。赛事时段看现场动线。"}},
+  "p063": {url: "https://www.kasugataisha.or.jp/about/basic/", fields: {"last":"御本殿特别参拜至16:00；普通参拜至17:00。","availability":"12月13日普通参拜可按冬季时段安排，特别参拜遇祭典可能暂停。"}},
+  "p138": {url: "https://murin-an.jp/news/info20250116/", fields: {"hours":"冬季09:00–17:00","last":"16:30","price":"12月10–15日 ¥600","availability":"该段为普通价。预约优先，有余位才可现场入园。","payment":"预约按页面付款，付款方式请以结账页为准。"}},
+  "n7cb652b456a7": {url: "https://www.enkouji.jp/news/", fields: {"price":"12月10日 ¥1,500／11日起 ¥800","hours":"09:00–17:00","availability":"10日是秋季特别参观最后一天，须预约；11日起普通参观，无须预约。成人普通票800日元（京都府旅游资料）。"}},
+  "p041": {url: "https://www.giouji.or.jp/access/", fields: {"hours":"09:00–17:00","last":"16:30","price":"500日元／大觉寺联票1,000日元","note":"联票的大觉寺分区为御殿（お堂）区域。"}},
+  "p094": {url: "https://ninnaji.jp/visit/", fields: {"hours":"御所庭园按官网冬季时段，灵宝馆仅在开馆期开放。","price":"御所庭园800日元","action":"普通御所庭园现场购票。其他区域分开查票。"}},
+  "nb9b7368d206a": {url: "https://www.yusai.kyoto/faq", fields: {"hours":"普通开馆10:00–17:00","last":"16:30","availability":"红叶特别预约期已于12月6日结束。普通参观日期和余位看官网预约。","action":"官网查看所选日期的预约和付款规则。","evidence":"官网核实普通时段与红叶期范围"}},
+};
+for (const [id, {url, fields}] of Object.entries(departureReview)) {
+  const prior = ATTRACTION_VISITS[id];
+  ATTRACTION_VISITS[id] = {
+    ...prior,
+    updated: '2026-12-07',
+    evidence: official,
+    ...fields,
+    sources: [source(url, '出发前核对来源'), ...(prior.sources || [])],
+  };
+}
+
 const labels = {
   free: '免费直接前往', onsite: '现场购票', recommended: '建议提前购买',
   reserve: '必须预约', blocked: '不在开放期', check: '待核实',
@@ -360,18 +405,18 @@ export function renderBookingHowTo(type, language = '') {
 
 export function renderAttractionVisit(visit, escape, fallbackSources = []) {
   const rows = [
-    ['开放时间', visit.hours || '待核实'],
+    ['开放时间', visit.hours],
     ['特别开放', visit.special],
-    ['最晚入场', visit.last || '待核实'],
-    ['休息日与限制', visit.closure || '待核实'],
-    ['12月10–15日', visit.availability || '具体日期及临时调整待核实。'],
+    ['最晚入场', visit.last],
+    ['休息日与限制', visit.closure],
+    ['旅期提示', visit.availability],
   ];
   const links = [...(visit.sources || []), ...fallbackSources].filter(({url},index,all)=>
     url!==visit.booking && all.findIndex(link=>link.url===url)===index);
   const provenanceDate = visit.updated || date;
   return `<section class="ticket-info ${visit.status}" tabindex="-1" aria-label="开放、门票与预约">
     <div class="ticket-info-head"><h3>开放、门票与预约</h3><span>${escape(visitLabel(visit))}</span></div>
-    <p class="ticket-detail-price">${escape(visit.price || '待核实')}<small>成人票价（日元）</small></p>
+    ${visit.price ? `<p class="ticket-detail-price">${escape(visit.price)}<small>成人票价（日元）</small></p>` : ''}
     ${rows.filter(([, value]) => value).map(([title, value]) => `<p><strong>${title}</strong>　${escape(value)}</p>`).join('')}
     <div class="ticket-action-note"><strong>参观与购票</strong>　${escape(visit.action || (visit.status === 'free' ? '普通区域无需购票或预约。' : visitLabel(visit)))}</div>
     ${visit.booking ? `<p><a class="ticket-buy-link" href="${escape(visit.booking)}" target="_blank" rel="noopener noreferrer">官方购票／预约入口 ↗</a></p>${renderBookingHowTo('visit',visit.bookingLanguage)}` : ''}

@@ -263,7 +263,7 @@ setInterval(refreshTripClock,60000);
 document.addEventListener('visibilitychange',refreshTripClock);
 window.addEventListener('pageshow',refreshTripClock);
 const tripAnchors=[...dayPanels.map(panel=>'#'+panel.id),'#storeTax','#celebrityEventsTitle','#p2Tax','#naraTraffic','#toyoGuide','#harukaAirportGuide',
-  '#departurePrep','#offlineKit','#clothingChecklist','#p2Phrases',
+  '#departurePrep','#offlineKit','#clothingChecklist','#p2Phrases','#verificationNotes',
   ...dayPanels.map(panel=>'#'+panel.querySelector('[data-day-route]').id)];
 function openTripAnchor(hash){
   if(!tripAnchors.includes(hash))return;

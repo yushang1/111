@@ -41,7 +41,7 @@ function eventCard(event) {
 
 async function loadEvents() {
   try {
-    const response = await fetch('celebrity-events.json', {cache: 'no-cache'});
+    const response = await fetch('celebrity-events.json?v=visit-audit-20261207', {cache: 'no-cache'});
     if (!response.ok) throw new Error('Event data unavailable');
     const {events} = await response.json();
     events.sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || (a.time || '99').localeCompare(b.time || '99'));

@@ -1,8 +1,8 @@
-import {japanClock,mealStatus,hasMealHours} from './meal-hours.mjs?v=stores-route-20261207';
+import {japanClock,mealStatus,hasMealHours} from './meal-hours.mjs?v=menu-audit-20261207';
 import {setupMealPicker} from './meal-picker.mjs';
 import {showTripPane} from './trip-panes.mjs';
-import {ATTRACTION_VISITS, ADDITIONAL_ATTRACTIONS, renderAttractionVisit, renderBookingHowTo, visitLabel} from './attraction-visits.mjs?v=20261201';
-import {FOOD_BOOKINGS, FOOD_DETAILS, ADDITIONAL_FOOD_PLACES} from './food-booking.mjs?v=stores-route-20261207';
+import {ATTRACTION_VISITS, ADDITIONAL_ATTRACTIONS, renderAttractionVisit, renderBookingHowTo, visitLabel} from './attraction-visits.mjs?v=visit-audit-20261207';
+import {FOOD_BOOKINGS, FOOD_DETAILS, FOOD_MENUS, ADDITIONAL_FOOD_PLACES} from './food-booking.mjs?v=menu-audit-20261207';
 import {setupJourney,renderJourney,getJourneyData,sanitizeJourneyData,getTripSuntoryBooking} from './journey.js?v=departure-20261205';
 import {openSuntoryGuide} from './suntory-guide.mjs?v=trip-entry-20261201';
 import {hasCoordinate,distanceKm,orderedPlaces,withinBounds} from './geo.mjs';
@@ -65,7 +65,7 @@ function foodFor(place){
   if(!['吃饭','咖啡'].includes(place.category))return null;
   const old=FOOD_BOOKINGS[place.id];
   const updated=FOOD_DETAILS[place.id];
-  const food={status:'check',detail:'先确认具体店名、分店及营业情况。',...old,...updated};
+  const food={status:'check',detail:'营业和订位信息以该分店公告为准。',...old,...updated,...FOOD_MENUS[place.id]};
   if(old?.source&&old.source!==food.source&&old.source!==food.booking){
     food.bookingSource=old.source;
   }
@@ -89,7 +89,8 @@ function foodSummary(place){
   const food=foodFor(place);
   if(!food)return '';
   const label=foodLabel(food);
-  return `<button class="food-summary ${esc(food.status)}" data-action="food" aria-label="${esc(place.name)}的餐饮与预约：${esc(label)}"><span>餐饮与预约</span><strong>${esc(label)} <span aria-hidden="true">›</span></strong></button>`;
+  const title=food.menu?'菜单与预约':'餐饮与预约';
+  return `<button class="food-summary ${esc(food.status)}" data-action="food" aria-label="${esc(place.name)}的${title}：${esc(label)}"><span>${title}</span><strong>${esc(label)} <span aria-hidden="true">›</span></strong></button>`;
 }
 function foodDetails(place){
   const food=foodFor(place);
@@ -104,6 +105,8 @@ function foodDetails(place){
   const bookingLink=food.status==='check'?'候选分店预约资料':foodLabel(food)==='单人网上预约受限'?'查看单人限制与预约资料':(food.language||'')+'网上预约入口';
   return `<section class="food-info ${esc(food.status)}" tabindex="-1" aria-label="餐饮与预约">
     <div class="food-info-head"><h3>餐饮与预约</h3><strong>${esc(foodLabel(food))}</strong></div>
+    ${food.order?`<p><strong>推荐点单</strong>　${esc(food.order)}</p>`:''}
+    ${food.menu?`<p class="food-source">${link(food.menu,food.menuLabel||'菜单／店铺公告')}</p>`:''}
     ${food.booking?`<p class="food-action">${link(food.booking,bookingLink)}</p>`:''}
     <p>${esc(food.detail)}</p>
     ${food.channel==='phone'?'<p>电话预约仅作参考。优先直接到店（如可接待），或选择有网上预约的门店。</p>':''}
@@ -111,8 +114,7 @@ function foodDetails(place){
     ${fields.filter(([,value])=>value).map(([label,value])=>`<p><strong>${label}</strong>　${esc(value)}</p>`).join('')}
     ${food.hours?'<p>旅期临时调整以门店公告为准。</p>':''}
     ${food.booking?renderBookingHowTo('food',food.language):''}
-    ${food.menu?`<p class="food-source">${link(food.menu,'菜单／店铺公告')}</p>`:''}
-    ${food.source&&food.source!==food.booking?`<p class="food-source">${link(food.source,food.revised?'营业与菜单资料':food.sourceLabel||'资料来源')}</p>`:''}
+    ${food.source&&food.source!==food.booking&&food.source!==food.menu?`<p class="food-source">${link(food.source,food.revised?'营业与菜单资料':food.sourceLabel||'资料来源')}</p>`:''}
     ${food.bookingSource?`<p class="food-source">${link(food.bookingSource,'既有预约规则来源')}${food.checked?' · '+esc(food.checked):''}</p>`:''}
     ${food.extraSources?.map(source=>`<p class="food-source">${link(source,'补充来源／营业公告')}</p>`).join('')||''}
     <p class="food-checked">${food.revised?`资料更新 ${esc(food.revised)} · ${esc(food.verified||'参考资料，未逐项复核')}`:food.checked?`预约资料核对 ${esc(food.checked)} · ${esc(food.sourceLabel||'门店资料')}`:'尚未核查门店营业与预约细节。'}</p>
@@ -136,14 +138,14 @@ function matchesFoodFilter(place,filter){
 const foodGroups={
   '拉面／蘸面':['w261116-yukou-kawaramachi','p149','p131','p150','p135','p019','n338cd19dbcf1','nfe5fab82585e','p137','nae787fac6fb1','p1b-yamato-ramen-jo','p123','nea7428832dfd'],
   '烧肉／牛肉料理':['n11240048d43b','nbac02651e200','p075','n706ed3f485f1','p044','p107','p024','p116','p021','p027','n2a11cc405af4','n4251ba998d32','p023','w261116-tairikitei','w261126-mishimatei','nb0fee4c948da'],
-  '居酒屋／烧鸟串烧':['p118','w261116-akiyoshi','p128','p147','n7194a6ead5d0','n8aa7984b1cfd','nf13c2eccf510','w261126-santokurokumi','w261126-torizuki','p076'],
+  '居酒屋／烧鸟串烧':['p1b-hyuma-gion','p118','w261116-akiyoshi','p128','p147','n7194a6ead5d0','n8aa7984b1cfd','nf13c2eccf510','w261126-santokurokumi','w261126-torizuki','p076'],
   '酒吧／立饮':['p1b-the-bar-osaka','w261126-santokurokumi','w261126-torizuki','p142','w261116-sumi'],
-  '荞麦面／乌冬':['w261116-suba','n1b06901b66f4','n4414623170ac','n726260c7a585','w261126-yamagen'],
+  '荞麦面／乌冬':['p1b-chitose-bekkan','w261116-suba','n1b06901b66f4','n4414623170ac','n726260c7a585','w261126-yamagen'],
   '寿司':['p032','n2b25b87ab02a','p1b-hiraso-nara','p1b-izasa-todaiji'],
-  '咖喱':['p025','n834bfa3569db'],
+  '咖喱':['p1b-suage-lucua','p025','n834bfa3569db'],
   '甜品／烘焙':['nf218614ce0c5','p129','p016','n0f2e92dd4367','p119','p112','nb54f33e76dd3','p077','p1b-tokichi-takashimaya','p132','p104','n5174b54841de','n584d3d5cd55f','nc7895624d30d','nf0f9a8673f57','w261126-mugesanbo'],
   '釜饭／鳗鱼饭':['p1b-shizuka-koen','p1b-kamameshi-naraya','p136','n83bb44f4795b'],
-  '定食／盖饭':['w261116-dshokudo','p165','p117','p021'],
+  '定食／盖饭':['p113','w261116-dshokudo','p165','p117','p021'],
   '小吃／饭团':['p028','p105','p106','p015','p119'],
   '天妇罗':['p130'],
   '豆腐／汤豆腐':['p145'],
@@ -152,7 +154,7 @@ const foodGroups={
   '早餐／轻食':['nd407cad91889','w261116-unzen','n494760da2845','p134','n9a3b0ee4cca0','p140','p111'],
   '茶室':['p141','w261126-mugesanbo'],
   '手冲／咖啡豆':['n5174b54841de','nc0a7e9b37aeb','p144'],
-  '菜式待核':['p121','p115','p074','p122','p113','p120']
+  '菜式待核':['p121','p115','p074','p122','p120']
 };
 const tagsByPlace=new Map();
 for(const [tag,ids] of Object.entries(foodGroups)){
@@ -430,12 +432,12 @@ function renderSaved(){
   $('#savedMore').hidden=shown.length>=items.length;
 }
 function distanceLabel(place){
-  if(!hasCoordinate(place))return place.addressCheckedAt?'地址已核对 · 坐标待补':'坐标 / 分店待核';
+  if(!hasCoordinate(place))return place.addressCheckedAt?'地址已核对 · 按地图导航':place.needsConfirmation?'原收藏地点需核对':'按名称在地图定位';
   const point=referencePosition();if(!point)return '有公开参考坐标';
   const distance=distanceKm(point,place.coordinate);
   return distance<1?`直线约 ${Math.round(distance*1000/50)*50} 米`:`直线约 ${distance.toFixed(1)} 公里`;
 }
-const cardSummaries={"WIFE & HUSBAND":"店内咖啡与野餐分开预约；详情可查看最新规则与入口。","太阳之塔":"作者出发前想去，本篇未确认实际到访；开放及预约待核。","出町桝形商店街":"评论者建议与下鸭神社、河合神社及京都御苑连走。","河合神社":"作者喜欢鸭川附近的神社，另一篇评论者推荐与下鸭神社连走。","吉象カレー":"原帖提及京都站附近的咖喱店，地址匹配记录可在详情查看。","建仁寺":"作者实际游览并推荐，可与永观堂按兴趣二选一。","京都 いとおかし":"作者称当时需预约、分量大；现行规则待核。","京の焼肉処 弘 京都駅前店":"作者推荐牛舌和生牛肉，曾未预约入座；现行安排待核。","日之出乌冬面":"作者提及哲学之道附近的乌冬店；实体和营业状态待核。","三年坂":"清水寺至八坂神社间的街区路线。","焼肉 肉どうし 京都西院店":"原帖提及京都西院店；营业时间待核。","下鸭神社":"作者推荐从糺之森慢走入神社；另一篇评论者建议与河合神社连走。","COYOTE the ordinary shop":"作者提及素食吐司与咖啡；地点及开放安排待核。","Kurasu Kyoto Stand":"作者提及水龙头咖啡与手冲；地点及开放安排待核。","すしてつ 先斗町店":"作者提醒在门口白板写名字；当前规则待确认。","やきとり大吉 三条店":"原帖列出三条店，地址匹配记录可在详情查看。","中村藤吉本店":"宇治本店：作者记录等待约四小时，觉得甜品偏甜；不同于平等院店。","Saizeriya":"和歌山市的条目，具体分店与地址待确认。","Prince Smart Inn 大阪淀屋桥":"历史清单已有褒贬备注。","贵志站":"猫猫电车路线地点；此前地图提示无法添加。"};
+const cardSummaries={"WIFE & HUSBAND":"店内咖啡与野餐分开预约；详情可查看最新规则与入口。","太阳之塔":"塔内按官方预约规则参观，票务见卡片。","出町桝形商店街":"评论者建议与下鸭神社、河合神社及京都御苑连走。","河合神社":"作者喜欢鸭川附近的神社，另一篇评论者推荐与下鸭神社连走。","吉象カレー":"原帖提及京都站附近的咖喱店，地址匹配记录可在详情查看。","建仁寺":"作者实际游览并推荐，可与永观堂按兴趣二选一。","京都 いとおかし":"早餐可查看官方订座和可选套餐。","京の焼肉処 弘 京都駅前店":"京都站前分店支持网上选座，菜单重点看牛舌和和牛五花。","日之出乌冬面":"作者提及哲学之道附近的乌冬店；实体和营业状态待核。","三年坂":"清水寺至八坂神社间的街区路线。","焼肉 肉どうし 京都西院店":"西院店官网可查晚餐时段和菜单。","下鸭神社":"作者推荐从糺之森慢走入神社；另一篇评论者建议与河合神社连走。","COYOTE the ordinary shop":"京都站附近的咖啡店，点单和营业时段见详情。","Kurasu Kyoto Stand":"京都站附近可外带咖啡，营业时段见详情。","すしてつ 先斗町店":"先斗町店有官方菜单，候位按当天店面指示。","やきとり大吉 三条店":"原帖列出三条店，地址匹配记录可在详情查看。","中村藤吉本店":"宇治本店：作者记录等待约四小时，觉得甜品偏甜；不同于平等院店。","Saizeriya":"和歌山市的条目，具体分店与地址待确认。","Prince Smart Inn 大阪淀屋桥":"历史清单已有褒贬备注。","贵志站":"猫猫电车路线地点；此前地图提示无法添加。"};
 function placeCard(place,mealQuery){const flags=state.marks[place.id] || [];return `<article class="place-card ${state.selectedId===place.id?'is-selected':''}" data-id="${place.id}"><div class="place-top"><div><h3><button class="place-title" data-action="detail">${esc(place.name)}</button></h3><div class="place-sub">${esc([place.city, place.region===place.city?'':place.region, place.category,...(tagsByPlace.get(place.id)||[])].filter(Boolean).join(' · '))}</div></div></div>${mealLine(place,mealQuery)}${ticketSummary(place)}${foodSummary(place)}<div class="distance">${distanceLabel(place)}</div><div class="card-actions">${state.map&&hasCoordinate(place)?'<button class="detail-btn" data-action="focus">地图定位</button>':''}<a class="map-btn" href="${esc(ticketMapSearch(place))}">Google 地图 ↗</a><div class="state-buttons"><button class="state-btn ${flags.includes('want')?'active':''}" data-action="mark" data-mark="want" aria-label="特别想去" aria-pressed="${flags.includes('want')}">★</button><button class="state-btn ${flags.includes('visited')?'active':''}" data-action="mark" data-mark="visited" aria-label="去过" aria-pressed="${flags.includes('visited')}">✓</button></div></div></article>`}
 function handleCardAction(event){
   const button=event.target.closest('[data-action]');if(!button)return;
