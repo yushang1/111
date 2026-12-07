@@ -107,8 +107,24 @@ function enhanceTaxRefundGuide() {
     shoppingGuide.innerHTML = `
       <h4 id="storeTaxTitle">购物退税速查</h4>
       <p><strong>堂食烤肉、现打啤酒、在日本吃的面包牛奶，即使花满 ¥5,000 也照常付。</strong>要带回国、登记退税的东西另结。同一次退税登记里，吃掉、用完或少带一件，可能影响整笔退款。</p>
-      <ol class="trip-line"><li><b>今晚吃</b><span>便当、饮料直接按含税价付。和带回国的伴手礼分开结账。</span></li><li><b>带回国</b><span>认准 TAX FREE。同一参加门店、同一天，合资格商品合计至少 ¥5,000 未税。能否合并小票先问店员。出示护照原件，按店方指引以含税价付款、登记。</span></li><li><b>选收款方式</b><span>让店员指给你退款二维码或柜台。按该店页面选收款方式，留好小票。用网页办理的店无需装 App。</span></li><li><b>离境时</b><span>关西 T1 四楼，带护照和商品做海关确认，再托运行李。电子退款随后按所选渠道发放。</span></li></ol>
+      <ol class="trip-line"><li><b>今晚吃</b><span>便当、饮料直接按含税价付。和带回国的伴手礼分开结账。</span></li><li><b>带回国</b><span>认准 TAX FREE。同一参加门店、同一天，合资格商品合计至少 ¥5,000 未税。能否合并小票先问店员。出示护照原件，按店方指引以含税价付款、登记。</span></li><li><b>选收款方式</b><span>扫码登记收款方式，确认能看到这笔购物记录，留小票到退款到账。平台看店家的码，微信或支付宝以页面实际选项为准。</span></li><li><b>离境时</b><span>关西 T1 四楼，带护照和商品做海关确认，再托运行李。电子退款随后按所选渠道发放。</span></li></ol>
       <div class="wallet-actions"><a class="wallet-action" href="#p2Tax">关西机场 T1 怎么办</a></div>
+      <details class="trip-extra" id="refundPlatformNotes">
+        <summary>京都门店实测｜退款平台、要不要装 App</summary>
+        <p>结账时扫码，按小票或店员给的指引操作。几个名字相似的平台各用各的入口。</p>
+        <table class="trip-compare">
+          <colgroup><col style="width:31%"><col></colgroup>
+          <thead><tr><th scope="col">平台</th><th scope="col">作者用过的店 · 怎么登记</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">J‑TaxRefund</th><td><strong>网页。</strong>京都四条河原町 KIDDY LAND（吉伊卡哇）、三条河原町松本清、京都 BAL 无印良品。用邮箱注册后，记下系统给的 <strong>登录 ID</strong>，之后查进度会用到；忘了可在登录页找回。 <a href="https://www.kiddyland.co.jp/shoplist/kyoto_kawaramachi/" target="_blank" rel="noopener noreferrer">KIDDY LAND</a> · <a href="https://www.matsumotokiyoshi.cn/tax-free" target="_blank" rel="noopener noreferrer">松本清指引</a></td></tr>
+            <tr><th scope="row">JPrefund</th><td><strong>网页。</strong>京都站南边永旺 KYOTO 的 LOFT（2F）、京都 BAL 的 Salomon。用店家给的码登记订单、选收款方式。 <a href="https://kyoto.aeonmall.jp/shop/55dba4bb-53ad-487b-805c-0ffc39fc0a1a" target="_blank" rel="noopener noreferrer">LOFT 楼层</a> · <a href="https://aoki-global.com/pages/taxfree-refund-method" target="_blank" rel="noopener noreferrer">网页操作示例</a></td></tr>
+            <tr><th scope="row">Global Blue</th><td>SOU・SOU 布袋、京都 BAL 的 lululemon。按店员指引登记，留好单上的 <strong>DOC ID</strong>；可用 Shop Tax Free App 查进度。 <a href="https://www.globalblue.com/ja/shoppers/how-to-shop-tax-free" target="_blank" rel="noopener noreferrer">平台说明</a></td></tr>
+            <tr><th scope="row">PIE VAT</th><td>作者在 mont-bell 用过。若店家给的是 PIE VAT，官方流程是用 App 扫店家的码或输入 6 位申领码，再按提示选退款方式。 <a href="https://pievat.com/tourists/japan/process-for-shopping" target="_blank" rel="noopener noreferrer">平台步骤</a></td></tr>
+          </tbody>
+        </table>
+        <p class="wallet-note"><strong>到账实测。</strong>作者那次扫护照很快，现金退款队伍较长。JPrefund 和 Global Blue 在登机前到账，J‑TaxRefund 周六离境、周一中午到账，PIE VAT 更新时仍在等。</p>
+        <p class="wallet-note">门店平台和到账经验来自小红书 momo《霓虹新政策后的一些退税记录》。实际请看门店小票和平台提示，单次体验不代表其他人的到账时间。</p>
+      </details>
       <h5>去哪买、在哪登记、钱退到哪？</h5>
       <table class="trip-compare"><colgroup><col style="width:33%"><col></colgroup><thead><tr><th scope="col">门店</th><th scope="col">登记和退款办法</th></tr></thead><tbody>
       <tr><th scope="row">京都站南永旺<br><small>KOHYO 超市</small></th><td><strong>能办</strong> · Sakura 馆 1 楼。带回国的食品到门店登记。同楼无印良品、优衣库等也各自在店内办。</td></tr>
