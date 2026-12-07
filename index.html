@@ -283,6 +283,7 @@
           <h3 id="departureCountdown" tabindex="-1"></h3>
           <p id="departureWeather"><strong>折叠伞装包。</strong> 12/11 京都南部降雨 50%，12/13 奈良约 5–14°C。预报更新于 12/7 11:00（日本时间）。</p>
           <div class="wallet-actions">
+            <a class="wallet-action" href="#japanEntryGuide">先办日本入境 · Visit Japan Web</a>
             <a class="wallet-action" href="#clothingChecklist">穿衣清单 <span data-clothing-progress></span></a>
             <a class="wallet-action" href="#offlineKit">检查离线资料</a>
             <a class="wallet-action" href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&amp;area_code=260000" target="_blank" rel="noopener noreferrer">看京都最新预报 ↗</a>
@@ -303,12 +304,12 @@
             <details class="wallet-card itinerary-day" open>
               <summary><time datetime="2026-12-10">12月10日（周四）</time>｜京都初见</summary>
               <div class="day-brief">
-                <ol class="trip-line"><li><b>15:00</b><span>抵达关西机场 T1 · CA857</span></li><li><b>入境后</b><span>取行李，乘 HARUKA 到京都站</span></li><li><b>住宿</b><span>梅小路京都西站 → 京都梅小路酒店</span></li></ol>
-                <div class="wallet-actions"><a class="wallet-action" href="#day-route-10">机场到酒店</a><a class="wallet-action" href="#harukaAirportGuide">HARUKA 换票</a><button class="wallet-action" type="button" data-nearby-meal="京都" data-meal-date="2026-12-10">找京都附近吃的</button></div>
+                <ol class="trip-line"><li><b>15:00</b><span>抵达关西机场 T1 · CA857</span></li><li><b>落地后</b><span>入境审查 → 取行李 → 海关申报 → JR 换票</span></li><li><b>住宿</b><span>梅小路京都西站 → 京都梅小路酒店</span></li></ol>
+                <div class="wallet-actions"><a class="wallet-action" href="#japanEntryGuide">入境二维码／手写备选</a><a class="wallet-action" href="#day-route-10">机场到酒店</a><a class="wallet-action" href="#harukaAirportGuide">HARUKA 换票</a><button class="wallet-action" type="button" data-nearby-meal="京都" data-meal-date="2026-12-10">找京都附近吃的</button></div>
               </div>
               <ul>
                 <li><span class="itinerary-status reserved">已预订</span> 入住京都梅小路皇家花园酒店，13日退房。</li>
-                <li><strong>落地先换纸票。</strong> 把淘宝 HARUKA 兑换二维码提前存到相册。出关上 T1 二楼，过连桥找蓝色 JR，再找带 PASSPORT 标识的绿机。<a href="https://trafficinfo.westjr.co.jp/kinki.html" target="_blank" rel="noopener noreferrer">JR 实时运行 ↗</a></li>
+                <li><strong>出关后再换 HARUKA 纸票。</strong> 把淘宝 HARUKA 兑换二维码提前存到相册。出关上 T1 二楼，过连桥找蓝色 JR，再找带 PASSPORT 标识的绿机。<a href="https://trafficinfo.westjr.co.jp/kinki.html" target="_blank" rel="noopener noreferrer">JR 实时运行 ↗</a></li>
                 <li>按抵达时间和体力，自由探索梅小路公园、京都站及周边。</li>
               </ul>
               <details class="itinerary-options"><summary>顺路吃饭、购物与可选体验</summary><ul><li><strong>京都站晚饭。</strong> 21:30 前可去大阶梯南侧 10 楼「京都拉面小路」吃祇园らぁ～めん京，22:00 关门。吃好再乘 JR 去梅小路京都西。<a href="https://www.kyoto-station-building.co.jp/restaurant_cafe/117/" target="_blank" rel="noopener noreferrer">店铺资料 ↗</a></li><li>入住时可让前台演示锁车、开锁，问取还地点和骑行范围。<a href="#kyotoBikeGuide">看租车卡和日语</a></li><li><a href="#shop-chiikawa-kyoto-station">京都站 Chiikawa 快闪</a> 12/10 最后一日，18:00闭场。过了 18:00，可去<a href="#shop-yodobashi-kyoto">友都八喜京都</a>，卖场开到22:00。</li><li><strong>7‑Eleven × Chiikawa。</strong> 12/8 起<a href="https://www.sej.co.jp/cmp/ck2612/drink/" target="_blank" rel="noopener noreferrer">买两瓶指定饮料送挂件 ↗</a>，12/10 起<a href="https://www.sej.co.jp/cmp/ck2612/ice/" target="_blank" rel="noopener noreferrer">买两个指定冰淇淋送 A4 文件夹 ↗</a>。每店各限 48 个、24 张，送完即止。</li><li><a href="https://www.kyoto-station-building.co.jp/graphical_illumination/" target="_blank" rel="noopener noreferrer">京都站大阶梯灯光 ↗</a> 免费，15:00–22:00参考，晚间顺路。</li></ul></details>
@@ -712,6 +713,58 @@
         </section>
         </div>
         <div id="tripResources" hidden>
+        <details id="japanEntryGuide" class="trip-folder" name="trip-reference">
+          <summary>日本入境 · 二维码、手写表和落地顺序</summary>
+          <div class="offline-content">
+            <p><strong>出发前用手机填 Visit Japan Web，存好入境二维码。</strong> 入境审查和海关共用这一张码。用电子方式办完，一般不用再填纸。现场也可以全程用纸质表。</p>
+            <div class="wallet-actions">
+              <a class="wallet-action" href="https://www.vjw.digital.go.jp/" target="_blank" rel="noopener noreferrer">打开 Visit Japan Web 官网 ↗</a>
+              <a class="wallet-action" href="https://services.digital.go.jp/zh-cmn-hans/visit-japan-web/guide" target="_blank" rel="noopener noreferrer">官方中文图文步骤 ↗</a>
+            </div>
+            <h4>出发前怎么填</h4>
+            <ol>
+              <li><strong>用浏览器登录。</strong> 官网免费。用之前的账号，或用邮箱注册并按邮件提示验证。</li>
+              <li><strong>登记本人信息。</strong> 护照上的姓名用原有拼法，检查护照号和有效期。页面如问签证、职业或居住地，按你自己的证件和实际情况填。只为了入境，可以跳过免税购物功能。</li>
+              <li><strong>新增一条「入境／回国预定」。</strong> 填飞抵日本的航班和第一晚酒店，直接对照下表。出现确认页时，核对信息再登记。</li>
+              <li><strong>点进这趟行程，完成「入境审查和海关申报」。</strong> 按实际情况申报携带物、现金和另外寄送的物品。即使没东西需要特别申报，也要提交海关申报。随航班托运的箱子不算另外寄送的物品。</li>
+              <li><strong>点「显示 QR 码」→「同意并出示 QR 码」。</strong> 把生成的完整码截图存进自己手机相册。关西机场 T1 可在没网时使用截图。改过申报后，重新出示并截图。出门前打开相册试一次，护照原件随身带。</li>
+            </ol>
+            <h4>这趟行程照着填</h4>
+            <table class="trip-compare">
+              <thead><tr><th scope="col">表格问什么</th><th scope="col">填什么</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">抵达日本日期</th><td><strong>2026-12-10</strong> · 行程抵达 15:00，日本时间</td></tr>
+                <tr><th scope="row">航司／航班号</th><td>中国国际航空（Air China／CA）· <strong>CA857</strong>。航司已选、航班号栏只收数字时填 <code>857</code>。</td></tr>
+                <tr><th scope="row">出发地／入境机场</th><td>上海浦东（PVG）／关西机场（KIX）T1。选不到浦东时，找 <span lang="en">SHANGHAI / PUDONG</span>；若改签，按实际入境航班填。</td></tr>
+                <tr><th scope="row">目的／在日天数</th><td>观光（Tourism）／6 天（12/10 入境，12/15 离境）</td></tr>
+                <tr><th scope="row">日本联系地址 · 邮编</th><td><code>6008835</code>（写纸上可填 600-8835）</td></tr>
+                <tr><th scope="row">都道府县／市区町村</th><td>京都府（KYOTO）／京都市下京区（KYOTO SHI SHIMOGYO KU）。邮编若已带出这两栏，核对即可。</td></tr>
+                <tr><th scope="row">町名／门牌</th><td><span lang="en">9-3 Kankiji-cho</span> · <span lang="ja">観喜寺町9-3</span></td></tr>
+                <tr><th scope="row">第一晚酒店</th><td><strong lang="en">The Royal Park Hotel Kyoto Umekoji</strong>（京都梅小路皇家花园酒店）</td></tr>
+                <tr><th scope="row">日本联系电话</th><td>酒店前台 <code>0753541111</code>（075-354-1111）</td></tr>
+              </tbody>
+            </table>
+            <p class="wallet-note">纸质表只有一栏时，可写 <span lang="en">The Royal Park Hotel Kyoto Umekoji, 9-3 Kankiji-cho, Shimogyo-ku, Kyoto 600-8835</span>。<a href="https://www.royalparkhotels.co.jp/en/the/kyotoumekoji/about/access/" target="_blank" rel="noopener noreferrer">核对酒店官网地址 ↗</a></p>
+            <h4>下飞机到出关</h4>
+            <ol>
+              <li><strong>入境审查。</strong> 下飞机跟「Arrivals／入国審査」走。工作人员引导使用「共同キオスク／Integrated Kiosk」时，按屏幕扫护照和入境码，再按现场指引完成入境审查。</li>
+              <li><strong>取行李。</strong> 过完入境审查，看屏幕上 CA857 对应的转盘；没有托运行李就直接去海关。</li>
+              <li><strong>过海关。</strong> 按机器和工作人员指引走电子闸机或人工柜台。若自助机或工作人员要求扫码，出示刚才同一张入境码。</li>
+              <li><strong>去 JR 换票。</strong> 出关后上 T1 二楼，过连桥去 JR，用另外保存的淘宝 HARUKA 兑换码。入境、HARUKA 换票和购物退税各用各的码。</li>
+            </ol>
+            <p class="wallet-note"><a href="https://www.customs.go.jp/osaka/kanku_t1_tetsuzuki.pdf" target="_blank" rel="noopener noreferrer">大阪海关 · 关西机场 T1 通关图 ↗</a></p>
+            <details class="trip-extra">
+              <summary>手机打不开？手写两张表</summary>
+              <p>机上发的话可以先拿，也可以到机场找工作人员要。用护照上的拼法和上面的行程信息填写。</p>
+              <ol>
+                <li><strong>外国人入境卡</strong>（<span lang="ja">外国人入国記録</span>）。填个人信息、航班、停留时间、目的和第一晚地址，入境审查时把卡和护照交给工作人员。</li>
+                <li><strong>海关申报单</strong>（<span lang="ja">携帯品・別送品申告書</span>）。如实勾选并签名，取完行李后在海关人工柜台交表。日文或英文栏看不懂时，先看对应中文样表。</li>
+              </ol>
+              <p><strong>可以直接给工作人员看</strong><br><span lang="ja">紙の入国カードと税関申告書をください。</span><br>请给我纸质入境卡和海关申报单。</p>
+              <p class="wallet-note"><a href="https://www.moj.go.jp/isa/immigration/procedures/translation.html" target="_blank" rel="noopener noreferrer">日本入管 · 入境卡样表 ↗</a> · <a href="https://www.customs.go.jp/english/passenger/declaration/declaration_app.html" target="_blank" rel="noopener noreferrer">日本海关 · 申报单样表 ↗</a></p>
+            </details>
+          </div>
+        </details>
         <details id="verificationNotes" class="trip-folder" name="trip-reference">
           <summary>出发前复核 · 还有哪些要看当天</summary>
           <div class="offline-content">
@@ -729,11 +782,12 @@
           <div class="offline-content">
             <p id="offlineStatus" role="status">正在检查这台设备…</p>
             <div class="wallet-actions">
+              <a class="wallet-action" href="#japanEntryGuide">日本入境和海关</a>
               <a class="wallet-action" href="#harukaAirportGuide">HARUKA 换票文字</a>
               <a class="wallet-action" href="#p2Phrases">日语随身卡</a>
               <a class="wallet-action" href="#naraTraffic">奈良市区中文图</a>
             </div>
-            <p class="wallet-note">实时导航、票券和 JR 官网照片需要联网。</p>
+            <p class="wallet-note">出发前把入境码和 HARUKA 兑换码各自存到手机相册。实时导航、外部网页和 JR 官网照片需要联网。</p>
             <button id="offlineCheck" type="button" class="outline-btn">检查本机资料</button>
           </div>
         </details>
@@ -942,6 +996,6 @@
   <script type="module" src="offline-kit.mjs?v=departure-20261205"></script>
   <script type="module" src="celebrity-events.mjs?v=visit-audit-20261207"></script>
   <script type="module" src="shopping-quests.mjs?v=stores-20261207"></script>
-  <script type="module" src="transit-guide.js?v=visit-audit-20261207"></script>
+  <script type="module" src="transit-guide.js?v=japan-entry-20261208"></script>
 </body>
 </html>
