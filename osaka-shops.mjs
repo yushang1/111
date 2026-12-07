@@ -1,26 +1,26 @@
 const eveningGuide = document.getElementById('day-shinsekai-14');
 
 eveningGuide?.insertAdjacentHTML('beforebegin', `
-  <details class="itinerary-options p2-card" id="day-osaka-shops-14" open>
-    <summary>推荐｜难波唱片、小店与午饭 · 梅田黑标生啤</summary>
+  <details class="itinerary-options p2-card" id="day-osaka-shops-14">
+    <summary>顺路备选｜难波唱片、小店与午饭</summary>
     <div class="toyo-guide-content">
       <ol class="trip-line">
         <li>
-          <b>11:00 左右</b>
+          <b>唱片</b>
           <span><strong>Tower Records 难波 PARKS 店</strong> · 商场 4 楼，11:00–21:00。留 45–60 分钟随意翻唱片，藤井风、日系独立、流行或欧美专辑都可以看看。
             <a href="https://nambaparks.com/shopresearch/523" target="_blank" rel="noopener noreferrer">店铺资料</a> ·
             <a href="https://www.google.com/maps/search/?api=1&amp;query=Tower+Records+Namba+Parks" target="_blank" rel="noopener noreferrer">地图</a>
           </span>
         </li>
         <li>
-          <b>12:15 左右</b>
+          <b>午饭</b>
           <span><strong>京都胜牛难波千日前店</strong> · 已收藏。第一次吃可以点炸牛西冷套餐。想尝大阪本地口味，就换附近的<strong>千とせ别馆</strong>，牛肉汤 ¥1,180，配鸡蛋拌饭一共 ¥1,580，卖完会提前结束。
             <a href="https://gyukatsu-kyotokatsugyu.com/store/nambasennichimae" target="_blank" rel="noopener noreferrer">胜牛菜单</a> ·
             <a href="https://www.chitose-nikusui.com/chitose/bekkan.html" target="_blank" rel="noopener noreferrer">千とせ菜单</a>
           </span>
         </li>
         <li>
-          <b>14:30 左右</b>
+          <b>生啤</b>
           <span><strong>梅田札幌黑标生啤</strong> · 从难波搭御堂筋线到梅田，店在 LINKS UMEDA 1 楼。想只喝一杯，首选大阪限定二次注入。
             <a href="https://www.sapporobeer.jp/beer/thebar2026/osaka/" target="_blank" rel="noopener noreferrer">打开官方酒单看图</a>
           </span>
@@ -55,7 +55,7 @@ eveningGuide?.insertAdjacentHTML('beforebegin', `
           <li><strong>TOWER VINYL 梅田店</strong> · NU 茶屋町 4 楼。喝完黑标还想翻黑胶，就留在梅田逛这家。<a href="https://nu-chayamachi.com/shop/towervinyl/" target="_blank" rel="noopener noreferrer">店铺资料</a></li>
         </ul>
       </details>
-      <p class="wallet-note">小店挑一家就好。海游馆或午后演出如果排进当天，就把唱片、午饭和黑标的时段按当天路线挪开。</p>
+      <p class="wallet-note">按当天走到的街区选，店铺和饭点都可以临时决定。</p>
     </div>
   </details>
 `);
