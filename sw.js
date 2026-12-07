@@ -1,4 +1,4 @@
-const CACHE='kansai-pocket-v72-dec07-kyoto';
+const CACHE='kansai-pocket-v73-dec07-departure';
 const CORE=[
   './','index.html','app.css','map.css','travel-guide.css','app.js','journey.js','transit-guide.js',
   'expenses.mjs','suntory-guide.mjs','trip-panes.mjs','offline-kit.mjs','geo.mjs','free-map.mjs',

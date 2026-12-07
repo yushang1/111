@@ -250,9 +250,6 @@ function refreshTripClock(){
   departurePrep.hidden=days<=0;
   if(days>0){
     document.getElementById('departureCountdown').textContent='距出发还有 '+days+' 天';
-    document.getElementById('departureWeather').textContent=days<=2
-      ?'今天看京都、奈良和大阪的预报，再决定是否加厚打底、带伞。'
-      :'12 月 8–9 日看最新预报，再决定是否带伞。';
   }
   const date=japanCalendar.format(now);
   if(date!==today){
