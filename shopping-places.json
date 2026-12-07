@@ -487,9 +487,8 @@
             "name": "波加曼精灵球发声玩具（册那）",
             "japaneseName": "ぴょこぷにゅ ポッチャマ",
             "priceReference": "官方标价 ¥2,200",
-            "notes": "打开球会弹出发声，触碰有反应。实体库存待确认。",
+            "notes": "开球弹出、触碰发声。12/7 查到 Bic 门店库存表无货，友都八喜线上显示本批售完，京都和梅田店头现货未确认。顺路时用 JAN 问。",
             "JAN": "4904810075837",
-            "onlinePrice": "Bic 线上 ¥1,760；乐天线上 ¥2,035（参考）",
             "priority": "重点",
             "copy": "ぴょこぷにゅ ポッチャマはありますか？ JAN：4904810075837",
             "sources": [
@@ -502,12 +501,12 @@
                 "url": "https://www.pokemoncenter-online.com/4904810075837.html"
               },
               {
-                "label": "Bic 线上参考",
-                "url": "https://www.biccamera.com/bc/item/15161107/"
+                "label": "友都八喜｜该款商品页",
+                "url": "https://www.yodobashi.com/product/100000001009920766/"
               },
               {
-                "label": "乐天线上参考",
-                "url": "https://books.rakuten.co.jp/rb/18661022/"
+                "label": "Bic Camera｜该款门店库存",
+                "url": "https://www.biccamera.com/bc/tenpo/SfrBcToriokiList.jsp?GOODS_NO=15161107"
               }
             ]
           }
@@ -569,9 +568,8 @@
             "name": "波加曼精灵球发声玩具（册那）",
             "japaneseName": "ぴょこぷにゅ ポッチャマ",
             "priceReference": "官方标价 ¥2,200",
-            "notes": "打开球会弹出发声，触碰有反应。实体库存待确认。",
+            "notes": "开球弹出、触碰发声。12/7 查到 Bic 门店库存表无货，友都八喜线上显示本批售完，京都和梅田店头现货未确认。顺路时用 JAN 问。",
             "JAN": "4904810075837",
-            "onlinePrice": "Bic 线上 ¥1,760；乐天线上 ¥2,035（参考）",
             "priority": "重点",
             "copy": "ぴょこぷにゅ ポッチャマはありますか？ JAN：4904810075837",
             "sources": [
@@ -584,12 +582,12 @@
                 "url": "https://www.pokemoncenter-online.com/4904810075837.html"
               },
               {
-                "label": "Bic 线上参考",
-                "url": "https://www.biccamera.com/bc/item/15161107/"
+                "label": "友都八喜｜该款商品页",
+                "url": "https://www.yodobashi.com/product/100000001009920766/"
               },
               {
-                "label": "乐天线上参考",
-                "url": "https://books.rakuten.co.jp/rb/18661022/"
+                "label": "Bic Camera｜该款门店库存",
+                "url": "https://www.biccamera.com/bc/tenpo/SfrBcToriokiList.jsp?GOODS_NO=15161107"
               }
             ]
           },
@@ -605,45 +603,37 @@
     },
     {
       "id": "chiikawa-land-kyoto",
-      "name": "Chiikawa Land 京都四条河原町店",
+      "name": "Kiddy Land 京都四条河原町｜Hello Kitty・Chiikawa",
       "japaneseName": "ちいかわらんど 京都四条河原町店",
       "city": "京都",
       "region": "四条河原町",
       "category": "购物",
       "address": "京都府京都市中京区河原町通蛸薬師下ル塩屋町344 キデイランド京都四条河原町店 3F",
-      "officialUrl": "https://chiikawa-info.jp/chiikawaland/kyoto/",
+      "officialUrl": "https://www.kiddyland.co.jp/shoplist/kyoto_kawaramachi/",
       "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%E3%82%89%E3%82%93%E3%81%A9%20%E4%BA%AC%E9%83%BD%E5%9B%9B%E6%9D%A1%E6%B2%B3%E5%8E%9F%E7%94%BA%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%B2%B3%E5%8E%9F%E7%94%BA%E9%80%9A%E8%9B%B8%E8%96%AC%E5%B8%AB%E4%B8%8B%E3%83%AB%E5%A1%A9%E5%B1%8B%E7%94%BA344%20%E3%82%AD%E3%83%87%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E4%BA%AC%E9%83%BD%E5%9B%9B%E6%9D%A1%E6%B2%B3%E5%8E%9F%E7%94%BA%E5%BA%97%203F",
-      "note": "Chiikawa 与 Kiddy Land 内其他 IP。",
+      "note": "12/11 起先行发售 Hello Kitty Winter Ribbon。还可以看看 Chiikawa 普通周边。",
       "shoppingQuest": {
-        "hours": "11:00–21:00。12/11–13「Chiikawa 诊所」新品区须 LINE 入场券。",
-        "dates": "12/11 · 顺路",
-        "routeNote": "普通商品区可按现场指引逛。若想买诊所新品，二次先到先得仅在有空位时开启，12/8 20:00 JST（北京时间 19:00）。",
+        "hours": "11:00–21:00。",
+        "dates": "12/11 · 东山之后顺路",
+        "routeNote": "先看店里的三丽鸥区。12/14 逛心斋桥时，PARCO 的 Kiddy Land 也在先行名单。",
         "products": [
           {
-            "name": "Chiikawa Clinic 第二弹",
-            "japaneseName": "ちいかわクリニック",
-            "priceReference": "现场确认",
-            "notes": "牙齿造型挂件及小手办。12/11起发售为参考，适用分店、入店方式及库存待核。",
+            "name": "Hello Kitty 冬季蝴蝶结系列",
+            "japaneseName": "HELLO KITTY Winter Ribbon",
+            "priceReference": "植绒贴纸 ¥660、脸型零钱包 ¥2,200、毛绒挂件 ¥3,300",
+            "notes": "同系列还有毛绒收纳包和挂绳。以门店实际陈列为准。",
             "sources": [
               {
-                "label": "新品公告入口",
-                "url": "https://chiikawa-info.jp/"
+                "label": "三丽鸥｜Winter Ribbon 商品与门店",
+                "url": "https://www.sanrio.co.jp/news/goods/kt-kiddyland-20261127/"
               }
             ]
           }
         ],
         "sources": [
           {
-            "label": "新品官方活动",
-            "url": "https://chiikawa-info.jp/p26/chiikawaclinic/index.html"
-          },
-          {
-            "label": "京都门店营业时间",
-            "url": "https://www.kiddyland.co.jp/shoplist/kyoto_kawaramachi/"
-          },
-          {
-            "label": "京都店预约日程",
-            "url": "https://chiikatsu-map.com/spot/chiikawaland-kyoto/"
+            "label": "Kiddy Land｜发售公告",
+            "url": "https://www.kiddyland.co.jp/event/202612hellokitty_winterribbon/"
           }
         ],
         "checkedAt": "2026-12-07"
@@ -681,13 +671,7 @@
       "shoppingQuest": {
         "hours": "1F、2F 商品区 10:00–18:00；1F 外带 10:30–17:30。",
         "dates": "12/11 · 顺路",
-        "routeNote": "锦市场 Chiikawa 卡斯特拉店开业期采用预约制；旅行日期抽签已于11/28截止为参考，勿为此专程。",
-        "sources": [
-          {
-            "label": "Chiikawa 开业公告入口",
-            "url": "https://www.chiikawamogumogu.jp/"
-          }
-        ],
+        "routeNote": "逛锦市场时顺路看史努比周边和外带甜点。",
         "checkedAt": "2026-12-07"
       }
     },
@@ -716,48 +700,46 @@
       }
     },
     {
-      "id": "chiikawa-fushimi",
-      "name": "Chiikawa 伏见店",
-      "japaneseName": "ちいかわもぐもぐ本舗 京都伏見店",
-      "city": "京都",
-      "region": "伏见稻荷",
+      "id": "lucua-south-characters",
+      "name": "LUCUA SOUTH｜JOJO 与角色周边",
+      "japaneseName": "ルクア サウス LUCUAキャラクターズワールド",
+      "city": "大阪",
+      "region": "梅田／JR 大阪站",
       "category": "购物",
-      "address": "京都市伏見区深草稲荷中之町46-1",
-      "officialUrl": "https://www.chiikawamogumogu.jp/stores/fushimi/",
-      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%E3%82%82%E3%81%90%E3%82%82%E3%81%90%E6%9C%AC%E8%88%97%20%E4%BA%AC%E9%83%BD%E4%BC%8F%E8%A6%8B%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%B8%82%E4%BC%8F%E8%A6%8B%E5%8C%BA%E6%B7%B1%E8%8D%89%E7%A8%B2%E8%8D%B7%E4%B8%AD%E4%B9%8B%E7%94%BA46-1",
-      "note": "三周年舞妓挂件，另可找伏见稻荷狐狸造型、刺绣包、饼干。",
+      "address": "大阪府大阪市北区梅田3-1-1 ルクア サウス 10–13F",
+      "officialUrl": "https://www.lucua.jp/special/south-open/",
+      "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%AB%E3%82%AF%E3%82%A2%20%E3%82%B5%E3%82%A6%E3%82%B9%20%E5%A4%A7%E9%98%AA%E9%A7%85%20%E6%A2%85%E7%94%B03-1-1",
+      "note": "10F JOJO，11F EVA、Sanrio Hello Stage，13F 宝可梦中心与 Nintendo OSAKA。",
       "shoppingQuest": {
-        "hours": "09:30–17:30。周六须预先取得 LINE 电子入店券。",
-        "dates": "12/12 · 有券才去",
-        "routeNote": "12/11 20:00 JST（北京时间 19:00）开始放 12/12 的先到先得名额，支持异地领取。用申请手机出示电子券。",
-        "priority": "需 LINE 电子入店券",
+        "hours": "角色楼层一般 10:00–20:00。",
+        "dates": "12/14 · 梅田喝啤酒前后顺路",
+        "routeNote": "当日楼层限流，JOJO 12/14 起按商场当天入场方式，店头也可能再控流。能顺手进再逛，等候久就去友都八喜或心斋桥。",
         "products": [
           {
-            "name": "伏见三周年舞妓造型挂件",
-            "japaneseName": "ちいかわもぐもぐ本舗 舞妓さんなみんなのマスコット",
-            "priceReference": "约 ¥2,530／只",
-            "notes": "11/13 推出，商品库存待确认。",
-            "priority": "重点",
+            "name": "JOJO 原作全明星亚克力钥匙扣",
+            "japaneseName": "オールスターアクリルキーホルダー",
+            "priceReference": "¥990／个",
+            "notes": "12/4 发售，首批全 100 款。",
             "sources": [
               {
-                "label": "官方三周年商品公告",
-                "url": "https://www.chiikawamogumogu.jp/products/product-2649/"
+                "label": "万代南梦宫｜100 款商品图",
+                "url": "https://bandainamco-am.co.jp/official_shop/jojo/osaka/news/information/notice_20261017.html"
               }
             ]
           }
         ],
         "sources": [
           {
-            "label": "官方入店规则及 LINE",
-            "url": "https://www.chiikawamogumogu.jp/2026/10/23/post-2472/"
+            "label": "LUCUA SOUTH｜当日楼层状态",
+            "url": "https://www.lucua.jp/south-entry/"
           },
           {
-            "label": "周末电子券公告",
-            "url": "https://t.co/0NAHwYzGUw"
+            "label": "JOJO 大阪｜入店公告",
+            "url": "https://bandainamco-am.co.jp/official_shop/jojo/osaka/news/information/notice_20261028.html"
           },
           {
-            "label": "官方 LINE 领券",
-            "url": "https://lin.ee/Di0FUyj"
+            "label": "Sanrio Hello Stage 大阪｜店铺",
+            "url": "https://stores.sanrio.co.jp/8868100"
           }
         ],
         "checkedAt": "2026-12-07"
@@ -775,18 +757,17 @@
       "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%AA%E3%83%BC%E3%82%B5%E3%82%AB%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E6%A2%85%E7%94%B03-1-1%20%E3%83%AB%E3%82%AF%E3%82%A2%20%E3%82%B5%E3%82%A6%E3%82%B9%2013F",
       "note": "波加曼及皮卡丘周边。",
       "shoppingQuest": {
-        "hours": "10:00–20:00。12/14 官方日历列有楼层入场券。",
+        "hours": "10:00–20:00。",
         "dates": "12/14 · 梅田顺路",
-        "routeNote": "目的地为 LUCUA SOUTH 13F。12/14 当天 08:00 JST（北京时间 07:00）起可领角色楼层的 Airウェイト 电子券。核对当天是否另有宝可梦门店券。",
+        "routeNote": "12/14 梅田顺路。LUCUA SOUTH 角色楼层当日限流，能顺手进就一起逛。",
         "priority": "优先找波加曼",
         "products": [
           {
             "name": "波加曼精灵球发声玩具（册那）",
             "japaneseName": "ぴょこぷにゅ ポッチャマ",
             "priceReference": "官方标价 ¥2,200",
-            "notes": "打开球会弹出发声，触碰有反应。实体库存待确认。",
+            "notes": "开球弹出、触碰发声。12/7 查到 Bic 门店库存表无货，友都八喜线上显示本批售完，京都和梅田店头现货未确认。顺路时用 JAN 问。",
             "JAN": "4904810075837",
-            "onlinePrice": "Bic 线上 ¥1,760；乐天线上 ¥2,035（参考）",
             "priority": "重点",
             "copy": "ぴょこぷにゅ ポッチャマはありますか？ JAN：4904810075837",
             "sources": [
@@ -799,12 +780,12 @@
                 "url": "https://www.pokemoncenter-online.com/4904810075837.html"
               },
               {
-                "label": "Bic 线上参考",
-                "url": "https://www.biccamera.com/bc/item/15161107/"
+                "label": "友都八喜｜该款商品页",
+                "url": "https://www.yodobashi.com/product/100000001009920766/"
               },
               {
-                "label": "乐天线上参考",
-                "url": "https://books.rakuten.co.jp/rb/18661022/"
+                "label": "Bic Camera｜该款门店库存",
+                "url": "https://www.biccamera.com/bc/tenpo/SfrBcToriokiList.jsp?GOODS_NO=15161107"
               }
             ]
           },
@@ -817,12 +798,8 @@
         ],
         "sources": [
           {
-            "label": "12/14 楼层入场日历",
-            "url": "https://www.lucua.jp/south-entry/#lp-characters-calendar"
-          },
-          {
-            "label": "Airウェイト 领券",
-            "url": "https://airwait.jp/WCSP/storeDetail/?storeNo=AKR5096436128"
+            "label": "LUCUA SOUTH｜当日楼层状态",
+            "url": "https://www.lucua.jp/south-entry/"
           }
         ],
         "checkedAt": "2026-12-07"
@@ -848,9 +825,8 @@
             "name": "波加曼精灵球发声玩具（册那）",
             "japaneseName": "ぴょこぷにゅ ポッチャマ",
             "priceReference": "官方标价 ¥2,200",
-            "notes": "打开球会弹出发声，触碰有反应。实体库存待确认。",
+            "notes": "开球弹出、触碰发声。12/7 查到 Bic 门店库存表无货，友都八喜线上显示本批售完，京都和梅田店头现货未确认。顺路时用 JAN 问。",
             "JAN": "4904810075837",
-            "onlinePrice": "Bic 线上 ¥1,760；乐天线上 ¥2,035（参考）",
             "priority": "重点",
             "copy": "ぴょこぷにゅ ポッチャマはありますか？ JAN：4904810075837",
             "sources": [
@@ -863,12 +839,12 @@
                 "url": "https://www.pokemoncenter-online.com/4904810075837.html"
               },
               {
-                "label": "Bic 线上参考",
-                "url": "https://www.biccamera.com/bc/item/15161107/"
+                "label": "友都八喜｜该款商品页",
+                "url": "https://www.yodobashi.com/product/100000001009920766/"
               },
               {
-                "label": "乐天线上参考",
-                "url": "https://books.rakuten.co.jp/rb/18661022/"
+                "label": "Bic Camera｜该款门店库存",
+                "url": "https://www.biccamera.com/bc/tenpo/SfrBcToriokiList.jsp?GOODS_NO=15161107"
               }
             ]
           }
@@ -886,19 +862,30 @@
       "address": "大丸心斎橋店 本館9F",
       "officialUrl": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-osakadx",
       "mapSearchUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%82%AA%E3%83%BC%E3%82%B5%E3%82%ABDX%20%E5%A4%A7%E4%B8%B8%E5%BF%83%E6%96%8E%E6%A9%8B%E5%BA%97%20%E6%9C%AC%E9%A4%A89F",
-      "note": "波加曼及皮卡丘周边。",
+      "note": "波加曼、皮卡丘和 12/12 开卖的 POKÉMON NOCTURNE 夜行系列。",
       "shoppingQuest": {
-        "hours": "10:00–20:00，大丸心斋桥本馆 9F。咖啡厅单独预约。",
+        "hours": "10:00–20:00，大丸心斋桥本馆 9F。",
         "dates": "12/14 · 备选",
-        "routeNote": "梅田店不合适且顺路才去。",
+        "routeNote": "12/14 到心斋桥时顺路看新品，同层还有卡比周边店。",
         "products": [
+          {
+            "name": "夜行宝可梦小物",
+            "japaneseName": "POKÉMON NOCTURNE",
+            "priceReference": "金属钥匙扣 ¥825、月亮伊布戒指 ¥1,430、谜拟丘笔筒 ¥3,300",
+            "notes": "12/12 店头发售，12/14 按到店库存看。",
+            "sources": [
+              {
+                "label": "宝可梦官方｜商品图和标价",
+                "url": "https://www.pokemon.co.jp/goods/2026/12/261204_go01.html"
+              }
+            ]
+          },
           {
             "name": "波加曼精灵球发声玩具（册那）",
             "japaneseName": "ぴょこぷにゅ ポッチャマ",
             "priceReference": "官方标价 ¥2,200",
-            "notes": "打开球会弹出发声，触碰有反应。实体库存待确认。",
+            "notes": "开球弹出、触碰发声。12/7 查到 Bic 门店库存表无货，友都八喜线上显示本批售完，京都和梅田店头现货未确认。顺路时用 JAN 问。",
             "JAN": "4904810075837",
-            "onlinePrice": "Bic 线上 ¥1,760；乐天线上 ¥2,035（参考）",
             "priority": "重点",
             "copy": "ぴょこぷにゅ ポッチャマはありますか？ JAN：4904810075837",
             "sources": [
@@ -911,12 +898,12 @@
                 "url": "https://www.pokemoncenter-online.com/4904810075837.html"
               },
               {
-                "label": "Bic 线上参考",
-                "url": "https://www.biccamera.com/bc/item/15161107/"
+                "label": "友都八喜｜该款商品页",
+                "url": "https://www.yodobashi.com/product/100000001009920766/"
               },
               {
-                "label": "乐天线上参考",
-                "url": "https://books.rakuten.co.jp/rb/18661022/"
+                "label": "Bic Camera｜该款门店库存",
+                "url": "https://www.biccamera.com/bc/tenpo/SfrBcToriokiList.jsp?GOODS_NO=15161107"
               }
             ]
           },
