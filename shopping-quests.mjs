@@ -1,5 +1,6 @@
 import {showTripPane} from './trip-panes.mjs';
 import {ATTRACTION_VISITS, renderAttractionVisit} from './attraction-visits.mjs?v=20261201';
+import './osaka-shops.mjs';
 
 const list = document.querySelector('#shoppingQuestList');
 const status = document.querySelector('#shoppingQuestStatus');
