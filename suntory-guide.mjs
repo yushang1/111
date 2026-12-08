@@ -54,13 +54,13 @@ export function suntoryPlan(booking) {
   const target = cutoff - 30;
   // Reserve half an hour for the walk from the stop, payment and check-in.
   // The first service may be dropped on special-event days.
-  const bus = outbound.findLast(([,arrival]) => minutes(arrival) <= target);
+  const bus = [...outbound].reverse().find(([,arrival]) => minutes(arrival) <= target);
   const stationTarget = bus ? minutes(bus[0]) - 20 : null;
   const returnBus = booking.endTime ? inbound.find(([departure]) => minutes(departure) >= minutes(booking.endTime) + 15) : null;
   const laterBus = bus ? outbound[outbound.indexOf(bus) + 1] : null;
   const laterBuffer = laterBus ? cutoff - minutes(laterBus[1]) : 0;
   return {
-    hotelTime: stationTarget === null ? '' : clockTime(stationTarget - 60),
+    hotelTime: stationTarget === null ? '' : clockTime(stationTarget - 70),
     stationTime: stationTarget === null ? '' : clockTime(stationTarget),
     arrivalTarget: clockTime(target),
     bus,
@@ -168,7 +168,7 @@ function renderGuide(booking,place,places,reference) {
   const factory = `${place?.japaneseName || 'サントリー〈天然水のビール工場〉京都'} ${factoryAddress}`;
   const gate = place?.gate?.name || 'サントリー京都ビール工場 正門';
   const gateQuery = `${gate} ${factoryAddress}`;
-  const gateLink = place?.gate?.mapUrl || place?.mapSearchUrl || mapSearch(gateQuery);
+  const gateLink = mapSearch(gateQuery);
   const paymentNotice = place?.ticket?.sources?.find(source=>source.kind==='special-tasting')?.url;
   const dateQuery = booking.date ? `?date=${booking.date.replaceAll('-','')}` : '';
   const bus = plan.bus;
@@ -185,34 +185,45 @@ function renderGuide(booking,place,places,reference) {
       ${booking.payment ? `<p class="suntory-small">同类特饮公告写明事前付款，请核对确认单。${paymentNotice ? online(paymentNotice,'官方公告') : ''}</p>` : ''}
       <div class="suntory-actions"><a href="#suntoryStop" data-suntory-jump>找站点</a><a href="#suntoryFallback" data-suntory-jump>满员／误车</a><a href="#suntoryPhrases" data-suntory-jump>日文求助</a>${online(notices,'当天公告')}</div>
     </section>
-    <p class="suntory-offline"><strong id="suntoryNetwork"></strong> · 首次联网加载后，路线、时刻摘录、场景照片和日文卡可离线查看。带 ↗ 的链接需联网。</p>
+    <p class="suntory-offline"><strong id="suntoryNetwork"></strong> · 带 ↗ 的是外部网站。遇到权限提示可直接看下面的路线、时刻和日文卡。照片需提前加载。</p>
+    ${plan.datedRail&&booking.time==='14:35'?`<section class="suntory-fallback" aria-label="不用打开外链的乘车卡">
+<h3>12/12 乘车卡 · 截图留存</h3>
+<p><b>11:50 出酒店</b>　先还自行车。梅小路京都西 1 番 → 京都，坐 1 站。已在京都站就从下一步开始。</p>
+<p><b>京都站 5 番</b>　JR 京都線 A，往大阪。12:39 加古川行 → 12:50 長岡京。错过坐 12:54 網干行 → 13:05 到。别上新快速。</p>
+<p><b>西口 1 号站牌</b>　出闸跟「西口 → バス」。13:20 免费车 → 13:30 到厂。先问司机，别上普通公交。</p>
+<div class="suntory-actions">${phrase('给司机看 · 是这辆吗？','このバスはサントリーのビール工場に行きますか？',factory)}</div>
+<p><b>满员或错过就打车</b>　不要等 14:10。给司机看下面这句。</p>
+<p lang="ja">サントリー京都ビール工場の正門までお願いします。府道204号沿いです。<br>京都府長岡京市調子3-1-1</p>
+<p><b>14:35 预约</b>　下车找「受付」，出示确认单。16:05 结束，16:20 前排队，16:30 回程 → 16:40 JR 長岡京駅。</p>
+<div class="suntory-actions">${phrase('签到并问回程站点','14時35分の見学を予約しています。受付はどちらですか？ 帰りの16時30分のバス乗り場も教えてください。',factory)}</div>
+<p>可能迟到请联系工厂 <a href="tel:0759522020">075-952-2020</a>。接驳为常规表，现场调整优先。</p></section>`:''}
     <section aria-labelledby="suntoryOutbound">
       <h3 id="suntoryOutbound">去程与回程</h3>
       <ol class="suntory-steps">
         ${row(plan.hotelTime,'建议出发','酒店 → 梅小路京都西站',`<strong>京都梅小路皇家花园酒店</strong><br><span lang="ja">${hotel}</span><br><span lang="ja">〒600-8835 京都府京都市下京区観喜寺町9-3</span><br>步行约 1 分钟到 <strong>梅小路京都西站</strong><br><span lang="ja">${umekoji} · 京都府京都市下京区観喜寺町3番地</span>`, `
-          <p>在 <strong lang="ja">中央改札口</strong> 刷交通卡进站，上 2 楼找 <strong lang="ja">1番のりば・京都方面</strong>。搭 JR 嵯峨野线（Google Maps 可显示为「山阴本线」），坐 <strong>1 站</strong>到京都。${plan.datedRail?'计划 <strong>12:17 发 → 12:20 到</strong>。':''}</p>
+          <p>在 <strong lang="ja">中央改札口</strong> 刷交通卡进站，上 2 楼找 <strong lang="ja">1番のりば・京都方面</strong>。搭 JR 嵯峨野线（Google Maps 可显示为「山阴本线」），坐 <strong>1 站</strong>到京都。${plan.datedRail?'到站就坐下一班停京都的普通车，不必等到 12:17。目标 12:25 前到京都换乘区。':''}</p>
           <div class="suntory-actions">${online(directions(hotel,umekoji,'walking'),'酒店到车站')}${online(umekojiMap,'JR 官方站内图')}</div>
           <details class="suntory-details"><summary>看入口、闸机和站台照片</summary><div class="suntory-photos">${photo('umekoji-entrance')}${photo('umekoji-gates')}${photo('umekoji-platform')}</div></details>`)}
-        ${row(plan.datedRail?'12:20':'','站内换乘','京都站换乘',`<strong>留在 JR 在来线付费区内</strong>，不用出站，也不用再刷交通卡。顺着 <strong lang="ja">JR京都線（A）／新大阪・大阪方面</strong> 的指示牌走。${plan.datedRail?'原计划 <strong>5 号站台</strong>，实际站台以当天发车屏为准。':'站台以当天发车屏为准。'}`,`
+        ${row(plan.datedRail?'12:20':'','站内换乘','京都站换乘',`<strong>留在 JR 在来线付费区内</strong>，不用出站，也不用再刷交通卡。顺着 <strong lang="ja">JR京都線（A）／新大阪・大阪方面</strong> 的指示牌走。${plan.datedRail?'跟「のりかえ」走站内通道，找 <strong>5 番のりば</strong>，不要走向「出口」「新幹線」「近鉄」，实际站台以当天发车屏为准。':'站台以当天发车屏为准。'}`,`
           <div class="suntory-actions">${online(kyotoMap,'京都站官方站内图')}${online(kyotoMapPdf,'放大看官方 PDF')}${online(kyotoMap3d,'官方 3D 换乘图')}</div>
           <details class="suntory-details"><summary>看换乘指示牌和发车屏</summary><div class="suntory-photos">${photo('kyoto-transfer')}${photo('kyoto-departures')}</div></details>`)}
-        ${row(plan.datedRail?'12:39':'','计划发车','京都站 → 长冈京站',`搭 JR 京都线（Google Maps 可显示为「东海道本线」），往大阪方向。选停靠 <strong lang="ja">長岡京</strong> 的普通或快速。<strong>新快速不停长冈京。</strong>${plan.datedRail?'计划 <strong>12:50 到</strong>。':''}`,`
+        ${row(plan.datedRail?'12:39':'','计划发车','京都站 → 长冈京站',`搭 JR 京都线（Google Maps 可显示为「东海道本线」），往大阪方向。选停靠 <strong lang="ja">長岡京</strong> 的普通或快速。<strong>新快速不停长冈京。</strong>${plan.datedRail?'认 <strong>12:39 加古川行</strong>，普通车厢。西大路 → 桂川 → 向日町 → <b>長岡京</b>，第 4 站 12:50 下。':''}`,`
           <p>普通列车坐 <strong>4 站</strong><br><span lang="ja">京都 → 西大路 → 桂川 → 向日町 → 長岡京</span></p>`)}
         ${row(plan.stationTime ? `≤ ${plan.stationTime}` : '', '目标到站','长冈京站刷卡出站','用进站时的同一张交通卡刷卡出站，顺着 <strong lang="ja">西口</strong> 去 <strong lang="ja">西口バスターミナル 1番のりば</strong>。' + '<br><a href="#suntoryStop" data-suntory-jump>看西口和乘车点指引</a>')}
         ${row(bus?.[0],'常规表 · 去程','西口巴士总站 1 号点','免费接驳，先到先上。' + (bus ? `如按常规运行，预计 ${bus[1]} 到厂。` : '请按当日安排选择接驳或备用交通。'))}
-        ${row(bus?.[1],'表定到厂','到工厂正门后去受付','预留付款和登记时间，出示预约确认单。')}
+        ${row(bus?.[1],'表定到厂','到工厂正门后去受付','跟「見学受付」或问工作人员。出示预约确认单、姓名和付款记录，问清集合处、返程上车点。到得早就先问何时能登记。')}
         ${row(`${booking.time || ''}${end}`,bookingStatus,'参观与试饮','返程上车点可在登记时一并确认。')}
-        ${row(back?.[0],'常规表 · 回程','工厂 → JR 长冈京站',back ? `计划搭乘，预计 ${back[1]} 到站。到厂后问当天是否运行。` : '按实际结束时间确认返程班次。没有合适班次时，走到阪急站或请工厂叫车。')}
+        ${row(back?.[0],'常规表 · 回程','工厂 → JR 长冈京站',back ? `16:05 结束后先确认乘车处，16:20 前去排队，预计 ${back[1]} 到站。若满员，请前台叫出租车去 JR 長岡京駅。` : '按实际结束时间确认返程班次。没有合适班次时，走到阪急站或请工厂叫车。')}
       </ol>
-      ${plan.datedRail ? '<p class="suntory-small">JR 备选为 12:31 梅小路京都西 → 12:34 京都，再搭 12:54 京都 → 13:05 长冈京。到站后确认来得及走到接驳点。</p>' : ''}
-      <p class="suntory-small">${plan.datedRail ? `JR 时刻按 ${date} 西日本旅客铁道公布的当日表核对。` : 'JR 班次与站台待按预约日期核对。'}12/7 已核对三得利官网现行常规表。出发前看工厂公告，错过或满员时优先从长冈京西口打车。</p>
-      <div class="suntory-actions">${online(`${jr}station-timetable/11141055002${dateQuery}`,'梅小路京都西时刻')}${online(`${jr}station-timetable/2784011001${dateQuery}`,'京都站时刻')}${online(jrInfo,'JR 实时运行')}</div>
+      ${plan.datedRail ? '<p class="suntory-small">错过 12:39，跳过 12:45 新快速。5 号站台 12:54 網干行 → 13:05 長岡京。只剩 15 分钟，直接去西口 1 号站牌。</p>' : ''}
+      <p class="suntory-small">${plan.datedRail ? `京都 → 長岡京按 ${date} JR 当日表核对，梅小路出发看现场屏。` : 'JR 班次与站台待按预约日期核对。'}12/9 已核对三得利官网现行常规表。出发前看工厂公告，错过或满员时优先从长冈京西口打车。</p>
+      <div class="suntory-actions">${online(umekojiMap,'梅小路站内图与时刻入口')}${online(`${jr}station-timetable/2784011001${dateQuery}`,'京都站时刻')}${online(jrInfo,'JR 实时运行')}</div>
     </section>
     <section id="suntoryFallback" class="suntory-fallback" tabindex="-1" aria-labelledby="suntoryFallbackTitle">
       <h3 id="suntoryFallbackTitle">赶不上接驳时</h3>
       <p><strong>${booking.status==='confirmed'&&booking.time?`先看能否在 ${time} 前付款（如适用）并完成登记。`:'先按确认单的到场要求倒推。'}</strong> 把等车、路上和办手续的时间都算进去。</p>
       <dl class="suntory-decisions">
-        <dt>满员／错过</dt><dd>${next ? `常规表的下一班 ${next[0]}，表定 ${next[1]} 到厂，只剩 ${plan.laterBuffer} 分钟。只有确认运行、能上车且赶得及登记才等。` : '先问下一班实际发车时间和能否上车。'}信息不明或时间紧，去西口出租车点。</dd>
+        <dt>满员／错过</dt><dd>${next ? `常规表的下一班 ${next[0]}，表定 ${next[1]} 到厂，只剩 ${plan.laterBuffer} 分钟。不建议等这班。` : '先问下一班实际发车时间和能否上车。'}错过或满员就去西口打车，给司机看下方正门地址。</dd>
         <dt>临时换站台／换乘车点</dt><dd>看现场电子屏、公告或问站员；以当日指示为准。接驳停运时直接换出租车，尚未到长冈京可比较阪急方案。</dd>
         <dt>断网</dt><dd>对照站名、指示牌和离线照片，出示下方日文卡。无法确认还有接驳时，按出租车或已到阪急站后的步行路线走。</dd>
         <dt>可能迟到</dt><dd>尽快联系工厂，确认最晚受付时间和能否参加。日本时间 9:30–17:00 可致电 <a href="tel:${phone}">${phone}</a>。</dd>
@@ -237,7 +248,7 @@ function renderGuide(booking,place,places,reference) {
     <details class="suntory-details">
       <summary>三得利常规接驳表 · 日本时间</summary>
       <div class="suntory-tables">${timetable('长冈京站发','工厂到',outbound)}${timetable('工厂发','长冈京站到',inbound)}</div>
-      <p class="suntory-small">12/7 核对官网现行常规表。夕暮体验日取消首班往返并有特班；运营可能临时调整。</p>
+      <p class="suntory-small">12/9 核对官网现行常规表。夕暮体验日取消首班往返并有特班；运营可能临时调整。</p>
       <div class="suntory-actions">${online(busPdf,'三得利官方交通 PDF')}${online(notices,'核对当天公告')}</div>
     </details>
     <details class="suntory-details">
@@ -255,8 +266,21 @@ export function openSuntoryGuide(booking,place,places=[],{reference=false}={}) {
   const dialog = document.querySelector('#suntoryDialog');
   const content = document.querySelector('#suntoryContent');
   content.innerHTML = renderGuide(booking,place,places,reference);
+  const spare=document.createElement('details');
+  spare.className='suntory-details';
+  spare.innerHTML='<summary>外链报权限错误？展开复制网址</summary><p>长按下方网址复制到浏览器地址栏。若仍拒绝访问，用本页乘车卡。地图可直接搜「JR長岡京駅 西口」。</p>';
+  const known=new Set();
+  for(const a of content.querySelectorAll('a[href^="https://"]')){
+    if(known.has(a.href)||/commons.wikimedia|creativecommons/.test(a.hostname))continue;
+    known.add(a.href);
+    const label=document.createElement('label'),field=document.createElement('input');
+    label.textContent=a.textContent.replace('↗','');field.readOnly=true;field.value=a.href;
+    field.style.cssText='display:block;width:100%;box-sizing:border-box;font-size:16px;margin:4px 0 12px;padding:9px';
+    field.onclick=()=>field.select();label.append(field);spare.append(label);
+  }
+  content.querySelector('.suntory-offline').after(spare);
   const network = content.querySelector('#suntoryNetwork');
-  const updateNetwork = () => { network.textContent = navigator.onLine ? '离线指引' : '手机已离线'; };
+  const updateNetwork = () => { network.textContent = navigator.onLine ? '站内指引' : '手机已离线'; };
   const networkListeners = new AbortController();
   for (const event of ['online','offline']) window.addEventListener(event,updateNetwork,{signal:networkListeners.signal});
   dialog.addEventListener('close',()=>networkListeners.abort(),{once:true});
@@ -267,7 +291,7 @@ export function openSuntoryGuide(booking,place,places=[],{reference=false}={}) {
       event.preventDefault();
       const target = document.getElementById(jump.hash.slice(1));
       if(target instanceof HTMLDetailsElement)target.open=true;
-      target.focus();
+      target.focus();target.scrollIntoView({block:"start"});
     }
     const key = event.target.closest('[data-photo]')?.dataset.photo;
     if (!key) return;
