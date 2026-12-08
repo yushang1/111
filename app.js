@@ -272,8 +272,8 @@ function setup(){
   bind();renderNearby();renderSaved();renderJourney();startMap();
 }
 function bind(){
-  $('#nearbyCity').addEventListener('change',event=>{resetNearbyArea(event.target.value);renderNearby(true);centerOnPosition()});
-  $('#areaQuery').addEventListener('input',()=>{const anchor=selectedAnchor();if(anchor){state.nearbyCity=anchor.city;$('#nearbyCity').value=anchor.city}state.nearbyLimit=12;renderNearby(true)});
+  $('#nearbyCity').addEventListener('change',event=>{cancelGps();resetNearbyArea(event.target.value);renderNearby(true);centerOnPosition()});
+  $('#areaQuery').addEventListener('input',()=>{cancelGps();state.selectedId=null;$('#viewportFilter').checked=false;const anchor=selectedAnchor();if(anchor){if(!Number($('#radius').value))$('#radius').value='2';state.nearbyCity=anchor.city;$('#nearbyCity').value=anchor.city}state.nearbyLimit=12;renderNearby(true)});
   $('#nearbyCategories').addEventListener('click',event=>{
     const button=event.target.closest('button[data-category]');
     if(!button)return;
@@ -364,10 +364,10 @@ function renderNearby(fit=false){
   const point=referencePosition();
   $('#radius').disabled=!point;
   if(!point)$('#radius').value='0';
-  if(state.position){
-    $('#locationStatus').textContent=selectedAnchor() ? '按所选车站或街区计算直线距离。' :
-      point ? gpsLabel() : '正在浏览'+state.nearbyCity+'。输入当地车站或街区可按距离筛选。';
-  }
+  const anchor=selectedAnchor();
+  if(!state.position||point!==state.position)state.map?.clearLocation?.();
+  $('#locationStatus').textContent=anchor?'按'+anchor.name+'计算直线距离，非手机位置。':
+    point?gpsLabel():gpsNotice||'手动浏览 · 可输入京都站、近铁奈良站、梅田或临空城站。';
   const nearby=filteredNearby(base);
   const items=mealQuery?preferWalkIn(nearby):nearby;let shown=items.slice(0,state.nearbyLimit);
   const selected=items.find(p=>p.id===state.selectedId);if(selected&&!shown.includes(selected))shown=[selected,...shown.slice(0,-1)];
@@ -443,7 +443,7 @@ function handleCardAction(event){
   const button=event.target.closest('[data-action]');if(!button)return;
   const place=state.data.places.find(p=>p.id===button.closest('[data-id]')?.dataset.id);if(!place)return;
   const action=button.dataset.action;
-  if(action==='detail'){state.selectedId=place.id;state.map?.update(nearbyBase(),{selectedId:place.id});showDetail(place)}
+  if(action==='detail'){state.selectedId=place.id;renderNearby();showDetail(place)}
   if(action==='ticket'){showDetail(place,true)}
   if(action==='food'){showDetail(place,false,true)}
   if(action==='focus'){
@@ -502,7 +502,10 @@ async function startMap(){
     $('#mapFallback').hidden=true;$('#viewportFilter').disabled=false;renderNearby(true);renderSaved();centerOnPosition();
   }catch{mapFailure('地图暂时没能载入，可以重试；收藏列表和 Google 导航仍可使用。')}
 }
-let gpsSerial=0,gpsTimer,gpsExpiry;
+let gpsSerial=0,gpsTimer,gpsExpiry,gpsNotice='',gpsRadius='0';
+function cancelGps(){
+  ++gpsSerial;clearTimeout(gpsTimer);gpsNotice='';gpsRadius='0';
+}
 function gpsLabel(){
   const p=state.position;
   const time=new Date(p.at).toTimeString().slice(0,8);
@@ -510,12 +513,13 @@ function gpsLabel(){
   return '已定位 · '+(state.positionCity||'远离收录地点')+' · '+time+'（手机时间） · '+acc+(p.accuracy>200?'，误差较大，请到室外重试。':'。移动后请重新定位，5 分钟后失效。');
 }
 function dropFix(message){
+  gpsNotice=message;
   clearTimeout(gpsExpiry);
   state.position=null;
   state.positionCity=null;
   state.map?.clearLocation?.();
   renderNearby();renderSaved();
-  $('#locationStatus').textContent=message;
+  if(selectedAnchor())$('#locationStatus').textContent=message+' 仍按'+selectedAnchor().name+'计算距离。';
 }
 function expireFix(){
   if(state.position&&Date.now()-state.position.at>=300000)dropFix('位置已超过 5 分钟，请重新定位。');
@@ -523,6 +527,7 @@ function expireFix(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)expireFix()});
 window.addEventListener('pageshow',expireFix);
 function locate(){
+  if(!$('#radius').disabled)gpsRadius=$('#radius').value;
   const ticket=++gpsSerial;
   clearTimeout(gpsTimer);
   const button=$('#locateBtn');
@@ -545,10 +550,11 @@ function locate(){
       const point={lat:c.latitude,lng:c.longitude,accuracy:c.accuracy,at};
       if(!hasCoordinate({coordinate:point})||Date.now()-at>30000){fail({code:3});return}
       if(!finish())return;
-      state.position=point;
+      gpsNotice='';state.position=point;
       const closest=orderedPlaces(state.data.browsePlaces.filter(hasCoordinate),point)[0];
       state.positionCity=closest&&distanceKm(point,closest.coordinate)<80?closest.city:null;
       resetNearbyArea(state.positionCity||'all');
+      $('#radius').value=gpsRadius;
       gpsExpiry=setTimeout(expireFix,300001-(Date.now()-at));
       renderNearby();renderSaved();centerOnPosition();
     },fail,{enableHighAccuracy:true,timeout:15000,maximumAge:0});
@@ -602,4 +608,5 @@ document.querySelectorAll('.bottom-nav button').forEach(btn=>btn.addEventListene
 $('#restoreInput').addEventListener('change',restoreBackup);
 setupTrip();
 const rinkuPlaces=[{"id":"rinku-premium-outlets","name":"Rinku Premium Outlets","japaneseName":"りんくうプレミアム・アウトレット","city":"大阪","region":"临空城","category":"购物","address":"大阪府泉佐野市りんくう往来南3-28","officialUrl":"https://www.premiumoutlets.co.jp/rinku/information/info216.html","mapSearchUrl":"https://www.google.com/maps/search/?api=1&query=%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%B3%89%E4%BD%90%E9%87%8E%E5%B8%82%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E5%BE%80%E6%9D%A5%E5%8D%973-28","note":"运动品牌、户外装备、服饰、鞋履。","sourceLabel":"临空城购物","sourceUrl":"https://www.navitime.co.jp/poi?spot=02301-1900671","coordinate":{"lat":34.406717,"lng":135.295406,"sourceUrl":"https://www.navitime.co.jp/poi?spot=02301-1900671","precision":"设施参考点"},"coordinateStatus":"设施参考点，入口以现场为准。"},{"id":"rinku-mega-trial","name":"MEGA CENTER TRIAL 临空城店","japaneseName":"メガセンタートライアル りんくうタウン店","city":"大阪","region":"临空城","category":"购物","address":"大阪府泉佐野市りんくう往来北1-10","officialUrl":"https://www.trial-net.co.jp/shops/319/","mapSearchUrl":"https://www.google.com/maps/search/?api=1&query=%E3%83%A1%E3%82%AC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%88%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%AB%20%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%82%BF%E3%82%A6%E3%83%B3%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%B3%89%E4%BD%90%E9%87%8E%E5%B8%82%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E5%BE%80%E6%9D%A5%E5%8C%971-10","note":"食品、伴手礼和日用品。","sourceLabel":"临空城购物","sourceUrl":"https://mapfan.com/spots/SC5AQ%2CFFDD%2CNE","coordinate":{"lat":34.4134967,"lng":135.3006857,"sourceUrl":"https://mapfan.com/spots/SC5AQ%2CFFDD%2CNE","precision":"设施参考点"},"coordinateStatus":"设施参考点，入口以现场为准。"},{"name":"临空城 Seacle 购物中心","japaneseName":"りんくうプレジャータウンシークル","city":"大阪","region":"临空城","category":"购物","id":"rinku-seacle","mapSearchUrl":"https://www.google.com/maps/search/?api=1&query=%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%83%97%E3%83%AC%E3%82%B8%E3%83%A3%E3%83%BC%E3%82%BF%E3%82%A6%E3%83%B3%E3%82%B7%E3%83%BC%E3%82%AF%E3%83%AB","note":"临空城站旁，按商场名称导航。","sourceLabel":"临空城购物","sourceUrl":"https://mapfan.com/spots/SAY5%2C0EI%2CVVF6T","coordinate":{"lat":34.4093443,"lng":135.2978959,"sourceUrl":"https://mapfan.com/spots/SAY5%2C0EI%2CVVF6T","precision":"设施参考点"},"coordinateStatus":"设施参考点，入口以现场为准。"}];
-fetch('places.json?v=p1-final-20261201',{cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('data');return response.json()}).then(data=>{const places=[...data.places.map(applyVerifiedFoodAddress),...ADDITIONAL_ATTRACTIONS,...ADDITIONAL_FOOD_PLACES,...rinkuPlaces];const shrine=places.find(p=>p.city==="奈良"&&p.name==="冰室神社");if(shrine&&!shrine.coordinate){shrine.coordinate={lat:34.684517,lng:135.837878,sourceUrl:"https://geoshape.ex.nii.ac.jp/nrct-poi/resource/30/300000265600.html"};shrine.coordinateStatus="神社参考点"}const browsePlaces=places.filter(place=>place.category!=='住宿');state.data={...data,places,browsePlaces,count:browsePlaces.length,coordinateCount:browsePlaces.filter(hasCoordinate).length};setup()}).catch(()=>{$('#nearbyList').innerHTML='<div class="privacy-card">地点数据加载失败，请稍后重新打开。</div>'});
+fetch('places.json?v=p1-final-20261201',{cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('data');return response.json()}).then(data=>{const places=[...data.places.map(applyVerifiedFoodAddress),...ADDITIONAL_ATTRACTIONS,...ADDITIONAL_FOOD_PLACES,...rinkuPlaces];const shrine=places.find(p=>p.city==="奈良"&&p.name==="冰室神社");if(shrine&&!shrine.coordinate){shrine.coordinate={lat:34.684517,lng:135.837878,sourceUrl:"https://geoshape.ex.nii.ac.jp/nrct-poi/resource/30/300000265600.html"};shrine.coordinateStatus="神社参考点"}const browsePlaces=places.filter(place=>place.category!=='住宿');data.anchors=[...(data.anchors||[]),{name:'临空城站',city:'大阪',aliases:['临空城','临空城站','臨空城','臨空城站','りんくうタウン','りんくうタウン駅','rinku','rinku town','rinku town station'],coordinate:{lat:34.410823,lng:135.2994581},sourceUrl:'https://mapfan.com/spots/SCH%2CJ%2CDC0'}];
+state.data={...data,places,browsePlaces,count:browsePlaces.length,coordinateCount:browsePlaces.filter(hasCoordinate).length};setup()}).catch(()=>{$('#nearbyList').innerHTML='<div class="privacy-card">地点数据加载失败，请稍后重新打开。</div>'});
