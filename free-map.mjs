@@ -84,6 +84,7 @@ export async function createFreeMap(container,{onSelect,onBounds,onError}){
       syncMarkers();
     },
     focus(place){if(!hasCoordinate(place)||disposed)return;selected=place.id;map.easeTo({center:[place.coordinate.lng,place.coordinate.lat],zoom:16,duration:300});syncMarkers()},
+    clearLocation(){locationMarker?.remove();locationMarker=null},
     locate(point){if(disposed)return;locationMarker?.remove();const dot=document.createElement('span');dot.className='current-position';dot.setAttribute('aria-label','当前位置');locationMarker=new ml.Marker({element:dot}).setLngLat([point.lng,point.lat]).addTo(map);map.easeTo({center:[point.lng,point.lat],zoom:14,duration:300})},
     resize(){if(!disposed)map.resize()},
     dispose(){disposed=true;markers.forEach(m=>m.remove());locationMarker?.remove();map.remove()}
