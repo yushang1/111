@@ -4,7 +4,7 @@ import {showTripPane} from './trip-panes.mjs';
 import {ATTRACTION_VISITS, ADDITIONAL_ATTRACTIONS, renderAttractionVisit, renderBookingHowTo, visitLabel} from './attraction-visits.mjs?v=visit-audit-20261207';
 import {FOOD_BOOKINGS, FOOD_DETAILS, FOOD_MENUS, ADDITIONAL_FOOD_PLACES} from './food-booking.mjs?v=menu-audit-20261207';
 import {setupJourney,renderJourney,getJourneyData,sanitizeJourneyData,getTripSuntoryBooking} from './journey.js?v=departure-20261205';
-import {openSuntoryGuide} from './suntory-guide.mjs?v=trip-entry-20261201';
+import {openSuntoryGuide} from './suntory-guide.mjs?v=shuttle1209';
 import {hasCoordinate,distanceKm,orderedPlaces,withinBounds} from './geo.mjs';
 import {createFreeMap,mapCategory} from './free-map.mjs?v=gps1209';
 
