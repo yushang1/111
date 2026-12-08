@@ -6,12 +6,12 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 const source=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
 const sources={icoca:'https://www.westjr.co.jp/global/sc/howto/icoca/',haruka:'https://www.westjr.co.jp/global/sc/ticket/westqr/haruka/',qr:'https://www.westjr.co.jp/global/sc/ticket/westqr/userguide/',ride:'https://www.westjr.co.jp/travel-information/sc/train-usage-guide/howto/'};
 const panels={
-  tickets:`<h3>这班车怎么买票？</h3><table class="trip-compare"><thead><tr><th scope="col">车种</th><th scope="col">怎么付</th></tr></thead><tbody>
-<tr><th scope="row">普通／快速／新快速</th><td>支持 IC 的区间刷同一张 ICOCA；收费座席另付。</td></tr>
-<tr><th scope="row">HARUKA／Rapi:t／近铁特急</th><td>确认已含乘车票＋特急票；仅刷 IC 仍需补特急票。</td></tr>
-<tr><th scope="row">通票</th><td>先对运营公司和区间，再决定是否买。</td></tr></tbody></table>
-<details><summary>坐 HARUKA：两种买法</summary><ol><li><strong>现场买：</strong>找 JR 售票机或窗口，买去目的地的乘车票＋HARUKA 特急票。</li><li><strong>买 WEST QR 产品：</strong>从旅行平台购买后，按凭证绑定账户。乘车当天启用，用联网手机的实时二维码过闸，无需换纸票。</li></ol><p>WEST QR 不接受截图；其他平台的兑换产品可能需领纸票，按你实际买的商品说明操作。</p>${source(sources.qr,'WEST QR 中文图解')} · ${source(sources.haruka,'票种与当前价格')}</details><details class="trip-extra"><summary>官方购票说明</summary><p>${source(sources.icoca,'ICOCA 中文说明')} · ${source(sources.ride,'JR 购票指南')}</p></details>`,
-  board:`<h3>拿导航对照站台屏</h3><p>先在 Google 地图展开那一段车程，记下线路、上车站和下车站。到站台后，不用读懂整块屏。</p><figure class="official-example"><a href="https://www.kintetsu.co.jp/foreign/assets/about/howto/howto/images/chinese-kan/cnt2-2.jpg" target="_blank" rel="noopener noreferrer" aria-label="放大近铁站台屏示例"><img id="officialBoardImage" src="https://www.kintetsu.co.jp/foreign/assets/about/howto/howto/images/chinese-kan/cnt2-2.jpg" width="522" height="235" alt="近铁站台屏实拍，图上用中文标出发车时间、车种、方向、停靠站和站台号"></a><figcaption>近铁官方实拍 · 点图放大 · 示例不是实时班次。<br><a href="https://www.kintetsu.co.jp/foreign/chinese-kan/about/howto/howto.html" target="_blank" rel="noopener noreferrer">近铁简体中文乘车说明 ↗</a></figcaption></figure><ol class="board-checklist"><li><strong>先找大号数字：</strong>图左的 <b>1</b> 是 1 号站台。</li><li><strong>找到自己那一行：</strong>示例第二行是 <b>10:13</b>、<span lang="ja">快速急行</span>（车种）、<span lang="ja">奈良</span>（终点方向）。不要看到「奈良」就直接上。</li><li><strong>对下车站：</strong>看同一行右侧的「停車駅」，对照导航的站名或站号；看不清就把这一段路线给站员，请他指给你看。</li></ol><p class="guide-note">现场屏幕长得不一样也没关系：先对站台，再对时间和车种，最后确认停靠站。临时调整以现场信息为准。</p>`,
+  tickets:root.querySelector('#stationNotes').innerHTML.trim()||'<h3>买票刷卡</h3><p>HARUKA 先换纸票。普通列车可在支持 IC 的区间刷 ICOCA，特急另需特急票。</p>',
+  board:`<h3>先对班次，再确认停站</h3><p>在 Google 地图展开这段车程，对照发车时间、车种和方向。下面是近铁示例，不能当作当天时刻表。</p>
+<div class="rail-screen" aria-label="近铁示例，非实时"><div><small>のりば</small><b>1</b><small>站台</small></div><div><small>発車時刻</small><b>10:13</b><small>发车</small></div><div><small>種別</small><b>快速急行</b><small>车种</small></div><div><small>行先</small><b>奈良</b><small>终点方向</small></div></div>
+<p class="rail-tip"><b>行先是终点，途中下车看「停車駅」。</b><br>例如去梅小路京都西，屏幕上可能写着更远的终点。确认这趟车停「梅小路京都西」再上车。</p>
+<article class="phrase-card"><h4>看不清停靠站？把导航给站员看</h4><button type="button" data-phrase="この電車はこの駅に停まりますか？" data-answer="stop">出示日语 · 这班车停这一站吗？</button></article>
+<details><summary>看近铁官方实拍与中文标注</summary><figure class="official-example"><a href="https://www.kintetsu.co.jp/foreign/assets/about/howto/howto/images/chinese-kan/cnt2-2.jpg" target="_blank" rel="noopener noreferrer" aria-label="放大近铁站台屏示例"><img loading="lazy" id="officialBoardImage" src="https://www.kintetsu.co.jp/foreign/assets/about/howto/howto/images/chinese-kan/cnt2-2.jpg" width="522" height="235" alt="近铁站台屏实拍，图上用中文标出发车时间、车种、方向、停靠站和站台号"></a><figcaption>近铁官方实拍 · 点图放大 · 示例不是实时班次。<br><a href="https://www.kintetsu.co.jp/foreign/chinese-kan/about/howto/howto.html" target="_blank" rel="noopener noreferrer">近铁简体中文乘车说明 ↗</a></figcaption></figure></details>`,
   ask:`<h3>听不懂日语，就请他指出来</h3><p>先在导航里打开要坐的那段路线，或把车票拿在手上。把下面的大字卡给站员看，不用照着念。</p><div id="phraseDestination" class="phrase-destination" hidden></div><article class="phrase-card"><h4>我在哪个站台上车？</h4><p>请在屏幕上指出该坐的车和站台，或写下站台号。</p><button type="button" data-phrase="この駅へ行きたいです。乗る電車とホームの番号を、画面で指さすか、書いていただけますか？">出示：请指给我看</button></article><article class="phrase-card"><h4>这班车到我这一站吗？</h4><p>把班次和目的地一起给站员看，请他指「停」或「不停」。</p><button type="button" data-phrase="この電車はこの駅に停まりますか？下の答えを指さしてください。" data-answer="stop">出示：停 / 不停</button></article><article class="phrase-card"><h4>我还要另买票吗？</h4><p>拿出你的 IC 卡或车票，请站员指出需不需要另买票。</p><button type="button" data-phrase="このICカードや切符のほかに、別の切符が必要ですか？下の答えを指さしてください。" data-answer="ticket">出示：要买 / 不用</button></article>`
 };
 const queries={'关西机场站（JR／南海）':'Kansai-airport Station, Japan','京都站（JR）':'Kyoto Station, Japan','京都河原町站（阪急）':'Kyoto-Kawaramachi Station, Japan','大阪站（JR）':'Osaka Station, Japan','大阪梅田站（阪急）':'Osaka-Umeda Station, Japan','南海难波站':'Nankai Namba Station, Osaka, Japan','大阪难波站（近铁／阪神）':'Osaka-Namba Station, Japan','JR难波站':'JR Namba Station, Osaka, Japan','近铁奈良站':'Kintetsu-Nara Station, Japan','JR奈良站':'JR Nara Station, Japan','神户三宫站':'Sannomiya Station, Kobe, Japan'};
@@ -76,6 +76,7 @@ function selectTab(tab,focus=false){
 }
 root.querySelectorAll('[data-guide]').forEach(button=>button.addEventListener('click',()=>selectTab(button.dataset.guide)));
 root.querySelector('.guide-tabs').addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const tabs=[...root.querySelectorAll('[data-guide]')];let index=tabs.findIndex(x=>x.getAttribute('aria-selected')==='true');index=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;selectTab(tabs[index].dataset.guide,true)});
+selectTab('tickets');updateRoute();
 from.addEventListener('input',updateRoute);to.addEventListener('input',updateRoute);
 swap.onclick=()=>{[from.value,to.value]=[to.value,from.value];updateRoute()};
 const hotelButton=root.querySelector('#routeHotel');
@@ -141,7 +142,13 @@ function renderTransitDay(panel){
     document.getElementById('tripHotelChange').replaceChildren(...hotelLegs.map(routeLink));
   }
   root.querySelector('#transitDayTitle').textContent=day.title;
-  root.querySelector('#transitDayRoutes').replaceChildren(...legs.map(routeLink));
+  root.querySelector('#transitDayRoutes').replaceChildren(...legs.map((leg,i)=>{
+    const a=routeLink(leg);
+    a.textContent='';
+    const number=document.createElement('span'),name=document.createElement('span'),arrow=document.createElement('span');
+    number.textContent=String(i+1).padStart(2,'0');name.textContent=leg[0];arrow.textContent='↗';
+    a.append(number,name,arrow);a.setAttribute('aria-label',leg[0]+'，打开 Google 地图');return a;
+  }));
   dayCard.querySelector('[data-open-suntory]').hidden=selectedDate!=='2026-12-12';
   dayDetails.href='#'+panel.querySelector('[data-day-route]').id;
 }
@@ -341,8 +348,8 @@ window.addEventListener('hashchange',showTripAnchor);
 updateReturnLink();
 if(tripAnchors.includes(location.hash)||kyotoGuideAnchors.includes(location.hash))requestAnimationFrame(showTripAnchor);
 for(const hash of kyotoGuideAnchors){
-  root.querySelector(`a[href="${hash}"]`).addEventListener('click',()=>{
+  root.querySelector(`a[href="${hash}"]`)?.addEventListener('click',()=>{
     document.getElementById(hash.slice(1)).open=true;
   });
 }
-selectTab('tickets');updateRoute();
+
