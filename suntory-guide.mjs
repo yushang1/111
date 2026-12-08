@@ -245,13 +245,13 @@ function renderGuide(booking,place,places,reference) {
       <div class="suntory-actions">${online(mapSearch(west),'西口地图')}${online(mapSearch('JR長岡京駅 '+stop),'1 号点地图')}${online('https://eki.jr-odekake.net/premises?id=0610120','JR 官方西口站内图')}${online(busPdf,'三得利官方站点与交通 PDF')}</div>
       <div class="suntory-photos">${photo('west')}${photo('shuttle')}</div>
     </details>
-    <details class="suntory-details">
+    <details id="shuttleTimes" tabindex="-1" class="suntory-details">
       <summary>三得利常规接驳表 · 日本时间</summary>
       <div class="suntory-tables">${timetable('长冈京站发','工厂到',outbound)}${timetable('工厂发','长冈京站到',inbound)}</div>
       <p class="suntory-small">12/9 核对官网现行常规表。夕暮体验日取消首班往返并有特班；运营可能临时调整。</p>
       <div class="suntory-actions">${online(busPdf,'三得利官方交通 PDF')}${online(notices,'核对当天公告')}</div>
     </details>
-    <details class="suntory-details">
+    <details id="shuttleGate" tabindex="-1" class="suntory-details">
       <summary>工厂正门与阪急步行备选</summary>
       <p>正门在 <strong lang="ja">府道204号</strong> 沿线。地址为 <span lang="ja">${esc(place?.address||'请查看工厂官方交通指南')}</span>。地图若导向后门，按官方道路图走正门。</p>
       <p><strong>从阪急西山天王山站东口约走 10 分钟。</strong> 出东口，把 <span lang="ja">西山天王山交番</span> 留在右手，沿府道 10 号往淀方向。过 <span lang="ja">調子八角</span> 路口后沿 <span lang="ja">サントリー通り</span> 直走，穿过 JR 高架后继续到正门。</p>
@@ -266,6 +266,19 @@ export function openSuntoryGuide(booking,place,places=[],{reference=false}={}) {
   const dialog = document.querySelector('#suntoryDialog');
   const content = document.querySelector('#suntoryContent');
   content.innerHTML = renderGuide(booking,place,places,reference);
+  const local=document.createElement('details');
+  local.id='shuttleNotice';local.tabIndex=-1;local.className='suntory-details';
+  local.innerHTML='<summary>当天运行怎么确认？官网可能限制访问</summary><p>本页是常规表，不代表当天一定运行。出门前可请酒店前台致电 075-952-2020（日本时间 9:30–17:00），确认接驳与受付。若停运，从 JR 长冈京西口打车去正门。</p><p lang="ja">本日の無料送迎バスの運行と、見学の受付時間を電話で確認していただけますか？</p><p>场次公告写明事前付款，个人付款状态请看订单。以下官网可能显示 Access Denied。</p>';
+  const seen=new Set();
+  for(const a of content.querySelectorAll('a[href*="suntory.co.jp/"]')){
+    if(!seen.has(a.href)){seen.add(a.href);const p=document.createElement('p');p.append(a.cloneNode(true));local.append(p)}
+    const pdf=a.href.includes('.pdf'),gate=a.href.includes('/access/');
+    a.href=pdf?'#shuttleTimes':gate?'#shuttleGate':'#shuttleNotice';
+    a.removeAttribute('target');a.dataset.suntoryJump='';
+    a.textContent=pdf?'查看常规接驳表 ↓':gate?'查看正门指引 ↓':'运行确认与官网';
+    if(a.closest('details')?.id===a.hash.slice(1))a.remove();
+  }
+  content.querySelector('.suntory-offline').after(local);
   const spare=document.createElement('details');
   spare.className='suntory-details';
   spare.innerHTML='<summary>外链报权限错误？展开复制网址</summary><p>长按下方网址复制到浏览器地址栏。若仍拒绝访问，用本页乘车卡。地图可直接搜「JR長岡京駅 西口」。</p>';
