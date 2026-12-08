@@ -251,3 +251,22 @@
 #tripView:has(#dayReturnBar:not([hidden])) .itinerary-date-nav {top:48px}
 #tripView:has(#dayReturnBar:not([hidden])) [id] {scroll-margin-top:55px}
 #tripView:has(#dayReturnBar:not([hidden])) #itinerarySection [id] {scroll-margin-top:115px}
+
+/* Daily rail links and station guide */
+#transitDay .rail-caption{color:#52675f;font-size:13px;margin:6px 0 10px}
+#transitDayRoutes{margin:0 0 10px;gap:6px;grid-template-columns:minmax(0,1fr)}
+#transitDayRoutes>a.wallet-action{display:grid;grid-template-columns:26px minmax(0,1fr) 18px;align-items:center;gap:8px;justify-self:stretch;margin:0;padding:10px;min-height:48px;background:#f1f6f3;color:#163f39;border:1px solid #d6e4de;border-radius:11px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#transitDayRoutes>a.wallet-action::before,#transitDayRoutes>a.wallet-action::after{display:none}
+#transitDayRoutes>a.wallet-action>span:first-child{font:600 12px system-ui;text-align:center;color:#fff;background:#22665a;border-radius:7px;padding:5px 0}
+#transitDayRoutes>a.wallet-action>span:last-child{font-size:18px;color:#206358}
+#transitDayRoutes>a.wallet-action:active{background:#d9ede5}
+#transitDayDetails{min-height:44px;margin-top:5px}
+#stationNotes .rail-tip{margin:12px 0;padding:12px 14px;background:#f0f5ed;border-left:3px solid #33796b;color:#21463e;font-size:14px;line-height:1.7}
+#stationNotes a{color:#116054;text-underline-offset:3px}
+#stationNotes summary{padding:12px 0;cursor:pointer;font-size:14px}
+.rail-screen{display:grid;grid-template-columns: .8fr 1fr 1.35fr 1.2fr;gap:3px;background:#142d30;color:#fff;padding:14px 5px;border-radius:12px}
+.rail-screen>div{display:grid;text-align:center;align-items:center;gap:6px}
+.rail-screen small{font:12px/1.4 system-ui;color:#d4e6e2}
+.rail-screen b{font:700 clamp(13px,3.8vw,18px)/1.5 system-ui;color:#fff}
+.rail-screen>div:nth-child(3) b{color:#ffcf75}
+#transitView .guide-tabs button{white-space:normal;min-width:0;font-size:clamp(12px,3.5vw,14px)}
