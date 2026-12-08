@@ -1,4 +1,4 @@
-const CACHE='kansai-pocket-v78-dec09-gps';
+const CACHE='kansai-pocket-v79-dec09-stations';
 const CORE=[
   './','index.html','app.css','map.css','travel-guide.css','app.js','journey.js','transit-guide.js',
   'expenses.mjs','suntory-guide.mjs','trip-panes.mjs','offline-kit.mjs','geo.mjs','free-map.mjs',
