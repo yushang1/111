@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="app.css?v=nearby-20261204">
   <link rel="stylesheet" href="map.css">
-  <link rel="stylesheet" href="travel-guide.css?v=departure-20261205">
+  <link rel="stylesheet" href="travel-guide.css?v=rail1209">
   <link rel="stylesheet" href="maplibre-gl.css">
   <title>关西口袋收藏</title>
 </head>
@@ -167,7 +167,7 @@
         <nav id="transitDateNav" class="itinerary-date-nav" aria-label="按日期查看乘车路线" hidden></nav>
         <div id="transitDay" class="wallet-card" style="margin:0 0 12px" hidden>
           <h3 id="transitDayTitle"></h3>
-          <div id="transitDayRoutes" class="wallet-actions"></div>
+          <p class="rail-caption">按顺序点开各段路线 · Google 地图 ↗</p><div id="transitDayRoutes" class="wallet-actions"></div>
           <button type="button" class="wallet-action" data-open-suntory hidden>三得利接驳与现场照片</button>
           <a id="transitDayDetails" class="wallet-action">当天交通详情 →</a>
         </div>
@@ -193,7 +193,14 @@
               <button type="button" id="guide-board" role="tab" data-guide="board" aria-controls="stationNotes" aria-selected="false" tabindex="-1">看站台屏</button>
               <button type="button" id="guide-ask" role="tab" data-guide="ask" aria-controls="stationNotes" aria-selected="false" tabindex="-1">请站员指路</button>
             </div>
-            <div id="stationNotes" class="guide-panel" role="tabpanel" aria-labelledby="guide-tickets"></div>
+            <div id="stationNotes" class="guide-panel" role="tabpanel" aria-labelledby="guide-tickets"><h3>这段怎么过闸？</h3>
+<div class="rail-tip"><b>12/10 · 关西机场 → 京都</b><br>你已买 HARUKA 纸票兑换产品。先到 JR 绿色售票机换票，再按票面进站。不要同时刷 ICOCA。<br><a href="#harukaAirportGuide">看换票机位置和操作图 →</a></div>
+<table class="trip-compare"><thead><tr><th>看车种</th><th>怎么付</th></tr></thead><tbody>
+<tr><th>普通、快速<br>新快速</th><td>支持 IC 的区间用同一张 ICOCA 进出站。收费座席另付。</td></tr>
+<tr><th>近铁急行<br>快速急行</th><td>普通车厢刷 ICOCA。别把「急行」看成「特急」。</td></tr>
+<tr><th>近铁特急<br>Rapi:t</th><td>除基本车费外还要特急票。已买套票先核对是否包含两项。</td></tr></tbody></table>
+<p class="rail-tip">换乘时先看票面终点。若纸票只到京都，出闸后再刷 ICOCA 进站去梅小路京都西。</p>
+<details><summary>购票说明与其他票种</summary><p><a href="https://www.westjr.co.jp/global/sc/howto/icoca/" target="_blank" rel="noopener">ICOCA 中文说明 ↗</a> · <a href="https://www.westjr.co.jp/global/sc/ticket/westqr/haruka/" target="_blank" rel="noopener">HARUKA 票种 ↗</a></p><p>仅限 WEST QR 产品使用实时二维码过闸。你的兑换凭证按订单要求换纸票。</p></details></div>
           </div>
         </div>
         <section class="wallet-section" aria-labelledby="kyotoTransitTitle">
@@ -1057,6 +1064,6 @@
   <script type="module" src="offline-kit.mjs?v=departure-20261205"></script>
   <script type="module" src="celebrity-events.mjs?v=visit-audit-20261207"></script>
   <script type="module" src="shopping-quests.mjs?v=stores-20261207"></script>
-  <script type="module" src="transit-guide.js?v=japan-entry-20261208"></script>
+  <script type="module" src="transit-guide.js?v=rail1209"></script>
 </body>
 </html>
