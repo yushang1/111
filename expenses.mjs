@@ -144,7 +144,7 @@ export function setupExpenses(readJourney,saveJourney,makeId){
     if(!remove&&fields.day.value!==date)document.querySelector('#itineraryDateNav [data-date="'+fields.day.value+'"]')?.click();
     render(data);
   }
-  byId('expenseAdd').onclick=()=>open();
+  document.querySelectorAll('[data-add-expense]').forEach(button=>button.addEventListener('click',()=>open()));
   byId('expenseCancel').onclick=()=>dialog.close();
   byId('expenseRemove').onclick=()=>{if(confirm('删除这笔支出？'))persist(true)};
   form.onsubmit=event=>{event.preventDefault();persist()};

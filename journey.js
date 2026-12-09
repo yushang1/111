@@ -1,5 +1,5 @@
-import {cleanExpenses,setupExpenses,cleanCashWallet} from './expenses.mjs?v=trip-wallet-20261202';
-import {SUNTORY_PLACE_ID, SUNTORY_TRIP_BOOKING, bookingPlaceId} from './suntory-guide.mjs?v=gojo1209';
+import {cleanExpenses,setupExpenses,cleanCashWallet} from './expenses.mjs?v=trip1209';
+import {SUNTORY_PLACE_ID, SUNTORY_TRIP_BOOKING, bookingPlaceId} from './suntory-guide.mjs?v=trip1209';
 
 const KEY='kansai-journey-v2';
 const clothingItems=[...document.querySelectorAll('#clothingChecklist [data-clothing-item]')];
@@ -14,8 +14,8 @@ const tripPlan={
   ],
   stays:[
     {id:'plan-stay-kyoto',name:'京都清水五条相铁 FRESA INN',address:'京都府京都市下京区塩竈町391-1',routeName:'相鉄フレッサイン 京都清水五条',url:'https://sotetsu-hotels.com/fresa-inn/kiyomizugojo/',note:'一般入住15:00、退房11:00；地下铁五条站1号出口／京阪清水五条站3号出口各步行约5分钟。住宿费仅无现金支付。',checkin:'2026-12-10',checkout:'2026-12-13',hotelMatch:/清水五条|kiyomizu.?gojo/i},
-    {id:'plan-stay-osaka',name:'多美迎 Premium 大阪难波酒店本馆',routeName:'ドーミーインPREMIUMなんば（本館）',checkin:'2026-12-13',checkout:'2026-12-14',hotelMatch:/^(?!.*(?:annex|別館|别馆)).*(?:多美迎|dormy inn|ドーミーイン)/i,note:'从日本桥站 6 号出口步行约 5 分钟，入住前核对订单为本馆。'},
-    {id:'plan-stay-rinku',name:'OMO关西机场 by 星野集团',address:'〒598-0048 大阪府泉佐野市りんくう往来北1-833',checkin:'2026-12-14',checkout:'2026-12-15',hotelMatch:/omo/i}
+    {id:'plan-stay-osaka',name:'多美迎 Premium 大阪难波酒店本馆',routeName:'ドーミーインPREMIUMなんば（本館）',address:'大阪府大阪市中央区島之内2-14-23',url:'https://dormy-hotels.com/dormyinn/hotels/premium_nanba/access/',checkin:'2026-12-13',checkout:'2026-12-14',hotelMatch:/^(?!.*(?:annex|別館|别馆)).*(?:多美迎|dormy inn|ドーミーイン)/i,note:'从日本桥站 6 号出口步行约 5 分钟，入住前核对订单为本馆。'},
+    {id:'plan-stay-rinku',name:'OMO关西机场 by 星野集团',routeName:'OMO関西空港 by 星野リゾート',url:'https://hoshinoresorts.com/ja/hotels/omokansaiairport/access/',address:'〒598-0048 大阪府泉佐野市りんくう往来北1-833',checkin:'2026-12-14',checkout:'2026-12-15',hotelMatch:/omo/i}
   ],
   bookings:[SUNTORY_TRIP_BOOKING]
 };

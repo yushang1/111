@@ -15,6 +15,7 @@ const notices = 'https://www.suntory.co.jp/factory/kyoto/news/';
 const busPdf = 'https://www.suntory.co.jp/factory/kyoto/assets/pdf/bus_kyoto.pdf';
 const hotel = '相鉄フレッサイン 京都清水五条';
 const gojo = '五条駅 京都市営地下鉄';
+const kyoto = 'JR京都駅';
 const west = 'JR長岡京駅 西口';
 const stop = '西口バスターミナル 1番のりば';
 const hankyu = '阪急 西山天王山駅 東口';
@@ -72,6 +73,7 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;',
 const online = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
 const mapSearch = query => `https://www.google.com/maps/search/?${new URLSearchParams({api:'1',query})}`;
 const directions = (origin,destination,travelmode) => `https://www.google.com/maps/dir/?${new URLSearchParams({api:'1',origin,destination,travelmode})}`;
+const route = (from,to,mode,label) => online(directions(from,to,mode),label);
 const phrase = (label,japanese,place='') => `<button type="button" class="wallet-action" data-phrase="${esc(japanese)}" data-phrase-place="${esc(place)}">${label}</button>`;
 const row = (time,kind,title,description,details='') => `<li><div class="suntory-time"><strong>${esc(time)}</strong><small>${kind}</small></div><div><h4>${title}</h4><p>${description}</p>${details}</div></li>`;
 const photoFile = key => `suntory-photos/${key}.jpg`;
@@ -90,7 +92,6 @@ function timetable(first,second,rows) {
 
 function renderNightReturn(places, factory) {
   const bambio = 'バンビオ広場公園';
-  const kyoto = 'JR京都駅';
   const stairs = '京都駅ビル 大階段';
   const tree = '京都駅ビル 烏丸口 駅前広場';
   const hachijo = '京都駅 八条口';
@@ -100,7 +101,6 @@ function renderNightReturn(places, factory) {
   const yakiniku = places.find(item=>item.id==='n11240048d43b');
   const date = railTimetableDate.replaceAll('-','');
   const nagaokaTimetable = `${jr}station-timetable/2787011001?date=${date}`;
-  const route = (from,to,mode,label) => online(directions(from,to,mode),label);
   const ramenOfficial = 'https://www.kyoto-station-building.co.jp/ramen_koji/';
   const hiroOfficial = 'https://yakiniku-hiro.com/shop/ekimae.php';
   return `<section id="suntoryNight" aria-labelledby="suntoryNightTitle">

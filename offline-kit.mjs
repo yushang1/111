@@ -51,8 +51,8 @@ async function refresh(repair=false){
     if(id!==generation)return;
     needsRepair=!textReady||!mapReady;
     if(!textReady)status.textContent='文字资料还没存齐。联网后可补存。';
-    else if(!mapReady)status.textContent='换票文字和日语卡可离线打开，奈良市区图还没存齐。';
-    else status.textContent='这台设备已存好 3 项，断网也能打开。';
+    else if(!mapReady)status.textContent='当天行程、换票、酒店地址和日语卡可离线打开。奈良市区图还没存齐。';
+    else status.textContent='离线资料已就绪。断网也能打开行程、换票、酒店地址、日语卡和奈良市区图。';
     button.textContent=needsRepair?'补存缺少的资料':'重新检查';
   }catch{
     if(id!==generation)return;

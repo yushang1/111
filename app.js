@@ -4,8 +4,8 @@ import {setupMealPicker} from './meal-picker.mjs';
 import {showTripPane} from './trip-panes.mjs';
 import {ATTRACTION_VISITS, ADDITIONAL_ATTRACTIONS, renderAttractionVisit, renderBookingHowTo, visitLabel} from './attraction-visits.mjs?v=visit-audit-20261207';
 import {FOOD_BOOKINGS, FOOD_DETAILS, FOOD_MENUS, ADDITIONAL_FOOD_PLACES} from './food-booking.mjs?v=menu-audit-20261207';
-import {setupJourney,renderJourney,getJourneyData,sanitizeJourneyData,getTripSuntoryBooking} from './journey.js?v=gojo1209';
-import {openSuntoryGuide} from './suntory-guide.mjs?v=gojo1209';
+import {setupJourney,renderJourney,getJourneyData,sanitizeJourneyData,getTripSuntoryBooking} from './journey.js?v=trip1209';
+import {openSuntoryGuide} from './suntory-guide.mjs?v=trip1209';
 import {hasCoordinate,distanceKm,orderedPlaces,withinBounds} from './geo.mjs';
 import {createFreeMap,mapCategory} from './free-map.mjs?v=gps1209';
 
@@ -225,6 +225,7 @@ function showNearbyMap(open){
     return;
   }
   state.map?.resize();
+  loadNearbyMap();
 }
 function resetNearbyArea(city){
   state.nearbyCity=city;
@@ -270,7 +271,7 @@ function setup(){
   }
   setInterval(refreshClock,60000);
   document.addEventListener('visibilitychange',refreshClock);
-  bind();renderNearby();renderSaved();renderJourney();startMap();
+  bind();renderNearby();renderSaved();renderJourney();loadNearbyMap();
 }
 function bind(){
   $('#nearbyCity').addEventListener('change',event=>{cancelGps();resetNearbyArea(event.target.value);renderNearby(true);centerOnPosition()});
@@ -292,9 +293,21 @@ function bind(){
     if(!button)return;
     resetNearbyArea(button.dataset.nearbyMeal);
     setNearbyCategory('吃饭');
+    if(button.dataset.mealAnchor){
+      $('#areaQuery').value=button.dataset.mealAnchor;
+      $('#radius').value='2';
+    }
+    $('#nearbyTripReturn').hidden=false;
     const date=button.dataset.mealDate;
     nearbyMeals.select(date,japanClock().date===date?'now':date.endsWith('-10')?'18:00':'11:00');
     showView('nearbyView');
+  });
+  $('#nearbyTripReturn').addEventListener('click',()=>{
+    $('#nearbyTripReturn').hidden=true;
+    showView('tripView');
+    const dashboard=$('#tripDashboard');
+    dashboard.scrollIntoView({block:'start'});
+    dashboard.querySelector('h3').focus({preventScroll:true});
   });
   $('#nearbyFoodType').addEventListener('change',()=>{state.nearbyLimit=12;renderNearby(true)});
   $('#radius').addEventListener('change',()=>{state.nearbyLimit=12;renderNearby(true)});
@@ -338,7 +351,7 @@ function bind(){
   window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();window.installPrompt=event;$('#installBtn').hidden=false});
   $('#installBtn').addEventListener('click',async()=>{if(window.installPrompt){await window.installPrompt.prompt();window.installPrompt=null;$('#installBtn').hidden=true}});
 }
-function showView(id){document.querySelectorAll('.view').forEach(view=>view.classList.toggle('active',view.id===id));document.querySelectorAll('.bottom-nav button').forEach(btn=>{const active=btn.dataset.view===id;btn.classList.toggle('active',active);if(active)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current')});scrollTo({top:0,behavior:'instant'});if(id==='savedView'&&savedMeals){savedMeals.refresh();renderSaved()}if(id==='nearbyView'&&nearbyMeals){expireFix();nearbyMeals.refresh();renderNearby()}if(id==='nearbyView')requestAnimationFrame(()=>state.map?.resize())}
+function showView(id){document.querySelectorAll('.view').forEach(view=>view.classList.toggle('active',view.id===id));document.querySelectorAll('.bottom-nav button').forEach(btn=>{const active=btn.dataset.view===id;btn.classList.toggle('active',active);if(active)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current')});scrollTo({top:0,behavior:'instant'});if(id==='savedView'&&savedMeals){savedMeals.refresh();renderSaved()}if(id==='nearbyView'&&nearbyMeals){expireFix();nearbyMeals.refresh();renderNearby()}if(id==='nearbyView'){loadNearbyMap();requestAnimationFrame(()=>state.map?.resize())}}
 function nearbyBase(){
   const query=$('#areaQuery').value.trim().toLowerCase();
   const anchor=selectedAnchor();
@@ -496,7 +509,12 @@ function showDetail(place,focusTickets=false,focusFood=false){
   $('#detailDialog').showModal();$('#detailDialog').scrollTop=0;$('#closeDetail').onclick=()=>$('#detailDialog').close();$('#closeDetailTop').onclick=()=>$('#detailDialog').close();if(focusTickets)$('#detailContent .ticket-info')?.scrollIntoView({block:'start'});
 }
 function mapFailure(message){$('#mapFallback').hidden=false;$('#mapStatus').textContent=message;$('#loadMapBtn').hidden=false;$('#loadMapBtn').disabled=false;$('#loadMapBtn').textContent='重试地图';state.map?.dispose();state.map=null;$('#viewportFilter').checked=false;$('#viewportFilter').disabled=true;renderNearby();renderSaved()}
+let mapAttempted=false;
+function loadNearbyMap(){
+  if(state.data&&!mapAttempted&&$('#nearbyView').classList.contains('active')&&!$('#nearbyMapPane').hidden)startMap();
+}
 async function startMap(){
+  mapAttempted=true;
   const button=$('#loadMapBtn');button.disabled=true;$('#mapFallback').hidden=false;$('#mapStatus').textContent='正在打开地图…';
   try{
     state.map=await createFreeMap($('#tripMap'),{onSelect:selectPlace,onBounds:bounds=>{state.mapBounds=bounds;if($('#viewportFilter').checked)renderNearby()}});
@@ -577,10 +595,11 @@ function setupTrip(){
       $('#routeDestination').focus();
     }
   });
-  document.querySelectorAll('[data-open-suntory]').forEach(button=>button.addEventListener('click',()=>{
+  document.addEventListener('click',event=>{
+    if(!event.target.closest('[data-open-suntory]'))return;
     const {item,saved}=getTripSuntoryBooking();
     onGuide(item,!saved);
-  }));
+  });
 }
 function showBackup(){
   $('#detailContent').innerHTML='<div class="detail-inner backup-sheet"><div class="eyebrow">本机数据</div><h2>备份与恢复</h2><p class="intro">导出地点标记、机酒预约、准备事项、穿衣勾选、旅行账本和现金设置。恢复会替换对应的本机记录。旧备份缺少穿衣勾选、支出或现金设置时，会保留本机对应资料。</p><button id="exportBackup" class="primary-btn">导出 JSON 备份</button><button id="importBackup">从备份恢复</button><button id="closeBackup">取消</button></div>';

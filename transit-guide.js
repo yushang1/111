@@ -1,5 +1,6 @@
 import {showTripPane} from './trip-panes.mjs';
-import {getJourneyStays} from './journey.js?v=gojo1209';
+import {getJourneyStays} from './journey.js?v=trip1209';
+import {refreshTripDashboard,renderTripDashboard,setDashboardHotel,tripLocalToday} from './trip-dashboard.mjs';
 
 const root=document.querySelector('#transitView');
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -121,6 +122,7 @@ function renderTransitDay(panel){
   const leaving=stays.find(stay=>stay.checkout===selectedDate);
   const staying=stays.find(stay=>stay.checkin&&stay.checkin<=selectedDate&&(!stay.checkout||selectedDate<stay.checkout));
   const hotel=staying||leaving;
+  setDashboardHotel(hotel);
   hotelAddress=hotel?.address||hotel?.routeName||hotel?.name||'';
   const changeHotel=selectedDate==='2026-12-14';
   hotelButton.hidden=!hotelAddress||changeHotel;
@@ -155,14 +157,16 @@ function renderTransitDay(panel){
 }
 const replyPairs={stop:[['停まります','停这一站'],['停まりません','不停这一站']],ticket:[['必要です','还要另买'],['不要です','不用另买']]};
 document.addEventListener('click',event=>{
-  const button=event.target.closest('#transitView [data-phrase], #suntoryDialog [data-phrase], #p2Phrases [data-phrase], #harukaAirportGuide [data-phrase]');if(!button)return;
+  const button=event.target.closest('#transitView [data-phrase], #suntoryDialog [data-phrase], #p2Phrases [data-phrase], #harukaAirportGuide [data-phrase], #tripHotelCard[data-phrase]');if(!button)return;
   const answers=replyPairs[button.dataset.answer];
   const reply=answers?'<div class="station-replies">'+answers.map(([japanese,chinese])=>'<div><strong lang="ja">'+japanese+'</strong><span>'+chinese+'</span></div>').join('')+'</div>':'';
   const dialog=document.querySelector('#stationPhraseDialog');
   dialog.classList.remove('phrase-expanded');
   const place=button.dataset.phrasePlace??to.value.trim();
-  dialog.querySelector('#stationPhraseContent').innerHTML=`<p class="travel-eyebrow" lang="ja">すみません。日本語がよく分かりません。</p><p class="phrase-jp" lang="ja">${esc(button.dataset.phrase)}</p>${place?`<p class="wallet-muted">目的地</p><p class="phrase-place" lang="${button.hasAttribute('data-phrase-place')?'ja':'zh-CN'}">${esc(place)}</p>`:''}${reply}<div class="station-phrase-actions">
-    <button type="button" data-phrase-copy>复制日文</button>
+  const hotel=button.id==='tripHotelCard';
+  const copyText=hotel?place:button.dataset.phrase;
+  dialog.querySelector('#stationPhraseContent').innerHTML=`<p class="travel-eyebrow" lang="ja">すみません。日本語がよく分かりません。</p><p class="phrase-jp" lang="ja">${esc(button.dataset.phrase)}</p>${place?`<p class="wallet-muted">${hotel?'酒店名称与地址':'目的地'}</p><p class="phrase-place" lang="${button.hasAttribute('data-phrase-place')?'ja':'zh-CN'}">${esc(place)}</p>`:''}${reply}<div class="station-phrase-actions">
+    <button type="button" data-phrase-copy>${hotel?'复制地址':'复制日文'}</button>
     <button type="button" data-phrase-expand aria-pressed="false">全屏</button>
     <button type="button" id="closeStationPhrase">收起</button>
   </div><p role="status" class="status-line"></p><textarea hidden readonly aria-label="手动复制日文"></textarea>`;
@@ -176,11 +180,11 @@ document.addEventListener('click',event=>{
   dialog.querySelector('[data-phrase-copy]').onclick=async ()=>{
     const status=dialog.querySelector('[role="status"]');
     try {
-      await navigator.clipboard.writeText(button.dataset.phrase);
-      status.textContent='已复制日文';
+      await navigator.clipboard.writeText(copyText);
+      status.textContent=hotel?'已复制酒店地址':'已复制日文';
     } catch {
       const field=dialog.querySelector('textarea');
-      field.value=button.dataset.phrase;
+      field.value=copyText;
       field.hidden=false;
       field.focus();
       field.select();
@@ -191,11 +195,9 @@ document.addEventListener('click',event=>{
 document.querySelector('#stationPhraseDialog').addEventListener('click',event=>{if(event.target===event.currentTarget)event.currentTarget.close()});
 const dateNav=document.getElementById('itineraryDateNav');
 const dayPanels=[...document.querySelectorAll('#itinerarySection .itinerary-day')];
-const japanCalendar=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'});
-const departureCalendar=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'});
 const firstDate=dayPanels[0].querySelector('time').dateTime;
 const departurePrep=document.getElementById('departurePrep');
-let today=japanCalendar.format(new Date());
+let today=tripLocalToday();
 const dayButtons=new Map();
 const transitNav=document.getElementById('transitDateNav');
 function selectDay(panel){
@@ -205,7 +207,8 @@ function selectDay(panel){
   }
   panel.open=true;
   renderTransitDay(panel);
-  window.dispatchEvent(new CustomEvent('trip-date-changed',{detail:panel.querySelector('time').dateTime}));
+  renderTripDashboard(selectedDate,today);
+  window.dispatchEvent(new CustomEvent('trip-date-changed',{detail:selectedDate}));
 }
 for(const panel of dayPanels){
   const date=panel.querySelector('summary time').dateTime;
@@ -254,24 +257,21 @@ dayDetails.addEventListener('click',()=>{
 function refreshTripClock(){
   if(document.hidden)return;
   const now=new Date();
-  const days=(Date.parse(firstDate)-Date.parse(departureCalendar.format(now)))/86400000;
-  departurePrep.hidden=days<=0;
-  if(days>0){
-    document.getElementById('departureCountdown').textContent='距出发还有 '+days+' 天';
-  }
-  const date=japanCalendar.format(now);
+  const date=tripLocalToday(now);
   if(date!==today){
     const followToday=!location.hash&&(selectedDate===today||(today<firstDate&&selectedDate===firstDate));
     today=date;
     selectCalendarDay(followToday);
   }
+  refreshTripDashboard(today,now);
 }
 refreshTripClock();
 setInterval(refreshTripClock,60000);
 document.addEventListener('visibilitychange',refreshTripClock);
 window.addEventListener('pageshow',refreshTripClock);
 const tripAnchors=[...dayPanels.map(panel=>'#'+panel.id),'#storeTax','#celebrityEventsTitle','#p2Tax','#naraTraffic','#toyoGuide','#harukaAirportGuide',
-  '#departurePrep','#offlineKit','#clothingChecklist','#p2Phrases','#verificationNotes','#japanEntryGuide',
+  '#departurePrep','#tripDashboard','#offlineKit','#clothingChecklist','#p2Phrases','#hotel-phrase-guide','#verificationNotes','#japanEntryGuide',
+  '#expenseLedger','#limited-hunt','#gojo-nearby','#nara-locker-directions','#day-umeda-14','#day-rinku-morning-15',
   ...dayPanels.map(panel=>'#'+panel.querySelector('[data-day-route]').id)];
 function openTripAnchor(hash){
   if(!tripAnchors.includes(hash))return;
@@ -294,7 +294,7 @@ function updateReturnLink(){
   returnBar.hidden=!day;
   if(!day)return;
   returnLink.href='#'+day.id;
-  returnLink.textContent=day===departurePrep?'返回行前准备':'← 返回 '+day.querySelector('time').dateTime.slice(5).replace('-','/')+' 行程';
+  returnLink.textContent=day===departurePrep?'← 返回行前准备':'← 返回 '+day.querySelector('time').dateTime.slice(5).replace('-','/')+' 行程';
 }
 const kyotoGuideAnchors=['#kyotoBusGuide','#kyotoBikeGuide'];
 function showTripAnchor(){
@@ -315,17 +315,28 @@ document.addEventListener('click',event=>{
   const hash=link.hash;
   if(link===returnLink){
     event.preventDefault();
+    const fromDashboard=history.state?.originDashboard;
     history.replaceState(null,'',hash);
-    showTripAnchor();
-    document.querySelector(hash+' > summary, '+hash+' > h3')?.focus({preventScroll:true});
+    if(fromDashboard){
+      updateReturnLink();
+      openTripAnchor(hash);
+      const dashboard=document.getElementById('tripDashboard');
+      dashboard.scrollIntoView({block:'start'});
+      dashboard.querySelector('h3').focus({preventScroll:true});
+    }else{
+      showTripAnchor();
+      document.querySelector(hash+' > summary, '+hash+' > h3')?.focus({preventScroll:true});
+    }
     return;
   }
   if(!tripAnchors.includes(hash)&&!hash.startsWith('#shop-'))return;
-  const origin=guideOrigin()||link.closest('#itinerarySection .itinerary-day, #departurePrep');
+  const fromDashboard=Boolean(history.state?.originDashboard||link.closest('#tripDashboard'));
+  const origin=guideOrigin()||link.closest('#itinerarySection .itinerary-day, #departurePrep')||
+    (fromDashboard&&dayPanels.find(day=>!day.hidden));
   if(!origin)return;
   event.preventDefault();
   if(!guideOrigin())history.replaceState(null,'','#'+origin.id);
-  if(location.hash!==hash)history.pushState({originDay:origin.id},'',hash);
+  if(location.hash!==hash)history.pushState({originDay:origin.id,originDashboard:fromDashboard},'',hash);
   // Shopping cards and trip guides share the same fragment navigation.
   window.dispatchEvent(new Event('hashchange'));
 },true);
@@ -334,13 +345,14 @@ document.addEventListener('click',event=>{
   if(!switcher)return;
   const origin=switcher.getAttribute('aria-controls')==='tripResources'
     ? guideOrigin()||dayPanels.find(day=>!day.hidden) : null;
-  history.replaceState(origin?{originDay:origin.id}:null,'',location.pathname+location.search);
+  history.replaceState(origin?{originDay:origin.id,originDashboard:true}:null,'',location.pathname+location.search);
   updateReturnLink();
 });
 const suntoryDialog=document.querySelector('#suntoryDialog');
 document.addEventListener('click',event=>{
   if(!event.target.closest('[data-open-suntory]'))return;
-  const fromDay=event.target.closest('#itinerarySection .itinerary-day');
+  const fromDay=event.target.closest('#itinerarySection .itinerary-day')||
+    (event.target.closest('#tripDashboard')&&dayPanels.find(day=>!day.hidden));
   suntoryDialog.querySelector('form button').textContent=fromDay
     ? '返回 '+fromDay.querySelector('time').dateTime.slice(5).replace('-','/')+' 行程':'关闭';
 },true);
