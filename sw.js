@@ -1,4 +1,4 @@
-const CACHE='kansai-pocket-v86-dec09-trip-dashboard';
+const CACHE='kansai-pocket-v87-dec10-haruka-airport';
 const CORE=[
   './','index.html','app.css','map.css','travel-guide.css','app.js','journey.js','transit-guide.js',
   'trip-dashboard.mjs','expenses.mjs','suntory-guide.mjs','trip-panes.mjs','offline-kit.mjs','geo.mjs','free-map.mjs',
