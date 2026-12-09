@@ -13,14 +13,14 @@ export function bookingPlaceId(booking) {
 const access = 'https://www.suntory.co.jp/factory/kyoto/access/';
 const notices = 'https://www.suntory.co.jp/factory/kyoto/news/';
 const busPdf = 'https://www.suntory.co.jp/factory/kyoto/assets/pdf/bus_kyoto.pdf';
-const hotel = 'ザ ロイヤルパークホテル 京都梅小路';
-const umekoji = '梅小路京都西駅';
+const hotel = '相鉄フレッサイン 京都清水五条';
+const gojo = '五条駅 京都市営地下鉄';
 const west = 'JR長岡京駅 西口';
 const stop = '西口バスターミナル 1番のりば';
 const hankyu = '阪急 西山天王山駅 東口';
 const jr = 'https://timetable.jr-odekake.net/';
 const jrInfo = 'https://trafficinfo.westjr.co.jp/kinki.html';
-const umekojiMap = 'https://eki.jr-odekake.net/premises?id=0610708';
+const gojoMap = 'https://sotetsu-hotels.com/fresa-inn/kiyomizugojo/';
 const kyotoMap = 'https://eki.jr-odekake.net/premises?id=0610116';
 const kyotoMapPdf = 'https://eki.jr-odekake.net/premises/0610116_79dd66fc-ebf6-4fc7-a44a-606247cfe8ae.pdf';
 const kyotoMap3d = 'https://3dmap.jrnc.jp/JRW/mobile/#/kyotoja/';
@@ -31,9 +31,6 @@ const inbound = [['12:20', '12:30'], ['13:10', '13:20'], ['14:50', '15:00'], ['1
 const photos = {
   'kyoto-christmas': ['京都站大阶梯与往年圣诞布置', '2016 年实景。2026 年圣诞树在车站北侧 1 楼站前广场，大阶梯灯光在站楼 4 楼。', '嵐山_2016_(33840954606).jpg', 'zaopharm', 'CC BY 2.0', 'licenses/by/2.0/', 840, 473],
   'toji-night': ['东寺五重塔与红叶夜景', '2020 年夜间点灯实景。夜间东门入口以当期公告为准。', 'Toji_Temple_light-up_(51473618820).jpg', 'Raita Futo', 'CC BY 2.0', 'licenses/by/2.0/', 840, 560],
-  'umekoji-entrance': ['梅小路京都西站入口', '2019 年实景。找 JR 标志和「梅小路京都西駅」站名。', 'Umekoji-Kyotonishi_Station_entrance_20190317.jpg', 'Rsa', 'CC BY-SA 3.0', 'licenses/by-sa/3.0/', 840, 560],
-  'umekoji-gates': ['梅小路京都西站闸机', '2019 年实景。过中央改札口后，看「1」的箭头去京都方向。', 'Umekoji-Kyotonishi_Station_nov_24_2019_various_09_26_45_511000.jpeg', 'Nesnad', 'CC BY 4.0', 'licenses/by/4.0/', 840, 630],
-  'umekoji-platform': ['梅小路京都西站 1 号站台', '2019 年从 2 号站台拍摄。照片左侧、轨道对面是往京都的 1 号站台。', 'Umekoji-Kyotonishi_Station_nov_24_2019_various.jpeg', 'Nesnad', 'CC BY 4.0', 'licenses/by/4.0/', 840, 630],
   'kyoto-transfer': ['京都站换乘指示牌', '2025 年实景。认蓝色 A 和「JR京都線」「新大阪・大阪」字样。站台以现场发车屏为准。', '202505_Sign_indicating_platform_directions_in_Kyoto_Station.jpg', 'Jonashtand', 'CC BY-SA 4.0', 'licenses/by-sa/4.0/', 840, 498, '裁切缩放版'],
   'kyoto-departures': ['京都站 4／5 号站台发车屏', '2022 年实景。核对车种、出发时间、行先和站台，照片里的班次仅供辨认屏幕。', 'JR_West_Kyōto_Station_JR_Line_Platform_4・5.jpg', 'Mister0124', 'CC BY-SA 4.0', 'licenses/by-sa/4.0/', 365, 155, '裁切版'],
   west: ['长冈京站西口广场', '2013 年实景。可辨认西口环岛、巴士候车棚和出租车等候区。找 1 号点时看现场站牌。', 'Nagaokakyo_Station_West_Exit_Square_-_May_1,_2013.jpg', 'Toshiyuki IMAI', 'CC BY-SA 2.0', 'licenses/by-sa/2.0/'],
@@ -103,7 +100,6 @@ function renderNightReturn(places, factory) {
   const yakiniku = places.find(item=>item.id==='n11240048d43b');
   const date = railTimetableDate.replaceAll('-','');
   const nagaokaTimetable = `${jr}station-timetable/2787011001?date=${date}`;
-  const saganoTimetable = `${jr}station-timetable/2784055001?date=${date}`;
   const route = (from,to,mode,label) => online(directions(from,to,mode),label);
   const ramenOfficial = 'https://www.kyoto-station-building.co.jp/ramen_koji/';
   const hiroOfficial = 'https://yakiniku-hiro.com/shop/ekimae.php';
@@ -120,7 +116,7 @@ function renderNightReturn(places, factory) {
       ${row('18:00–19:20','晚饭＋可选','京都站晚饭和灯光',`18:00–18:50 吃饭预留约 50 分钟（含排队）。18:50–19:10 看北侧站前广场圣诞树和 4 楼大阶梯。19:10–19:20 经南北自由通道到八条口。站内步行总计约 0.4–0.8 公里、15–25 分钟（估算，含换楼层），分散计入各阶段。排队久就只看一处或直接去东寺。${route(tree,stairs,'walking','广场到大阶梯')}${route(stairs,hachijo,'walking','大阶梯去八条口')}`)}
       ${row('19:20–19:40','步行','京都站八条口 → 东寺东门',`约 1.1 公里（东寺官方参考），规划 20 分钟，含过路口缓冲。从八条口出站后走向 <span lang="ja">慶賀門</span>，夜间从东门排队购票。${route(hachijo,eastGate,'walking','导航到东门')}${online('https://ja.kyoto.travel/feature/traffic/access.php?id=6','京都市步行指引')}`)}
       ${row('19:40–20:40','可选','东寺夜间特别参观','19:40 到东门，先留约 10–15 分钟购票入场。官方最晚受理 21:00。若预计 20:30 后才到且队伍较长，直接回酒店。')}
-      ${row('20:40–21:10','步行','东寺东门 → 梅小路皇家花园酒店',`约 1.3–1.6 公里（估算）｜向北步行约 25–30 分钟，含离场和过街。跟导航走公共道路。${route(eastGate,hotel,'walking','步行回酒店')}`)}
+      ${row('20:40–21:10','步行','东寺东门 → 京都清水五条相铁 FRESA INN',`建议经京都站搭地下铁烏丸線至五条站，或出租车。若步行请按实时导航（路程较旧酒店更远）。${route(eastGate,hotel,'transit','乘车回酒店')}`)}
     </ol>
     <details class="suntory-details"><summary>京都站晚饭 · 已有收藏</summary>
       ${ramen ? `<p><strong>${esc(ramen.name)}</strong> · 京都站楼 10 楼拉面小路。常规 11:00–22:00，最后点单 21:30。${online(ramenOfficial,'站楼营业信息')}${online(ramen.mapSearchUrl,'收藏地点地图')}</p>` : `<p>京都站楼 10 楼拉面小路可作站内晚饭备选。${online(ramenOfficial,'官方营业信息')}</p>`}
@@ -153,8 +149,8 @@ function renderNightReturn(places, factory) {
     <section id="suntoryEarlyReturn" class="suntory-fallback" tabindex="-1" aria-labelledby="suntoryEarlyTitle">
       <h4 id="suntoryEarlyTitle">提前回酒店</h4>
       <p><strong>从长冈京直接回。</strong> 接驳若 16:40 到，走进 JR 站后可参考 16:50 长冈京 → 17:02 京都。留出从西口下车、进闸及站内换乘时间，错过就搭下一班。${online(nagaokaTimetable,'当天时刻')}${route('JR長岡京駅',kyoto,'transit','长冈京到京都')}</p>
-      <p><strong>从京都站回。</strong> 留在 JR 在来线付费区，跟 <span lang="ja">嵯峨野線（E）・亀岡／園部方面</span>，找停靠梅小路京都西的普通车，坐 1 站（约 1.7 公里）。12 月 12 日表列 17:15 → 17:17、17:32 → 17:34 可作早回参考，站台以电子屏为准。出站步行约 1 分钟到酒店。京都站到酒店预留约 20–35 分钟（含换乘走路、等车和出闸）。${online(saganoTimetable,'嵯峨野线当天时刻')}${route(kyoto,hotel,'transit','京都站回酒店')}${route(umekoji,hotel,'walking','出站步行导航')}</p>
-      <p><strong>若已到东寺。</strong> 可直接从东门步行回酒店，约 25–30 分钟；如果太累，可在东门附近安全上车处叫出租车。${route(eastGate,hotel,'walking','东门回酒店')}${route(eastGate,hotel,'driving','出租车道路参考')}</p>
+      <p><strong>从京都站回。</strong> JR出闸后跟地下鉄烏丸線，刷ICOCA进站，搭国際会館方向一站到五条站。1号出口步行约5分钟（带箱可用6号电梯出口）。${online(gojoMap,'酒店交通')}${route(kyoto,hotel,'transit','京都站回酒店')}${route(gojo,hotel,'walking','出站步行导航')}</p>
+      <p><strong>若已到东寺。</strong> 建议从东门回京都站换地下铁，或叫出租车回酒店；步行较远，按导航判断。${route(eastGate,hotel,'walking','东门回酒店')}${route(eastGate,hotel,'driving','出租车道路参考')}</p>
     </section>
   </section>`;
 }
@@ -188,7 +184,7 @@ function renderGuide(booking,place,places,reference) {
     <p class="suntory-offline"><strong id="suntoryNetwork"></strong> · 带 ↗ 的是外部网站。遇到权限提示可直接看下面的路线、时刻和日文卡。照片需提前加载。</p>
     ${plan.datedRail&&booking.time==='14:35'?`<section class="suntory-fallback" aria-label="不用打开外链的乘车卡">
 <h3>12/12 乘车卡 · 截图留存</h3>
-<p><b>11:50 出酒店</b>　先还自行车。梅小路京都西 1 番 → 京都，坐 1 站。已在京都站就从下一步开始。</p>
+<p><b>11:50 出酒店</b>　酒店步行到地下铁五条站，烏丸線往竹田方向 → 京都（1站），地下铁出闸，再刷ICOCA进JR。已在京都站就从下一步开始。</p>
 <p><b>京都站 5 番</b>　JR 京都線 A，往大阪。12:39 加古川行 → 12:50 長岡京。错过坐 12:54 網干行 → 13:05 到。别上新快速。</p>
 <p><b>西口 1 号站牌</b>　出闸跟「西口 → バス」。13:20 免费车 → 13:30 到厂。先问司机，别上普通公交。</p>
 <div class="suntory-actions">${phrase('给司机看 · 是这辆吗？','このバスはサントリーのビール工場に行きますか？',factory)}</div>
@@ -200,11 +196,10 @@ function renderGuide(booking,place,places,reference) {
     <section aria-labelledby="suntoryOutbound">
       <h3 id="suntoryOutbound">去程与回程</h3>
       <ol class="suntory-steps">
-        ${row(plan.hotelTime,'建议出发','酒店 → 梅小路京都西站',`<strong>京都梅小路皇家花园酒店</strong><br><span lang="ja">${hotel}</span><br><span lang="ja">〒600-8835 京都府京都市下京区観喜寺町9-3</span><br>步行约 1 分钟到 <strong>梅小路京都西站</strong><br><span lang="ja">${umekoji} · 京都府京都市下京区観喜寺町3番地</span>`, `
-          <p>在 <strong lang="ja">中央改札口</strong> 刷交通卡进站，上 2 楼找 <strong lang="ja">1番のりば・京都方面</strong>。搭 JR 嵯峨野线（Google Maps 可显示为「山阴本线」），坐 <strong>1 站</strong>到京都。${plan.datedRail?'到站就坐下一班停京都的普通车，不必等到 12:17。目标 12:25 前到京都换乘区。':''}</p>
-          <div class="suntory-actions">${online(directions(hotel,umekoji,'walking'),'酒店到车站')}${online(umekojiMap,'JR 官方站内图')}</div>
-          <details class="suntory-details"><summary>看入口、闸机和站台照片</summary><div class="suntory-photos">${photo('umekoji-entrance')}${photo('umekoji-gates')}${photo('umekoji-platform')}</div></details>`)}
-        ${row(plan.datedRail?'12:20':'','站内换乘','京都站换乘',`<strong>留在 JR 在来线付费区内</strong>，不用出站，也不用再刷交通卡。顺着 <strong lang="ja">JR京都線（A）／新大阪・大阪方面</strong> 的指示牌走。${plan.datedRail?'跟「のりかえ」走站内通道，找 <strong>5 番のりば</strong>，不要走向「出口」「新幹線」「近鉄」，实际站台以当天发车屏为准。':'站台以当天发车屏为准。'}`,`
+         ${row(plan.hotelTime,'建议出发','酒店 → 地下铁五条站',`<strong>京都清水五条相铁 FRESA INN</strong><br><span lang="ja">${hotel}</span><br>〒600-8103 京都府京都市下京区塩竈町391-1<br>步行约5分钟至五条站1号出口，带箱可用6号电梯出口。`, `
+          <p>刷ICOCA进地下铁烏丸線，跟「京都・竹田方面」，乘1站到京都站。出地下铁闸，跟JR在来线，再刷ICOCA进JR。目标12:25前到JR换乘区。</p>
+          <div class="suntory-actions">${online(directions(hotel,gojo,'walking'),'酒店到五条站')}${online(gojoMap,'酒店官方交通')}${route(hotel,kyoto,'transit','酒店到京都站')}</div>`)}
+        ${row(plan.datedRail?'12:20':'','站内换乘','京都站换乘',`<strong>从地下铁京都站出闸，刷ICOCA进JR在来线付费区</strong>。顺着 <strong lang="ja">JR京都線（A）／新大阪・大阪方面</strong> 的指示牌走。${plan.datedRail?'跟「のりかえ」走站内通道，找 <strong>5 番のりば</strong>，不要走向「出口」「新幹線」「近鉄」，实际站台以当天发车屏为准。':'站台以当天发车屏为准。'}`,`
           <div class="suntory-actions">${online(kyotoMap,'京都站官方站内图')}${online(kyotoMapPdf,'放大看官方 PDF')}${online(kyotoMap3d,'官方 3D 换乘图')}</div>
           <details class="suntory-details"><summary>看换乘指示牌和发车屏</summary><div class="suntory-photos">${photo('kyoto-transfer')}${photo('kyoto-departures')}</div></details>`)}
         ${row(plan.datedRail?'12:39':'','计划发车','京都站 → 长冈京站',`搭 JR 京都线（Google Maps 可显示为「东海道本线」），往大阪方向。选停靠 <strong lang="ja">長岡京</strong> 的普通或快速。<strong>新快速不停长冈京。</strong>${plan.datedRail?'认 <strong>12:39 加古川行</strong>，普通车厢。西大路 → 桂川 → 向日町 → <b>長岡京</b>，第 4 站 12:50 下。':''}`,`
@@ -216,8 +211,8 @@ function renderGuide(booking,place,places,reference) {
         ${row(back?.[0],'常规表 · 回程','工厂 → JR 长冈京站',back ? `16:05 结束后先确认乘车处，16:20 前去排队，预计 ${back[1]} 到站。若满员，请前台叫出租车去 JR 長岡京駅。` : '按实际结束时间确认返程班次。没有合适班次时，走到阪急站或请工厂叫车。')}
       </ol>
       ${plan.datedRail ? '<p class="suntory-small">错过 12:39，跳过 12:45 新快速。5 号站台 12:54 網干行 → 13:05 長岡京。只剩 15 分钟，直接去西口 1 号站牌。</p>' : ''}
-      <p class="suntory-small">${plan.datedRail ? `京都 → 長岡京按 ${date} JR 当日表核对，梅小路出发看现场屏。` : 'JR 班次与站台待按预约日期核对。'}12/9 已核对三得利官网现行常规表。出发前看工厂公告，错过或满员时优先从长冈京西口打车。</p>
-      <div class="suntory-actions">${online(umekojiMap,'梅小路站内图与时刻入口')}${online(`${jr}station-timetable/2784011001${dateQuery}`,'京都站时刻')}${online(jrInfo,'JR 实时运行')}</div>
+      <p class="suntory-small">${plan.datedRail ? `京都 → 長岡京按 ${date} JR 当日表核对，五条地下铁出发看现场屏。` : 'JR 班次与站台待按预约日期核对。'}12/9 已核对三得利官网现行常规表。出发前看工厂公告，错过或满员时优先从长冈京西口打车。</p>
+      <div class="suntory-actions">${online(gojoMap,'新酒店交通')}${online(`${jr}station-timetable/2784011001${dateQuery}`,'京都站时刻')}${online(jrInfo,'JR 实时运行')}</div>
     </section>
     <section id="suntoryFallback" class="suntory-fallback" tabindex="-1" aria-labelledby="suntoryFallbackTitle">
       <h3 id="suntoryFallbackTitle">赶不上接驳时</h3>
@@ -258,7 +253,7 @@ function renderGuide(booking,place,places,reference) {
       <div class="suntory-actions">${online(gateLink,'正门导航')}${online(factory ? directions(hankyu,gateQuery,'walking') : access,'阪急东口步行路线')}${online(access,'三得利官方步行实照和正门图')}</div>
       <div class="suntory-photos">${photo('factory')}${photo('hankyu')}</div>
     </details>
-    <p class="suntory-small">${online(place?.officialUrl || access,'工厂官网')} · ${online('https://www.royalparkhotels.co.jp/the/kyotoumekoji/about/access/index.html','酒店交通')} · ${online('https://www.city.nagaokakyo.lg.jp/0000001955.html','长冈京市乘车点')}</p>
+    <p class="suntory-small">${online(place?.officialUrl || access,'工厂官网')} · ${online('https://sotetsu-hotels.com/fresa-inn/kiyomizugojo/','酒店交通')} · ${online('https://www.city.nagaokakyo.lg.jp/0000001955.html','长冈京市乘车点')}</p>
     ${renderNightReturn(places,factory)}`;
 }
 

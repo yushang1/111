@@ -1,5 +1,5 @@
 import {showTripPane} from './trip-panes.mjs';
-import {getJourneyStays} from './journey.js?v=departure-20261205';
+import {getJourneyStays} from './journey.js?v=gojo1209';
 
 const root=document.querySelector('#transitView');
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -9,7 +9,7 @@ const panels={
   tickets:root.querySelector('#stationNotes').innerHTML.trim()||'<h3>买票刷卡</h3><p>HARUKA 先换纸票。普通列车可在支持 IC 的区间刷 ICOCA，特急另需特急票。</p>',
   board:`<h3>先对班次，再确认停站</h3><p>在 Google 地图展开这段车程，对照发车时间、车种和方向。下面是近铁示例，不能当作当天时刻表。</p>
 <div class="rail-screen" aria-label="近铁示例，非实时"><div><small>のりば</small><b>1</b><small>站台</small></div><div><small>発車時刻</small><b>10:13</b><small>发车</small></div><div><small>種別</small><b>快速急行</b><small>车种</small></div><div><small>行先</small><b>奈良</b><small>终点方向</small></div></div>
-<p class="rail-tip"><b>行先是终点，途中下车看「停車駅」。</b><br>例如去梅小路京都西，屏幕上可能写着更远的终点。确认这趟车停「梅小路京都西」再上车。</p>
+<p class="rail-tip"><b>行先是终点，途中下车看「停車駅」。</b><br>例如去五条站，地下铁烏丸線屏幕可能写「国際会館」或「竹田」。确认方向和停靠站再上车。</p>
 <article class="phrase-card"><h4>看不清停靠站？把导航给站员看</h4><button type="button" data-phrase="この電車はこの駅に停まりますか？" data-answer="stop">出示日语 · 这班车停这一站吗？</button></article>
 <details><summary>看近铁官方实拍与中文标注</summary><figure class="official-example"><a href="https://www.kintetsu.co.jp/foreign/assets/about/howto/howto/images/chinese-kan/cnt2-2.jpg" target="_blank" rel="noopener noreferrer" aria-label="放大近铁站台屏示例"><img loading="lazy" id="officialBoardImage" src="https://www.kintetsu.co.jp/foreign/assets/about/howto/howto/images/chinese-kan/cnt2-2.jpg" width="522" height="235" alt="近铁站台屏实拍，图上用中文标出发车时间、车种、方向、停靠站和站台号"></a><figcaption>近铁官方实拍 · 点图放大 · 示例不是实时班次。<br><a href="https://www.kintetsu.co.jp/foreign/chinese-kan/about/howto/howto.html" target="_blank" rel="noopener noreferrer">近铁简体中文乘车说明 ↗</a></figcaption></figure></details>`,
   ask:`<h3>听不懂日语，就请他指出来</h3><p>先在导航里打开要坐的那段路线，或把车票拿在手上。把下面的大字卡给站员看，不用照着念。</p><div id="phraseDestination" class="phrase-destination" hidden></div><article class="phrase-card"><h4>我在哪个站台上车？</h4><p>请在屏幕上指出该坐的车和站台，或写下站台号。</p><button type="button" data-phrase="この駅へ行きたいです。乗る電車とホームの番号を、画面で指さすか、書いていただけますか？">出示：请指给我看</button></article><article class="phrase-card"><h4>这班车到我这一站吗？</h4><p>把班次和目的地一起给站员看，请他指「停」或「不停」。</p><button type="button" data-phrase="この電車はこの駅に停まりますか？下の答えを指さしてください。" data-answer="stop">出示：停 / 不停</button></article><article class="phrase-card"><h4>我还要另买票吗？</h4><p>拿出你的 IC 卡或车票，请站员指出需不需要另买票。</p><button type="button" data-phrase="このICカードや切符のほかに、別の切符が必要ですか？下の答えを指さしてください。" data-answer="ticket">出示：要买 / 不用</button></article>`
@@ -85,17 +85,18 @@ let stays=getJourneyStays();
 let selectedDate='';
 hotelButton.onclick=()=>{from.value='';to.value=hotelAddress;updateRoute()};
 const routeDays={
-  '2026-12-10':{title:'关西机场 → 京都梅小路',legs:[
+  '2026-12-10':{title:'关西机场 → 京都清水五条',legs:[
     ['关西机场 → 京都站','关西机场站（JR／南海）','京都站（JR）'],
-    ['京都站 → 梅小路京都西','京都站（JR）','梅小路京都西駅 京都']]},
+    ['京都站 → 五条酒店','京都站（JR）','相鉄フレッサイン 京都清水五条 京都府京都市下京区塩竈町391-1']]},
   '2026-12-11':{title:'京都东山往返',legs:[
-    ['梅小路京都西 → 五条坂','梅小路京都西駅 京都','五条坂 バス停 京都市東山区'],
-    ['祇园 → 梅小路京都西','祇園 バス停 京都市東山区','梅小路京都西駅 京都']]},
+    ['五条酒店 → 清水寺','相鉄フレッサイン 京都清水五条','清水寺 仁王門 京都','walking'],
+    ['祇园四条 → 五条酒店','祇園四条駅 京都','相鉄フレッサイン 京都清水五条','walking']]},
   '2026-12-12':{title:'伏见稻荷 → 三得利 → 东寺',legs:[
-    ['梅小路京都西 → 稻荷','梅小路京都西駅 京都','稲荷駅 JR 京都'],
+    ['五条酒店 → 伏见稻荷','相鉄フレッサイン 京都清水五条','伏見稲荷大社 京都'],
     ['稻荷 → 长冈京接驳站','稲荷駅 JR 京都','JR長岡京駅 西口 京都府'],
     ['长冈京 → 东寺','JR長岡京駅 京都府','東寺 京都市南区']]},
   '2026-12-13':{title:'京都 → 奈良 → 大阪',legs:[
+    ['五条酒店 → 近铁京都','相鉄フレッサイン 京都清水五条','近鉄京都駅 京都'],
     ['近铁京都 → 近铁奈良','近鉄京都駅 京都','近铁奈良站'],
     ['近铁奈良 → 近铁日本桥','近铁奈良站','近鉄日本橋駅 大阪']]},
   '2026-12-14':{title:'难波取行李 → 临空城入住',legs:[

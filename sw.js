@@ -1,15 +1,15 @@
-const CACHE='kansai-pocket-v84-dec09-limited-seasonal';
+const CACHE='kansai-pocket-v85-dec09-gojo-hotel';
 const CORE=[
   './','index.html','app.css','map.css','travel-guide.css','app.js','journey.js','transit-guide.js',
   'expenses.mjs','suntory-guide.mjs','trip-panes.mjs','offline-kit.mjs','geo.mjs','free-map.mjs',
-  'meal-hours.mjs','meal-picker.mjs','food-booking.mjs','attraction-visits.mjs','places.json',
+  'meal-hours.mjs','meal-picker.mjs','food-booking.mjs','attraction-visits.mjs','places.json','gojo-places.mjs',
   'celebrity-events.mjs','celebrity-events.json','shopping-quests.mjs','character-shopping.mjs','shopping-places.json','osaka-shops.mjs',
   'maplibre-gl.css','manifest.webmanifest','icon.svg'
 ];
 const NARA_CITY=['nara-maps/nara_city_preview.jpg','nara-maps/nara_city_zh.png'];
 const OTHER=[
   'transit.js','icon-192.png','icon-512.png','maplibre-gl.js','nara-maps/nara_full_preview.jpg',
-  ...['west','shuttle','factory','hankyu','umekoji-entrance','umekoji-gates','umekoji-platform',
+  ...['west','shuttle','factory','hankyu',
     'kyoto-transfer','kyoto-departures','kyoto-christmas','toji-night'].map(name=>'suntory-photos/'+name+'.jpg')
 ];
 const absolute=path=>new URL(path,self.registration.scope).href;

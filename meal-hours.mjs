@@ -26,6 +26,12 @@ function add(ids, days, ...windows) {
     for (const day of days) schedules.get(id).set(day, windows);
   }
 }
+add('gojo-santoku', weekdays,slot('18:00','24:00','23:00'));
+add('gojo-santoku', weekend,slot('17:00','24:00','23:00'));
+add('gojo-otonari', [0,2,3,4,5,6],slot('17:00','24:00'));
+add('gojo-issun', every,slot('08:00','20:30'));
+add('gojo-pine', every,slot('09:00','17:00'));
+add('nab3477f9525c', every,slot('08:00','18:00'));
 add('nc0a7e9b37aeb w261116-sot-shichijo', every, slot('08:00','18:00'));
 add('nf0f9a8673f57', weekdays, slot('08:00','16:00','15:30'));
 add('nf0f9a8673f57', weekend, slot('08:00','17:00','16:30'));

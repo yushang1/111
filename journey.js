@@ -1,5 +1,5 @@
 import {cleanExpenses,setupExpenses,cleanCashWallet} from './expenses.mjs?v=trip-wallet-20261202';
-import {SUNTORY_PLACE_ID, SUNTORY_TRIP_BOOKING, bookingPlaceId} from './suntory-guide.mjs?v=trip-entry-20261201';
+import {SUNTORY_PLACE_ID, SUNTORY_TRIP_BOOKING, bookingPlaceId} from './suntory-guide.mjs?v=gojo1209';
 
 const KEY='kansai-journey-v2';
 const clothingItems=[...document.querySelectorAll('#clothingChecklist [data-clothing-item]')];
@@ -13,7 +13,7 @@ const tripPlan={
     {id:'plan-flight-back',label:'返程',depDate:'2026-12-15',depTime:'16:30',depPlace:'关西机场 T1',depZone:'日本时间',arrDate:'2026-12-15',arrPlace:'上海',arrZone:'北京时间'}
   ],
   stays:[
-    {id:'plan-stay-kyoto',name:'京都梅小路皇家花园酒店',address:'京都府京都市下京区観喜寺町9-3',checkin:'2026-12-10',checkout:'2026-12-13',hotelMatch:/梅小路|umekoji/i},
+    {id:'plan-stay-kyoto',name:'京都清水五条相铁 FRESA INN',address:'京都府京都市下京区塩竈町391-1',routeName:'相鉄フレッサイン 京都清水五条',url:'https://sotetsu-hotels.com/fresa-inn/kiyomizugojo/',note:'一般入住15:00、退房11:00；地下铁五条站1号出口／京阪清水五条站3号出口各步行约5分钟。住宿费仅无现金支付。',checkin:'2026-12-10',checkout:'2026-12-13',hotelMatch:/清水五条|kiyomizu.?gojo/i},
     {id:'plan-stay-osaka',name:'多美迎 Premium 大阪难波酒店本馆',routeName:'ドーミーインPREMIUMなんば（本館）',checkin:'2026-12-13',checkout:'2026-12-14',hotelMatch:/^(?!.*(?:annex|別館|别馆)).*(?:多美迎|dormy inn|ドーミーイン)/i,note:'从日本桥站 6 号出口步行约 5 分钟，入住前核对订单为本馆。'},
     {id:'plan-stay-rinku',name:'OMO关西机场 by 星野集团',address:'〒598-0048 大阪府泉佐野市りんくう往来北1-833',checkin:'2026-12-14',checkout:'2026-12-15',hotelMatch:/omo/i}
   ],
@@ -41,9 +41,10 @@ export function sanitizeJourneyData(raw){
         item.placeId=bookingPlaceId(x);
         if(!item.time||item.endTime<=item.time)item.endTime='';
       }
+      if(kind==='stays' && (item.checkin==='2026-12-10'||item.id==='plan-stay-kyoto') && /梅小[路鹿]|umekoji|ロイヤルパークホテル.*京都梅小路/i.test(item.name+' '+item.address)){const plan=tripPlan.stays[0];if(raw.stays.some(other=>other!==x&&other?.checkin===plan.checkin&&plan.hotelMatch.test(other?.name||'')))return null;return {...item,id:plan.id,name:plan.name,address:plan.address,checkin:plan.checkin,checkout:plan.checkout,url:plan.url,note:plan.note,confirmation:''};}
       if(item.url)item.url=safeURL(item.url);
       return item;
-    });
+    }).filter(Boolean);
   }
   if(Array.isArray(raw?.tasks))result.tasks=raw.tasks.filter(x=>x&&typeof x==='object'&&typeof x.label==='string').slice(0,100).map((x,i)=>({id:clean(x.id,100)||`task-${i}`,label:clean(x.label,300),done:x.done===true}));
   return result;
