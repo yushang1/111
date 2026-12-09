@@ -1,4 +1,7 @@
+import {addCharacterItineraryNotes} from './character-shopping.mjs';
+
 const buttons = document.querySelectorAll('.trip-switch button');
+addCharacterItineraryNotes(document.getElementById('itinerarySection'));
 
 export function showTripPane(target) {
   const pane = target?.closest('#tripPlan, #tripResources');
