@@ -1,6 +1,10 @@
 import {showTripPane} from './trip-panes.mjs';
 import {ATTRACTION_VISITS, renderAttractionVisit} from './attraction-visits.mjs?v=20261201';
 import './osaka-shops.mjs';
+import {BADMINTON_SHOPS, addBadmintonItineraryNotes} from './badminton-shops.mjs';
+
+const itinerary = document.querySelector('#itinerarySection');
+addBadmintonItineraryNotes(itinerary);
 
 const list = document.querySelector('#shoppingQuestList');
 const status = document.querySelector('#shoppingQuestStatus');
@@ -41,7 +45,7 @@ function openShoppingCard(hash) {
   return card;
 }
 
-document.querySelector('#itinerarySection').addEventListener('click', event => {
+itinerary.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#shop-"]');
   if (link) openShoppingCard(link.hash);
 });
@@ -80,7 +84,9 @@ async function loadShoppingPlaces() {
     if (!response.ok) throw new Error('Shopping data unavailable');
     const {places} = await response.json();
     const groups = new Map();
-    for (const place of places) {
+    const shops = new Map(places.map(place => [place.id, place]));
+    for (const place of BADMINTON_SHOPS) shops.set(place.id, place);
+    for (const place of shops.values()) {
       const group = place.region === '临空城' ? place.region : place.city;
       if (!groups.has(group)) groups.set(group, []);
       groups.get(group).push(place);
@@ -89,7 +95,7 @@ async function loadShoppingPlaces() {
       <h5>${escape(group)}</h5>
       <div class="wallet-grid itinerary-days">${items.map(shoppingCard).join('')}</div>
     `).join('');
-    status.textContent = `${places.length} 处购物地点`;
+    status.textContent = `${shops.size} 处购物地点`;
     openShoppingCard(location.hash)?.scrollIntoView();
   } catch {
     status.textContent = '购物地点加载失败，请刷新页面。';

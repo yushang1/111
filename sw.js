@@ -1,9 +1,9 @@
-const CACHE='kansai-pocket-v87-dec10-haruka-airport';
+const CACHE='kansai-pocket-v88-dec10-badminton';
 const CORE=[
   './','index.html','app.css','map.css','travel-guide.css','app.js','journey.js','transit-guide.js',
   'trip-dashboard.mjs','expenses.mjs','suntory-guide.mjs','trip-panes.mjs','offline-kit.mjs','geo.mjs','free-map.mjs',
   'meal-hours.mjs','meal-picker.mjs','food-booking.mjs','attraction-visits.mjs','places.json','gojo-places.mjs',
-  'celebrity-events.mjs','celebrity-events.json','shopping-quests.mjs','character-shopping.mjs','shopping-places.json','osaka-shops.mjs',
+  'celebrity-events.mjs','celebrity-events.json','shopping-quests.mjs','character-shopping.mjs','shopping-places.json','osaka-shops.mjs','badminton-shops.mjs',
   'maplibre-gl.css','manifest.webmanifest','icon.svg'
 ];
 const NARA_CITY=['nara-maps/nara_city_preview.jpg','nara-maps/nara_city_zh.png'];
